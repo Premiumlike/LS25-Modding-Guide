@@ -450,4 +450,8 @@ Follow-ups (yard decoration and bridges):
   equals the shape's triangle order. To remove triangles, replace them in the `tm` index list (and in the shape) with a copy of a kept triangle
   (e.g. the highest roof triangle): counts, tree and bounds stay valid and queries at the old spot find nothing. Do not make them degenerate
   (zero-area normals) and do not clear the attachment (static without `tm` = no collision).
-
+- Baked traces of removed parts: base-game buildings (buildingShader) use a `_mask` texture on UV2 with baked shadow (G, 255 = unshadowed)
+  and dirt (B). Where a removed roof met a wall, a dark wedge with a dirt halo remains, plus rust/leak decals lying exactly on the wall plane.
+  Cut those decals too and ship an own copy of the mask: locate the spot through the wall triangles' UV2, fill it with clean wall texels of
+  the same UV island (respect island borders, or the island edge comes along as a line), match only the dirt brightness, and re-encode only
+  the touched DXT1 blocks per mip level so the rest stays bit-identical.
