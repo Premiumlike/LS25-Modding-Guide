@@ -275,7 +275,7 @@ Status markers: ✅ confirmed in game or in the GIANTS Editor, 📖 read from th
 ### Collision data when adding shapes, crossing markings (lessons from testing)
 - A new shape created from a template shape by copying its entity also copies the template's attachment block, i.e. its cooked collision. A static collision node then collides with the template's hull (here: plank decks got the hull of an 8.6 m power pole). Write an own convex-hull `cm` block for collision shapes and an empty attachment (4 zero bytes) for visual-only shapes.
 - Static collision on shapes without cooked data logs "Mesh cooking …" at load. Prefer simple unscaled box colliders with a cooked hull (nonRenderable) next to the visual parts.
-- Static collision needs a precooked triangle mesh (`tm` attachment). With an empty or convex (`cm`) attachment the engine logs "Mesh cooking" and the shape has **no** collision. A convex hull (`cm`) is only used with `kinematic="true"` (the base maps' collision boxes do this). For custom colliders build convex pieces (boxes, cross-section prisms) with a `cm` hull, `kinematic="true"`, `nonRenderable="true"`. Shapes that only lost triangles keep a valid `tm`.
+- Static collision needs a precooked triangle mesh (`tm` attachment). With an empty or convex (`cm`) attachment the engine logs "Mesh cooking" and the shape has **no** collision. A convex hull (`cm`) is only used with `kinematic="true"` (the base maps' collision boxes do this). For custom colliders build convex pieces (boxes, cross-section prisms) with a `cm` hull, `kinematic="true"`, `nonRenderable="true"`. Shapes that only lost triangles keep a valid `tm`, but it **still contains the removed triangles** (invisible collision) – see "Cutting parts out of a base-game building".
 - Rocks on slopes: derive the rock's principal axes from its LOD0 mesh; align the longest axis with the contour line, tilt the shortest axis towards the terrain normal (~65 %), and lower it until the bottom third is below the terrain. Copied/mirrored rocks keep rotations that no longer fit the new slope.
 - Many base-map selling points are trigger-only placeables (warehouseEU, groceryStore, sellingStationRestaurant, sellingStationTrain); the building is a ReferenceNode in the map i3d (e.g. `mapEU/textures/buildings/grainSilo/grainSilo.i3d` for the warehouse, `smallGroceryStore.i3d` for the grocery store). Place building and trigger together.
 - `warehouseEU` is not a selling point: it only has a `palletBuyingStation` (buy boards, cement, fabric …, hotspot `SHOP`). `warehouseAS` (`placeables/mapAS/warehouseAS`) both sells products (`sellingStation` with SELLINGSTATION_PRODUCTS, tipper and pallet trigger) and sells pallets; its building in the Asia map sits at the same transform: `maps/mapAS/textures/buildings/palletLoadingWarehouse/palletLoadingWarehouse.i3d` plus `...Props.i3d` (40 × 25 m, trigger on local −z). Good for a goods yard. Add it to the map `storeItems.xml`.
@@ -437,4 +437,17 @@ Follow-ups (yard decoration and bridges):
 - Treat only footprint pieces with ≥ ~4 m perimeter as walls when deciding "next to a wall" (canopy columns are not walls).
 - Viaduct piers from mapUS `bridgeConcreteLong` store their dirt gradient in uv1.x along the height; scaling the pier in y drags the dirt up. Build a pier shape per height instead: keep the bottom, stack the middle shaft section (mirror uv0.v on every second copy, flip tangent w, clean uv1 above the first copy), move the cap up; use an odd number of copies.
 - Vine rows: panels are fixed 3 m, so row length is a multiple of 3 m. Take row start/end from the smooth parcel polygon, not from a coarse raster mask, and split the remainder between both ends.
+
+## Cutting parts out of a base-game building (untested in game)
+- Make an own copy in the map mod: i3d with every relative `File` path rewritten to the `$data/...` folder of the original, trimmed `.shapes`,
+  placeable XML whose `<filename>` points to the copy (path relative to the mod root), and a `storeItem` entry in modDesc (otherwise the
+  preplaced placeable is not loaded). Textures and dynamically loaded parts can stay in `$data`.
+- Identify the parts with per-shape top views and textured renders, then list connected components with bounding boxes. Remove a component
+  only if all its vertices lie inside the region. Decals glued to a neighbouring wall sit exactly on the wall plane – use a tighter limit for
+  decal shapes. Also cut LOD1, roof details, winter shapes (snow/icicles), crack/rust decals and collision.
+- Static collision shapes carry a precooked PhysX triangle mesh (`tm 03` attachment): `uint32 1, 1, len, 'tm' 03 00, uint32 len, uint32
+  nVerts (welded), uint32 nIndices, nVerts×float3, nIndices×uint16 (if < 65536 verts, padded to 4 bytes), then the tree/bounds`. Triangle order
+  equals the shape's triangle order. To remove triangles, replace them in the `tm` index list (and in the shape) with a copy of a kept triangle
+  (e.g. the highest roof triangle): counts, tree and bounds stay valid and queries at the old spot find nothing. Do not make them degenerate
+  (zero-area normals) and do not clear the attachment (static without `tm` = no collision).
 
