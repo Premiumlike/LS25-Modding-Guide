@@ -573,3 +573,7 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   - Finer tessellation smooths the plane ✅ (seen in game). A remaining open gap appeared where the flat top meets a steep sloped volume face (~65°); end the volume with a vertical face there instead (hidden under an overhanging wall). ❓ (in test)
   - Tears appeared exactly at edges between the flat top and volume faces of 35° or steeper (the script passes a fixed `maxPhysicalSurfaceAngle` of 35°). Rule: every volume face is either clearly below 35° (≤ 30°) or vertical; print all face angles after building. ❓ (in test)
 
+- 📖 Colour choice on custom placeables: `<colorConfigurations price="0"><material slotName="…"/><colorConfiguration name="…"
+  color="r g b 1" uiColor="…" isDefault="true"/>…` (base game `rudolfHormann/cargoHangarBig`). The slot name must be stored on the paint
+  shapes in the .shapes file; the colour acts as the vehicleShader `colorScale`. Variants with/without an add-on can share one .shapes
+  file with two i3d files (one simply omits the nodes). Untested in game.
