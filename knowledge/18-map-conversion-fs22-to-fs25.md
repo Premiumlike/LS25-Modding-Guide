@@ -519,3 +519,7 @@ Follow-ups (yard decoration and bridges):
 - ✅ Never give static collision shapes a convex `cm` attachment: the game logs "Mesh cooking '<name>'" and re-cooks them at runtime
   (a player could walk through). Static shapes need a cooked triangle mesh; easiest is to copy a cooked base-game collision shape
   (e.g. a fence pole) raw and scale it per box.
+- ❓ A base-game beacon light added as a `ReferenceNode` in a placeable i3d did not show up in game. Workaround: own housing mesh plus a
+  transform group with two spot lights that the animatedObject shows only while moving (`visibility` keyframes) and spins (`rotation`).
+- Turning a map placeable into a shop placeable: add `testAreas`, `clearAreas` and `leveling`/`levelAreas` nodes so the game levels the
+  terrain when the player places it.
