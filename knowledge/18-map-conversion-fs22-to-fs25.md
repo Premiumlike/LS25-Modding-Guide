@@ -461,6 +461,13 @@ Follow-ups (yard decoration and bridges):
   yard edge (the road step runs before the yards are levelled). Limit the grade per road (truck access ~7 %).
 - Y = two branches joining the main road, the second one ending on the first. The T-junction decal taken from an 8 m main road must be
   squeezed to the narrow road width, its stub moved closer, and the centre-line marking triangles removed (narrow roads have none).
+- Final approach (after two failed attempts with a bent T template: smeared asphalt, kinked curb corners): build oblique junctions
+  yourself. Let the main road run through with its own UVs and centre line and only drop the outer curb column of its profile on the
+  branch side between the two arc starts. Curb outer edge = circular arc tangent to the main and branch edges (obtuse side R ~10 m,
+  acute side R ~3.5 m), as a 0.3 m band with u along the arc length (matching the branch curb u at its end). Fill the mouth with a
+  triangulated patch using the branch's UV scheme (u along the arm, v from the cross profile, mirrored beyond the asphalt band instead
+  of stretched). Verify by rasterising the decal meshes with their real UVs – scene previews often skip decals. (The base-game village
+  roads are free-modelled meshes with world-space texturing, not a reusable junction piece.)
 - Correction: blending sheared -> perpendicular inside the T decal distorts the markings into long wedges. Shear the whole T piece
   linearly instead (stretch along the main road by 1/sin θ, stub P + x·t + depth·a/sin θ) and let the branch carriageway rotate its
   cross-sections over its first ~12 m of plain asphalt (along-shift per lateral metre k = (t·T)/(t·N)). Use it from 45° on. Small private
