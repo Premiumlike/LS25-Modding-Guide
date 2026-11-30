@@ -455,3 +455,11 @@ Follow-ups (yard decoration and bridges):
   Cut those decals too and ship an own copy of the mask: locate the spot through the wall triangles' UV2, fill it with clean wall texels of
   the same UV island (respect island borders, or the island edge comes along as a line), match only the dirt brightness, and re-encode only
   the touched DXT1 blocks per mip level so the rest stays bit-identical.
+
+## Factory access road as a Y junction (untested in game)
+- A generated side road may end freely at a yard; pin its end height to the yard height at the gate, otherwise a step remains at the
+  yard edge (the road step runs before the yards are levelled). Limit the grade per road (truck access ~7 %).
+- Y = two branches joining the main road, the second one ending on the first. The T-junction decal taken from an 8 m main road must be
+  squeezed to the narrow road width, its stub moved closer, and the centre-line marking triangles removed (narrow roads have none).
+- Base-game tree stages are bigger than their names suggest (lime: stage01 ~12 m / 7 m crown, stage02 ~17 m / 15 m, stage03 ~20 m /
+  19 m). For "young" avenue trees use stage01.
