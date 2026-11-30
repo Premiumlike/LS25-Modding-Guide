@@ -481,4 +481,17 @@ Follow-ups (yard decoration and bridges):
 - When v is mirrored beyond the asphalt band, no triangle may span a fold line (or a kink of the cross profile) – the GPU interpolates
   across the fold and smears the texture. Triangulate freely (boundary densely along the curb arcs), then split every triangle at the
   lines l = fold/kink. A column grid aligned with the branch samples arcs that run nearly parallel to the columns too coarsely.
+- If yard decoration runs in a separate worker process that allocates file ids from a shared snapshot, anything the main process
+  references in the meantime gets the same ids – after merging, those reference nodes point at the wrong file (trees showed up as
+  nothing). Create references only after merging, and check `referenceId` against `<File fileId>` in the final i3d.
+- A short branch between two junctions: a spline through forced 18 m straights at both ends gives an S-bend. Build straight – one
+  circular arc – straight instead, and draw the line so that the two arm lines meet roughly in the middle (symmetric arc).
+- When densifying a polyline to fixed steps, always keep the end point (a free road end otherwise stops up to one step short).
+  Lead the road into a gate at a right angle and end it exactly on the fence line; lift the road protection mask behind the gate so the
+  yard surface reaches the road end.
+- Sliding gate: the base game only has `gateRoll6m` in the US chain-link fence08 (frame 6.09 m, leaf 6.06 m). As static decoration put the
+  frame into the fence line and shift the leaf by its length (fully open, behind the adjacent fence panel), kinematic -> static, no
+  trigger/sound. Split the fence edge exactly at the gate posts and skip the road-distance check for panels next to the gate.
+- Short deco grass (states 9/10) on steep built-up embankments reads as bare soil in game. After the vegetation step, paint rock
+  (rock01/02 mixed, some dirt patches and a dirt fringe) there and clear the foliage – only on built slopes (height changed > 0.5 m).
 
