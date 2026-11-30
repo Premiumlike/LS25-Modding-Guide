@@ -504,3 +504,10 @@ Follow-ups (yard decoration and bridges):
 - ❓ A map production on farmland 0 cannot be bought. For "owner-only after purchase" gates/scales (`boughtWithFarmlandOverwrite`)
   give the site its own visible farmland and set `<buysFarmland>true</buysFarmland>` on the production (base-game biogas pattern).
 - Measure, don't guess, which way a yard frame axis points (sample ground textures along the normal) before placing gates/scales.
+- ❓ A placeable with `boughtWithFarmlandOverwrite` on an unowned farmland could not open its animatedObject (gate), a placeable not
+  bound to farmland could. FS25 GDN source: `AnimatedObjectActivatable:getIsActivatable` -> `animatedObject:getCanBeTriggered()`,
+  which `PlaceableAnimatedObjects.onLoad` redirects to `self:getCanTriggerAnimatedObject(...)` (list
+  `self.spec_animatedObjects.animatedObjects`). Map-mod fix: `Utils.appendedFunction` on `PlaceableAnimatedObjects.onLoad` and wrap
+  each object's `getCanBeTriggered` (farmland owner 0 -> true, else original). Untested in game.
+- 📖 Farmland purchasable only through its production: base-game US map biogas farmland uses `showOnFarmlandsScreen="false"`
+  ("farmland bought via placeable") plus `<buysFarmland>true</buysFarmland>` on the production.
