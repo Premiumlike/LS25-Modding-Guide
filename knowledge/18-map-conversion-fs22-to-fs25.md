@@ -511,3 +511,8 @@ Follow-ups (yard decoration and bridges):
   each object's `getCanBeTriggered` (farmland owner 0 -> true, else original). Untested in game.
 - 📖 Farmland purchasable only through its production: base-game US map biogas farmland uses `showOnFarmlandsScreen="false"`
   ("farmland bought via placeable") plus `<buysFarmland>true</buysFarmland>` on the production.
+- Map placeables do not level the terrain (the placeable `leveling` areas only apply when building in game): flatten the terrain
+  under scales/gates yourself and keep later terrain passes (e.g. road resets) from touching those areas. Keep yard planes exact
+  up to a bit beyond the fence before blending, otherwise blurred terrain deltas make the rim bumpy.
+- Rotating rollers on an animatedObject: one node per roller (origin on its axis), a `<part>` with rotation 0 → travel/radius (deg)
+  in the same `<animation>` as the moving leaf. Untested in game.
