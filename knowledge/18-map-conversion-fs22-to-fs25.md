@@ -461,6 +461,10 @@ Follow-ups (yard decoration and bridges):
   yard edge (the road step runs before the yards are levelled). Limit the grade per road (truck access ~7 %).
 - Y = two branches joining the main road, the second one ending on the first. The T-junction decal taken from an 8 m main road must be
   squeezed to the narrow road width, its stub moved closer, and the centre-line marking triangles removed (narrow roads have none).
+- Correction: blending sheared -> perpendicular inside the T decal distorts the markings into long wedges. Shear the whole T piece
+  linearly instead (stretch along the main road by 1/sin θ, stub P + x·t + depth·a/sin θ) and let the branch carriageway rotate its
+  cross-sections over its first ~12 m of plain asphalt (along-shift per lateral metre k = (t·T)/(t·N)). Use it from 45° on. Small private
+  access roads usually have no stop line – drop the stub markings.
 - Oblique junctions: shear the T-decal stub – point = P + x·t + depth·a/sin θ (base edge stays parallel to the main road, same opening),
   blended towards P_end + x·n_a + (depth − 9)·a at the stub end (cross-section perpendicular to the branch); the branch carriageway then
   starts at 9/sin θ. Take the arm direction from the first ~12 m of the drawn line (on an arc a point 32 m in is already off), clamp to
