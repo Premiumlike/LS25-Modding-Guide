@@ -516,3 +516,6 @@ Follow-ups (yard decoration and bridges):
   up to a bit beyond the fence before blending, otherwise blurred terrain deltas make the rim bumpy.
 - Rotating rollers on an animatedObject: one node per roller (origin on its axis), a `<part>` with rotation 0 → travel/radius (deg)
   in the same `<animation>` as the moving leaf. Untested in game.
+- ✅ Never give static collision shapes a convex `cm` attachment: the game logs "Mesh cooking '<name>'" and re-cooks them at runtime
+  (a player could walk through). Static shapes need a cooked triangle mesh; easiest is to copy a cooked base-game collision shape
+  (e.g. a fence pole) raw and scale it per box.
