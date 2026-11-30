@@ -478,3 +478,7 @@ Follow-ups (yard decoration and bridges):
   ≥ 35°, and shear the stop sign position too.
 - Base-game tree stages are bigger than their names suggest (lime: stage01 ~12 m / 7 m crown, stage02 ~17 m / 15 m, stage03 ~20 m /
   19 m). For "young" avenue trees use stage01.
+- When v is mirrored beyond the asphalt band, no triangle may span a fold line (or a kink of the cross profile) – the GPU interpolates
+  across the fold and smears the texture. Triangulate freely (boundary densely along the curb arcs), then split every triangle at the
+  lines l = fold/kink. A column grid aligned with the branch samples arcs that run nearly parallel to the columns too coarsely.
+
