@@ -495,3 +495,12 @@ Follow-ups (yard decoration and bridges):
 - Short deco grass (states 9/10) on steep built-up embankments reads as bare soil in game. After the vegetation step, paint rock
   (rock01/02 mixed, some dirt patches and a dirt fringe) there and clear the foliage – only on built slopes (height changed > 0.5 m).
 
+- 📖 Scripted animated placeable (sliding gate): `simplePlaceable` supports `animatedObjects`. Moving node = kinematic,
+  non-renderable collision shape with a cooked convex hull attachment and the visual shape as child (like fence gate leaves); static
+  posts as their own hulls; player trigger copied raw (with its cooked attachment) from a base-game fence trigger shape (group
+  0x20000000, mask 0x100000). A new .i3d.shapes can hold only your entries: deep-copy a template shape with the same channels,
+  replace geometry, give visual shapes an empty attachment. Compute tangents from the UVs and average them per welded vertex.
+  "Open at game start" = keyframe time 0 is the open pose (posText then reads "close"). Untested in game.
+- ❓ A map production on farmland 0 cannot be bought. For "owner-only after purchase" gates/scales (`boughtWithFarmlandOverwrite`)
+  give the site its own visible farmland and set `<buysFarmland>true</buysFarmland>` on the production (base-game biogas pattern).
+- Measure, don't guess, which way a yard frame axis points (sample ground textures along the normal) before placing gates/scales.
