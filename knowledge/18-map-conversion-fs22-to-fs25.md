@@ -534,3 +534,11 @@ Follow-ups (yard decoration and bridges):
 ### Ground decals: use terrainDecal
 
 GIANTS places parking lines, concrete decals and similar ground markings in mapEU as `<Shape ... terrainDecal="true" ...>` (often with `decalLayer="1"`). The decal is projected onto the terrain, so its Y position barely matters (EU parking lines sit at round heights such as 60 m). Set your own ground lines and stains the same way instead of tilting them to a fitted plane, otherwise they clip into bumps in the ground.
+
+### Replacing a sign on a base-game building
+
+The EU building `grainSilo` carries its company lettering as a 3D mesh (`logo_lod`: LOD0 full letters, LOD1 front faces only, material with colour + default normal map, letters 6.2 cm deep). To change the text, copy the building i3d and shapes into the mod (textures are already `$data` paths), rewrite only the two logo shapes from the outlines of an OFL-licensed font (ear clipping with hole bridges, smoothed side normals, tangents required) and point the map reference to the copy.
+
+### Catenary under low buildings
+
+In the FS22 French map the masts stand in front of the building ends and contact wire (~5.7 m) plus messenger wire (same shape +1.51 m) run straight through tall silo passages. The FS25 EU `grainSilo` passage is only ~6.5 m high, so lower the whole catenary inside the passage until the messenger wire clears the ceiling (contact wire ~5.0 m), blend back before the masts, and lower the `electricitySpline` by the same amount so the pantograph stays on the wire.
