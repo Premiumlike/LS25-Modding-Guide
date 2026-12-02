@@ -523,3 +523,10 @@ Follow-ups (yard decoration and bridges):
   transform group with two spot lights that the animatedObject shows only while moving (`visibility` keyframes) and spins (`rotation`).
 - Turning a map placeable into a shop placeable: add `testAreas`, `clearAreas` and `leveling`/`levelAreas` nodes so the game levels the
   terrain when the player places it.
+
+### Yard ground without a checkerboard look
+- GIANTS paints paired terrain layers (`xx01`/`xx02`, a CombinedLayer) **per pixel, random 50/50**: every weight pixel is exactly one of the two at 255, never one variant over a large area (measured around every production and selling point on mapEU/US/AS). Blob-noise mixing or a third texture does not fix tiling.
+- The visible grid from above mostly comes from the texture itself: `concreteIndustrial01/02` has a 2 m tile with strong blotches. Calm layers: `tarmac01/02` (EU), `asphalt01/02` (US), `hConcreteTiles01`.
+- Pick the ground per object the way GIANTS does: sample weight maps within 30 m of the same placeable on the base maps (including preplaced `*_PLACE` transform groups in the map i3d). EU rail silo, warehouse, sawmill, gas station, dairy, farmers market → tarmac; US objects → asphalt; oil plant → asphaltGravel; grocery store → hConcreteTiles; potato, cement, preserved food, soup factories → concreteIndustrial.
+- Layers whose `attributes` 4th value is > 0 (gravelDirt01, gravel01, grass01: about 0.59–0.6) grow foliage automatically. Concrete and asphalt layers have 0.
+- The base-game decals `tireTracksDecalLong` and `crack0x` (`decalSet.i3d`) look wrong on large yards.
