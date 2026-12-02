@@ -542,3 +542,11 @@ The EU building `grainSilo` carries its company lettering as a 3D mesh (`logo_lo
 ### Catenary under low buildings
 
 In the FS22 French map the masts stand in front of the building ends and contact wire (~5.7 m) plus messenger wire (same shape +1.51 m) run straight through tall silo passages. The FS25 EU `grainSilo` passage is only ~6.5 m high, so lower the whole catenary inside the passage until the messenger wire clears the ceiling (contact wire ~5.0 m), blend back before the masts, and lower the `electricitySpline` by the same amount so the pantograph stays on the wire.
+
+### FS22 static shapes need collision filters in FS25
+
+FS22 static shapes without `collisionMask` collided with everything. In FS25 a static shape without `collisionFilterGroup`/`collisionFilterMask` lets vehicles pass through, even though its collision mesh is fine. All static shapes of the FS25 EU map carry filters (almost always `0x3e` / `0xfffffbff`), so add them to converted static/kinematic shapes (skip occluders and triggers, and do not write an existing mask twice).
+
+### Catenary at buildings (FS22 style)
+
+At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in front of each building end and lets the wire end there in two separate pieces; nothing runs under the building, while the train's electricity spline continues.
