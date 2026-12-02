@@ -530,3 +530,7 @@ Follow-ups (yard decoration and bridges):
 - Pick the ground per object the way GIANTS does: sample weight maps within 30 m of the same placeable on the base maps (including preplaced `*_PLACE` transform groups in the map i3d). EU rail silo, warehouse, sawmill, gas station, dairy, farmers market → tarmac; US objects → asphalt; oil plant → asphaltGravel; grocery store → hConcreteTiles; potato, cement, preserved food, soup factories → concreteIndustrial.
 - Layers whose `attributes` 4th value is > 0 (gravelDirt01, gravel01, grass01: about 0.59–0.6) grow foliage automatically. Concrete and asphalt layers have 0.
 - The base-game decals `tireTracksDecalLong` and `crack0x` (`decalSet.i3d`) look wrong on large yards.
+
+### Ground decals: use terrainDecal
+
+GIANTS places parking lines, concrete decals and similar ground markings in mapEU as `<Shape ... terrainDecal="true" ...>` (often with `decalLayer="1"`). The decal is projected onto the terrain, so its Y position barely matters (EU parking lines sit at round heights such as 60 m). Set your own ground lines and stains the same way instead of tilting them to a fitted plane, otherwise they clip into bumps in the ground.
