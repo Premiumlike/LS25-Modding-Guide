@@ -585,3 +585,15 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   600–700 k near-LOD triangles in total. Count after every larger build step.
 - Small details (weld beads, anchors, base plates, bolts) belong in a near LOD only; interiors that cannot be seen from
   outside get a distance cut-off; fewer tube segments for railings at distance; repeated parts as instances.
+
+## Finding and avoiding z-fighting in generated placeables (untested in game)
+- Check every finished i3d for coplanar, same-facing overlapping faces across all shapes in world space (near LOD): group triangles
+  by normal (~2°) and plane distance (< 5 mm), test real 2D overlap (separating axes + polygon clipping). Back-to-back faces do not
+  flicker and can be ignored. Water planes with mirror planes and tree branch cards overlap on purpose.
+- To find the source in a generator script, wrap the mesh builder's add function and record the calling line per part, then sum
+  overlap pairs by caller pairs.
+- Typical causes: concrete built from overlapping boxes (fix: voxel-style union of all boxes on a grid made of all box edges, emit
+  boundary faces, merge per plane into rectangles, close T-junctions by inserting neighbouring corner vertices on edges); steel parts
+  ending flush with the neighbour's face (fix: let one part end inside the other or step back >= 1.5 mm); bevel facets of rounded
+  boxes coplanar with sloped plates; mirrored halves overlapping in the middle (leave a gap); decals doubled at corners.
+- Let the build script run the check itself and fail above a small threshold, so the problem cannot come back unnoticed.
