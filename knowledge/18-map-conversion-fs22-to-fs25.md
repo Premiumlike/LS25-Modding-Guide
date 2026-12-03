@@ -563,3 +563,17 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Conveyor belts that look right: the base-game Grimme TC 80-16 / SL 80-22 use a 0.78 m belt inside a closed box frame (~0.9 m high, 1.65 m wide) with flared side boards on top, the return run inside the box and drums between the side plates. Thin open frames look wrong next to them.
 - Section renders of buildings without the game: clipping a triangle soup by triangle centre drops long faces (walls, floors). Clip geometrically against the box planes first (Sutherland–Hodgman per triangle), then render with a distant camera and small field of view.
 
+
+## Concrete rooms, gratings, signs and welded railings at base-game quality
+- **buildingShader** is what GIANTS uses for buildings: tiling base texture on uv0 plus `mMaskMap` on **uv1** (R = moss, G = ambient
+  occlusion, B = dirt; dirt colour from `mDirtDiffuse`). Variation `customParallax` adds `mParallaxMap`. Reference: mapEU
+  `electricityHouse`. A custom mask can be baked per texel (AO by ray casting, dirt by height above the floor, vertical leak streaks).
+  A second UV set in `.i3d.shapes` is the option bit `HAS_UV1 << 1`.
+- **Formwork concrete** can be derived from the seamless base-game texture `placeables/agi/sentinelGarage/sentinelGarageConcrete_*`
+  (one copy per 1.25 m panel, joints hide the seams, tie holes and pores added via a height field into diffuse/normal/specular).
+- **Grating**: `placeables/shared/sellingStationGeneric/metalGridGeneric_*` (opaque, 1 m per tile). **Signs**: atlas
+  `maps/textures/shared/signageUSDecals` (EXIT, emergency exit, danger, electrical hazard, …); an emissive copy of the material
+  (`<Emissivemap>` = same texture) gives lit exit signs. **Fire extinguisher**: reference `$data/shared/assets/extinguisher.i3d`.
+- **Welded railings**: continuous 42.4 mm handrail with bent tube ends, smaller 33.7 mm posts saddle-welded underneath along the true
+  intersection curve, knee rail fitted between posts with saddle welds, base plates with ring weld and anchors, toe board on lugs.
+  Avoid plain square/round bars pushed into each other.
