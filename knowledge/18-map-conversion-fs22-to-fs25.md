@@ -634,3 +634,5 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   - Rubber skirts are clamped onto the skirt board, not hung in front of it.
   - Chute sides overlap the head hood on the outside instead of sharing its plane, which would cause z-fighting.
   - Add-ons on the drive side stop before the shaft-mounted gear motor.
+- **A "crack you can see through" in a floor can be the texture itself.** `concreteIndustrial02` has a long dark scratch and light pebble specks. On a dark, dirty floor they read as a crack with holes in it. Map the texture through uv0 onto the spot before chasing geometry or shadows. Plain `concreteGeneric` avoids it.
+- **The mask G channel is baked AO.** buildingShader computes `bakedAO *= mMask.g`, and steel uses the vehicle vmask. It dims sky light. Under a ceiling, dim every surface uniformly, concrete and steel alike, below about 0.3 m under grade. A depth gradient leaves the ceiling bright and makes single steel parts look black.
