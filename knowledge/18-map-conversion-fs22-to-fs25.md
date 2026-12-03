@@ -627,3 +627,10 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   - Hydraulic hoses passing through the clevis lugs of the cylinder mount.
   - Gussets that stick out under an edge without carrying anything.
 - **Every opening that material passes through gets rubber flaps all around, held by a clamping bar.** Examples are a hopper slot above a belt or a wall passage of a conveyor.
+- **vertexPaintShader `terrainFormat`: the blended textures (`mBlended*`) are mapped in world space.** If a placeable sits rotated on the map, directional patterns run at an angle to the placeable's own joints. The broom-finish grooves of `concreteIndustrial01` are an example. Put directional textures in the main slot on your own uv0 and set vertex color R to 0 (no blending). The industrial normal map is in terrain format, with smoothness in B, so do not use it as a regular normal map.
+- **Conveyor details:**
+  - Clevis gaps must clear the largest part between the lugs.
+  - Hose sweeps need bend radii smaller than half of each segment, otherwise spikes appear.
+  - Rubber skirts are clamped onto the skirt board, not hung in front of it.
+  - Chute sides overlap the head hood on the outside instead of sharing its plane, which would cause z-fighting.
+  - Add-ons on the drive side stop before the shaft-mounted gear motor.
