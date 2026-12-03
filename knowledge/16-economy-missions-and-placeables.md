@@ -71,3 +71,17 @@ Money types and booking paths, selling prices, contracts, storages and fill unit
 ## Time and environment
 
 - `environment.currentDay`, `currentMonotonicDay`, `dayTime` (ms of day), `currentSeason`, `daysPerPeriod`, `missionInfo.plannedDaysPerPeriod`, `g_currentMission.time`, `timeScale`. 🔎 (WorkerCosts, MarketDynamics, FarmTablet) Real-time `dt` vs game time: [14](14-development-and-debugging.md).
+
+## Real bulk heaps from Lua (tested in FS25, 2026-12)
+- `DensityMapHeightUtil` (FS25) offers `tipToGroundAroundLine`, `getFillLevelAtArea`, `removeFromGroundByArea`, `getHeightAtWorldPos`,
+  `getCanTipToGround`, `getCanTipToGroundAroundLine`, `getFillTypeAtArea`, `clearArea`, `smoothAroundLine`, `changeFillTypeAtArea`.
+  `g_densityMapHeightManager:getIsValid(fillTypeIndex)` tells whether a fill type can form heaps.
+- `tipToGroundAroundLine(nil, liters, fillTypeIndex, sx, sy, sz, ex, ey, ez, innerRadius, radius, lineOffset, false, nil, false)`
+  returns `dropped, lineOffset`; the vehicle may be `nil`, start/end height above the terrain. 300 000 l were tipped in one call.
+- `getFillLevelAtArea(ft, sx, sz, wx, wz, hx, hz)` (parallelogram) returns `liters, pixels, totalPixels`;
+  `getHeightAtWorldPos(x, y, z)` returns `height, heapHeight`.
+- `removeFromGroundByArea(sx, sz, wx, wz, hx, hz, ft)` removes the material but returned 0 in the test - measure before/after.
+- Sugar beet (max surface angle 34°): 300 000 l on a 20 m line with radius 12 gave a 3.0 m high heap.
+- Loading heaps with a shovel/wheel loader only works on farmland owned by the player's farm (unowned farmland: no pickup; after
+  `gsFarmlandBuy <id>` it worked). The height manager also has `freeAccessAreas` / `getIsInFreeAccessArea`.
+- Heaps live in the density map, so they are saved with the savegame and synced by the game in multiplayer.
