@@ -597,3 +597,19 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   ending flush with the neighbour's face (fix: let one part end inside the other or step back >= 1.5 mm); bevel facets of rounded
   boxes coplanar with sloped plates; mirrored halves overlapping in the middle (leave a gap); decals doubled at corners.
 - Let the build script run the check itself and fail above a small threshold, so the problem cannot come back unnoticed.
+
+## Black smudges, steel through concrete and holes at slab edges in generated placeables (untested in game)
+- Black spots at joints, door frames and grilles of meshkit-style models with a baked vmask (AO in G): parts are pushed 1 mm into each
+  other to avoid z-fighting, so the hidden inner faces get AO ~0, and in a coarse shared atlas these islands bleed into visible
+  neighbours through mipmaps. Remove hidden, zero-area and duplicate triangles before building the atlas (also saves ~13 % triangles)
+  and keep the baked AO weak (lower bound ~0.55); the engine adds contact shadows itself.
+- Hidden-face tests that only ask "does the ray end inside a solid" are fine for free-standing vehicles, but inside a closed room
+  (basement, stairwell) every ray ends in the surrounding concrete and nearly everything is reported hidden. For interiors call a
+  triangle hidden only if every sample ray first hits a back face (sample point lies inside a body) or a front face closer than ~2 cm.
+- Let the build report steel vertices deeper than ~15 mm inside concrete: it catches stair stringers poking through a landing, motors
+  sitting in walls, conveyor heads in a neighbouring pit. Connect like real steelwork instead: stringer cut vertical + horizontal at
+  the landing with a bolted head plate on the slab edge, horizontal cut on an anchored base plate at the bottom; canopy cantilevers on
+  anchored wall plates, a frame under the sheet, tie rods with clevises on lugs.
+- With a ~1 m heightmap grid, never lower the terrain closer than ~1.5 m to a visible slab edge: the terrain cell spanning the edge
+  slopes steeply and shows as saw-tooth holes under the edge. Adjacent slabs should be one body with a shared vertex grid (mitred bevel
+  also at inner corners, bevel and side strips split at the same points as the top) to avoid gaps and T-junction cracks.
