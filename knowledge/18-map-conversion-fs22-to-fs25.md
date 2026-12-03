@@ -577,3 +577,11 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - **Welded railings**: continuous 42.4 mm handrail with bent tube ends, smaller 33.7 mm posts saddle-welded underneath along the true
   intersection curve, knee rail fitted between posts with saddle welds, base plates with ring weld and anchors, toe board on lugs.
   Avoid plain square/round bars pushed into each other.
+
+## Triangle budget for large custom placeables (measured on the base game)
+- Visible triangles (near LOD, per Shape node) of the FS25 mapEU productions: bakery 23 k, carpenter 19 k, spinnery 69 k,
+  sawmill 71 k, potato plant 108 k, soup factory 117 k, dairy 142 k, cement works 144 k, preserved food factory 171 k.
+- A large custom complex (e.g. a whole sugar factory) should stay within 4–5 large base-game productions, i.e. about
+  600–700 k near-LOD triangles in total. Count after every larger build step.
+- Small details (weld beads, anchors, base plates, bolts) belong in a near LOD only; interiors that cannot be seen from
+  outside get a distance cut-off; fewer tube segments for railings at distance; repeated parts as instances.
