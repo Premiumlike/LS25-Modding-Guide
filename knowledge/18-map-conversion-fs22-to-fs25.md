@@ -613,3 +613,17 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - With a ~1 m heightmap grid, never lower the terrain closer than ~1.5 m to a visible slab edge: the terrain cell spanning the edge
   slopes steeply and shows as saw-tooth holes under the edge. Adjacent slabs should be one body with a shared vertex grid (mitred bevel
   also at inner corners, bevel and side strips split at the same points as the top) to avoid gaps and T-junction cracks.
+
+## "Cracks" in floors that are really atlas seams, and cellars that are lit by the sky
+
+- **A thin sparkling line across a flat floor, changing with distance or camera height, is often a seam in the mask atlas, not a hole or a shadow artifact.** If a floor is made of two pieces (for example a landing plus a door threshold), the two pieces can end up far apart in the shared uv1 mask atlas. With a 4-pixel gutter, the 4x4 BC1 blocks and the downsampled mip levels mix texels of the neighbouring island into the seam. Fixes:
+  - Use a gutter of at least 16 px. Raise the atlas resolution if that costs too much texel density.
+  - Build each mip level only from texels that belong to an island (alpha = coverage, weighted 2x2 average, then re-dilate the gutter at every level).
+  - Diagnose in this order: identify the exact spot from the screenshot, then scan the floor triangles for T-junctions and gaps with downward rays, then check the uv1 islands along the line. Only after that suspect lights or shadows.
+- **Underground rooms are lit by the sky ambient in daylight.** Ray-traced AO with a 1–1.5 m reach sees a large cellar as open. Darken the AO (G) channel of the building mask by depth below grade: for example full value down to 0.3 m below grade, falling to 55% at 2.3 m. Make the lamps a bit brighter to compensate. *(Untested in game: whether the G channel only dampens ambient light.)*
+- **Ceiling lamps in small rooms: use a downward spot without a shadow map (about 120° cone) instead of a point light.** A point light without shadows shines through the walls onto any surface that faces it, such as the underside of a roof overhang outside. Surfaces above a downward spot are outside its cone.
+- **Check add-ons against all steel parts, not just against concrete.** Typical mistakes:
+  - Pull-cord stands and switch boxes poking through 45° conveyor skirt boards.
+  - Hydraulic hoses passing through the clevis lugs of the cylinder mount.
+  - Gussets that stick out under an edge without carrying anything.
+- **Every opening that material passes through gets rubber flaps all around, held by a clamping bar.** Examples are a hopper slot above a belt or a wall passage of a conveyor.
