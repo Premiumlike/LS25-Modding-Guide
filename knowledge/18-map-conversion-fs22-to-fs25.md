@@ -597,6 +597,11 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   ending flush with the neighbour's face (fix: let one part end inside the other or step back >= 1.5 mm); bevel facets of rounded
   boxes coplanar with sloped plates; mirrored halves overlapping in the middle (leave a gap); decals doubled at corners.
 - Let the build script run the check itself and fail above a small threshold, so the problem cannot come back unnoticed.
+- Because the check groups planes up to ~5 mm apart, a small step back is not enough for parallel faces of different parts:
+  keep >= 6 mm (pipe clamp radius = pipe + 8 mm) or bury the part (hood starts inside the grille, feet 10 mm into the floor).
+- Hoses to a part that rotates (tipping-platform cylinder) should end at a port block on its pivot axis, so the hose end stays
+  attached while the part moves; the moving part itself is a separate animated node and is excluded from the check.
+- When a ceiling or floor is lowered locally (pit under a tipping platform), cut the beam boxes around it, or they stay as a concrete rib in the pit.
 
 ## Black smudges, steel through concrete and holes at slab edges in generated placeables (untested in game)
 - Black spots at joints, door frames and grilles of meshkit-style models with a baked vmask (AO in G): parts are pushed 1 mm into each
