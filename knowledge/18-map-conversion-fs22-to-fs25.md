@@ -611,6 +611,14 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Hidden-face tests that only ask "does the ray end inside a solid" are fine for free-standing vehicles, but inside a closed room
   (basement, stairwell) every ray ends in the surrounding concrete and nearly everything is reported hidden. For interiors call a
   triangle hidden only if every sample ray first hits a back face (sample point lies inside a body) or a front face closer than ~2 cm.
+- A hidden-face mask alone still tears holes in dense machinery. Ring gaps under fan hoods, faces between ribs and edge strips under
+  covers look hidden to hemisphere rays but are visible at an angle (about 30 % of the candidates in one test). Treat the mask only as a
+  candidate list. Keep a candidate if (a) a hemisphere ray from any test point (centre, near-corner and edge-midpoint points, plus
+  random points) escapes or first hits a front face farther than ~3 cm away, or (b) a ray from any of a few thousand random free-space
+  viewpoints reaches the test point first. Reject viewpoints whose first hit in any of 14 directions is a back face, because those lie
+  inside a body. Remove only what neither test sees. Keep removed triangles as occluders when baking AO. Verify with a before/after
+  ray test from independent viewpoints, where a ray travelling more than 5 mm farther than before means a hole. Seed the check with
+  deliberately deleted triangles to show that it can catch holes. ✅ (map build, 0 holes in 32 M rays)
 - Let the build report steel vertices deeper than ~15 mm inside concrete: it catches stair stringers poking through a landing, motors
   sitting in walls, conveyor heads in a neighbouring pit. Connect like real steelwork instead: stringer cut vertical + horizontal at
   the landing with a bolted head plate on the slab edge, horizontal cut on an anchored base plate at the bottom; canopy cantilevers on
