@@ -602,6 +602,11 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Hoses to a part that rotates (tipping-platform cylinder) should end at a port block on its pivot axis, so the hose end stays
   attached while the part moves; the moving part itself is a separate animated node and is excluded from the check.
 - When a ceiling or floor is lowered locally (pit under a tipping platform), cut the beam boxes around it, or they stay as a concrete rib in the pit.
+- Conveyor galleries and steel towers: where two railings meet at a corner, both put a post on the shared point; remember post
+  foot points globally (across parts) and place each only once. Corner flashings and parapet strips made of two strips must not overlap
+  in the corner. Keep lintels 1 cm off the reveal flashing and let them end inside the columns. Put gusset plates >= 6 mm outside the
+  outer faces of posts and diagonals. Concrete from boxes: floor only between the walls, walls only up to the slab underside, otherwise
+  hidden end faces lie on top of each other and clutter the check.
 
 ## Black smudges, steel through concrete and holes at slab edges in generated placeables (untested in game)
 - Black spots at joints, door frames and grilles of meshkit-style models with a baked vmask (AO in G): parts are pushed 1 mm into each
