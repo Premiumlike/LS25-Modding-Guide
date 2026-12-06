@@ -619,6 +619,14 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   inside a body. Remove only what neither test sees. Keep removed triangles as occluders when baking AO. Verify with a before/after
   ray test from independent viewpoints, where a ray travelling more than 5 mm farther than before means a hole. Seed the check with
   deliberately deleted triangles to show that it can catch holes. ✅ (map build, 0 holes in 32 M rays)
+- **Occlusion culling works per shape.** FS25 culls a shape only as a whole, by frustum, by clipDistance, or when it is completely
+  behind an occluder. One merged shape that spans a whole basement is drawn whenever any part of it is visible, for example through a
+  floor opening. Split big static meshes by location into tiles of about 6 x 6 m, with separate tiles above and below grade (standard engine behaviour, not measured in FS25).
+  Occlusion behind walls needs dedicated invisible shapes with `nonRenderable="true" occluder="true"`. The base game has 135 of them in
+  93 placeables, for example cerealFactory `occluderMesh` with 30 triangles and clipDistance 400. Keep them strictly inside solid
+  material such as a floor slab, never across openings, or whatever is seen through the opening disappears. One way to find solid
+  slab cells is to cast rays down from above: the first hit is the top surface and the exit hit is at least slab-thick below. ❓ The
+  in-game gain has not been measured yet.
 - Let the build report steel vertices deeper than ~15 mm inside concrete: it catches stair stringers poking through a landing, motors
   sitting in walls, conveyor heads in a neighbouring pit. Connect like real steelwork instead: stringer cut vertical + horizontal at
   the landing with a bolted head plate on the slab edge, horizontal cut on an anchored base plate at the bottom; canopy cantilevers on
