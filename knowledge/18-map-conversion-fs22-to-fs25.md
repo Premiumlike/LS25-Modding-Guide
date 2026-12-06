@@ -628,6 +628,7 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   material such as a floor slab, never across openings, or whatever is seen through the opening disappears. One way to find solid
   slab cells is to cast rays down from above: the first hit is the top surface and the exit hit is at least slab-thick below. In one test (rough, not a controlled
   measurement) the frame rate above a large basement rose from about 170–190 FPS to about 240 FPS after tiling plus slab occluders, with no visible popping.
+- **Fewer draw calls without losing culling.** After tiling, many tiles are tiny edge fragments. Merge pieces below ~2000 triangles into the neighbouring tile that has the same material, the same clipDistance and the same layer (above/below the occluder slab), keeping the merged footprint within ~1.5 tiles; simply concatenate the vertex buffers so the image stays bit-identical. In one large placeable this cut visible shapes from 525 to 403. Animated nodes usually already hold one shape per material; when counting merge candidates, group by node instance, not by node name.
 - Let the build report steel vertices deeper than ~15 mm inside concrete: it catches stair stringers poking through a landing, motors
   sitting in walls, conveyor heads in a neighbouring pit. Connect like real steelwork instead: stringer cut vertical + horizontal at
   the landing with a bolted head plate on the slab edge, horizontal cut on an anchored base plate at the bottom; canopy cantilevers on
