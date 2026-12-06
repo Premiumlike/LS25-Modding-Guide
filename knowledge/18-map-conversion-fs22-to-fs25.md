@@ -677,3 +677,15 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Copying original ground patches onto a regraded area also copies their dirt layers, which then show up as brown patches on rocky
   embankments. Repaint the whole embankment band (toe to crest, regardless of slope) from dirt to grass, and paint small grass islands
   under trees that end up on rock.
+
+## Believable pipework on generated placeables (approved from renders, final game test pending) ❓
+- Tank connections: fill at the top, draw-off at the bottom with a valve; own radial nozzle with reinforcement pad and flange. Check the
+  base-game tank for attachments first (lightning rods every 45°, nameplate) and place nozzles in the gaps.
+- Bends: small bend radius with thin girth welds at the tangent points; tees with a weld loop instead of a saddle collar. No flange at a
+  bend; keep flanges at least 0.5 m away from bends, tees and supports.
+- Flanges are always bolted (M16, 8 bolts up to DN200, 12 from DN300). Washers 2.9 mm above the face show up in the z-fighting check but
+  are harmless.
+- Line ends: about 0.6 m past the last branch, bolted blind flange, support directly underneath. Never metres of free overhang.
+- Supports: pipe sits 0.5 mm into the beam and is held by a U-bolt (16 mm rod over the pipe, legs through the beam, nuts underneath).
+  Close any air gap between pipe and beam with a bearing plate, otherwise pipes look like they roll off the rack.
+- `path_sweep`: the up reference must not be parallel to any segment, or you get NaN and inverted faces.
