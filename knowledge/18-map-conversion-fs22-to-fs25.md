@@ -625,8 +625,8 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   Occlusion behind walls needs dedicated invisible shapes with `nonRenderable="true" occluder="true"`. The base game has 135 of them in
   93 placeables, for example cerealFactory `occluderMesh` with 30 triangles and clipDistance 400. Keep them strictly inside solid
   material such as a floor slab, never across openings, or whatever is seen through the opening disappears. One way to find solid
-  slab cells is to cast rays down from above: the first hit is the top surface and the exit hit is at least slab-thick below. ❓ The
-  in-game gain has not been measured yet.
+  slab cells is to cast rays down from above: the first hit is the top surface and the exit hit is at least slab-thick below. In one test (rough, not a controlled
+  measurement) the frame rate above a large basement rose from about 170–190 FPS to about 240 FPS after tiling plus slab occluders, with no visible popping.
 - Let the build report steel vertices deeper than ~15 mm inside concrete: it catches stair stringers poking through a landing, motors
   sitting in walls, conveyor heads in a neighbouring pit. Connect like real steelwork instead: stringer cut vertical + horizontal at
   the landing with a bolted head plate on the slab edge, horizontal cut on an anchored base plate at the bottom; canopy cantilevers on
