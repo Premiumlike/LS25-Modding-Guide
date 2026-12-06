@@ -661,3 +661,19 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - **The mask G channel is baked AO.** buildingShader computes `bakedAO *= mMask.g`, and steel uses the vehicle vmask. It dims sky light. Under a ceiling, dim every surface uniformly, concrete and steel alike, below about 0.3 m under grade. A depth gradient leaves the ceiling bright and makes single steel parts look black.
 - **Path-sweep spikes:** if an intermediate node of a swept tube (hose, pipe) lies behind the end point (a turn of about 180°), or a bend radius is longer than the neighbouring segment, the mesh shoots out a spike that can be metres long. Have the sweep function warn on turns over 150° or on bends longer than half a segment, and fix every warning.
 - **Interior lighting does not exist for placeables in FS25.** An underground room is brighter by day than by night because the sky light applies to the whole map. Baked AO in the mask barely helps on buildingShader and makes vehicleShader steel look black. `indoorAreas` only control rain, snow and indoor sound. Treat such rooms as normal buildings.
+
+## Moving and multiplying parts of a base-game placeable (untested in game) ❓
+- Several props (e.g. the metal silos of sugarMillAS) often share one mesh, but each one is a set of separate connected components.
+  Cut all components lying fully inside the prop's footprint from the original shape (static collision with a cooked `tm` block:
+  replace the removed triangles by a copy of a remaining one instead of deleting them, so the cooked tree stays valid).
+- Copy one prop's triangles into its own shape, re-centred on the prop, with a new bounding sphere, and reference that shape from
+  several TransformGroups. Keep the original materials and LOD distances.
+- Give the copies a convex-hull collision (kinematic, cooked `cm` hull) instead of trying to move the triangle-mesh collision.
+- Append new nodes as the **last child** of the root: `i3dMapping` paths in the placeable XML are child indices.
+- Props from a second, separately loaded i3d (cameras, decals) can be duplicated by copying the XML line with a new translation/rotation.
+  Yaw for an outward normal n on a cylinder wall: `θ = atan2(−n_z, n_x)` when the prop's local +x points away from the wall.
+
+## Dirt patches on new embankments after copying ground pieces (untested in game) ❓
+- Copying original ground patches onto a regraded area also copies their dirt layers, which then show up as brown patches on rocky
+  embankments. Repaint the whole embankment band (toe to crest, regardless of slope) from dirt to grass, and paint small grass islands
+  under trees that end up on rock.
