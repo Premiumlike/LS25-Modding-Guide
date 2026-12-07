@@ -694,3 +694,10 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Supports: pipe sits 0.5 mm into the beam and is held by a U-bolt (16 mm rod over the pipe, legs through the beam, nuts underneath).
   Close any air gap between pipe and beam with a bearing plate, otherwise pipes look like they roll off the rack.
 - `path_sweep`: the up reference must not be parallel to any segment, or you get NaN and inverted faces.
+
+### Underground structures on the 1 m terrain grid
+- Lower the terrain under a buried channel along the real underside of its floor, piece by piece (a flat pit floor at the head, a flat-bottomed first sloped piece), not along the belt slope only, and shift the target by one grid step (1 m). Otherwise the terrain pokes through the floor.
+- Every buried annex (connecting corridor) needs its own lowering. If lowering is only allowed where a ±1.5 m square lies fully under concrete, the test must know every slab, including later ones. Otherwise a 1 m terrain slope remains at the edge and cuts through walls and ceiling.
+- A filter that drops "underground outer faces" by position also drops any new underground room. Give new rooms their own material group.
+- Belt transfers that look real: discharge hood and chute on the upper belt, about 1.6 m drop, a hopper when the direction changes (top aligned with the upper belt, outlet with the lower one), and on the lower belt a tail plate with a rubber seal plus skirt boards (plate, round tube on top, rubber skirt).
+
