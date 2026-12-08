@@ -730,3 +730,24 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   underside. Cut in two layers: the lower part up to where the roof underside meets the slab underside, the top layer up to where the roof
   top meets the slab top. Both end faces are then hidden inside the roof. Verify with a height profile across the edge. Do not filter
   triangles by centroid when probing, or large slab triangles drop out.
+
+## Making a big generator step fast: cached stages, threaded ray tests, vectorised rasters
+A generated factory placeable (three independent buildings plus a cellar) took ~520 s per build; afterwards 33 s with warm caches and
+20–35 s for a small change to one part, with every output byte-identical to the old build (`cmp` on i3d, shapes, xml and all mask dds).
+- Profile first (`python -m cProfile`). The biggest costs were repeats, not maths: a helper rebuilt a whole sub-model five times, and
+  whole shape entities were deep-copied just to change their id. Patch the id in the bytes instead (int32 name length, name padded to
+  4 bytes, then the uint32 id).
+- Cache stages by how often they change: geometry (key over input files, `inspect.getsource` of the used functions and constants), then
+  atlas/masks keyed on the *content* of the geometry result rather than on the scripts.
+- Run independent parts as parallel subprocesses with one log each; measure each part's runtime with `poll()`. A child started with
+  `python -I` ignores `PYTHONIOENCODING`; pass `-X utf8` instead.
+- Embree releases the GIL while tracing: one trimesh `RayMeshIntersector` can be shared by many threads (400k rays: 0.148 s -> 0.033 s)
+  without rebuilding the scene per process. Splitting the rays keeps results identical as long as each ray returns one result;
+  `multiple_hits=True` returns hits round by round, not per ray, so do not split those calls.
+- Vectorise per-triangle raster loops by grouping triangles by (stepped) bounding-box size; resolve "last writer wins" with
+  `np.unique` on the reversed pixel indices. Stacked `np.matmul` matches per-triangle `@` bit for bit; `einsum` or hand-written sums
+  differ in the last digit.
+- Serialise independent shapes in a process pool, balancing packets by triangle count, and restore the original order. Windows pools
+  use `spawn` and re-import `__main__`, so guard start-up checks with `if __name__ == '__main__'`.
+- Run lossless shrinking only on request. Steps that read the generated building's geometry (yard layout) still need a full rebuild
+  before a test release; for quick checks write only the building into the mod and warn if its footprint changed.
