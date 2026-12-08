@@ -726,3 +726,7 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Platforms in a steel-frame brick tower: do not let main beams end in front of the wall. Put ring beams at beam height and bolt the
   beams to them (or to column flanges) with end plates. Support every grating edge along a wall on an 80 × 8 angle, bolted to the ring
   beam or anchored in the brick wall. Columns that pass through a grating stand on a beam below it, never on the grating.
+- Step where a sloped concrete roof emerges from a slab: if slab and roof slab differ in thickness, do not align the cut-out with the
+  underside. Cut in two layers: the lower part up to where the roof underside meets the slab underside, the top layer up to where the roof
+  top meets the slab top. Both end faces are then hidden inside the roof. Verify with a height profile across the edge. Do not filter
+  triangles by centroid when probing, or large slab triangles drop out.
