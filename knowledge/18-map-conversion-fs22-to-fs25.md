@@ -710,3 +710,19 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - A filter that removed every face "below the floor" past a station also removed a visible step face lying exactly on that station. Keep a margin on such limits and run a ray test after every filter (trimesh + embree, rays from inside the room outwards): only intended openings may remain open.
 - Brick walls: planar UVs with the origin at the building corner (keep values below ~16 to avoid precision shimmer), scale 1/1.6 m, 22 cm thick wall, separate reveal faces, coping over the full thickness; `customParallax` with the grain silo brick textures.
 - Animated door in a script-generated placeable: store the leaf shapes relative to the hinge, i3d `TG door (hinge position) → hinge → kinematic collision shape → leaf shapes`, plus a trigger shape (collisionFilterGroup 0x20000000, mask 0x100000). In the placeable XML add an `animatedObject` (rotation 0 → "0 -95 0") and i3dMappings; read the node indices from the finished i3d instead of counting by hand.
+
+## Belt skirts in the troughing transition, door swing direction, flat lintels, tower platforms (untested in game) ❓
+- A belt skirt must follow the belt through the troughing transition. Near head and tail pulleys the belt runs flat and only reaches full
+  troughing after about 1.2 m. A skirt whose lower edge is computed for the full trough leaves a tapering gap (up to 18 cm) right where
+  the loading hopper sits. Lower edge = wing height × troughing factor(s) + 1 cm, built piecewise at the kinks of the factor. Extend
+  skirt plates and the tail plate under the back wall of the hopper.
+- Leak test for hoppers: from a grid in the discharge area, cast a few hundred rays downwards per point. A ray that hits nothing or only
+  hits 0.45 m below the belt marks a hole. Converting the exit point into belt coordinates (s, q, h) shows the cause directly.
+- Do not guess the swing angle of a door in a rotated wall. Placeable-local space can be mirrored against your build frame. Rotate the
+  leaf centre around the hinge's Y axis for +95° and −95° and keep the one that moves outwards. Check the rotation sense against a door
+  that already works. With several doors, give each one its own node, saveId, i3dMappings, collision and trigger.
+- Flat lintel under a sloped ceiling: cut the ceiling slab back to the corridor ceiling height over the wall thickness (flat underside
+  up to the point where the sloped ceiling is higher anyway). Otherwise a wedge hangs into the corridor.
+- Platforms in a steel-frame brick tower: do not let main beams end in front of the wall. Put ring beams at beam height and bolt the
+  beams to them (or to column flanges) with end plates. Support every grating edge along a wall on an 80 × 8 angle, bolted to the ring
+  beam or anchored in the brick wall. Columns that pass through a grating stand on a beam below it, never on the grating.
