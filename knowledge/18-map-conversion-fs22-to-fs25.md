@@ -768,3 +768,8 @@ A generated factory placeable (three independent buildings plus a cellar) took ~
 - "Unable to find ai navigation spline for ai navigation blocker" at copied railway crossings: the blocking positions are children
   of the barrier bases; moving the bases outwards for a wider road moves them away from a centre-line AI spline as well. Move them back.
 - Not fixable by script: the terrain occluder cache (written by GIANTS Editor on save), the core LOD tile warning on very large maps.
+- At oblique railway crossings, put the blocking positions on the road centre line where it crosses the barrier line (parallel to
+  the track through the barrier bases) and turn them along the road; the base-game template assumes a perpendicular road.
+- "abrupt change of traffic spline direction" (logged only once a car drives there): traffic lanes that meet in a point at a
+  turnaround (end of one lane = start of the opposite lane, a 180° turn on the spot). Build the turnaround as a half circle from
+  lane to lane with a point every ~15°.
