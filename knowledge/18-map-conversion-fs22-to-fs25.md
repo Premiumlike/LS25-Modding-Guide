@@ -704,6 +704,19 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Two concrete slabs without a visible seam: if a rotated slab slides under one with an edge chamfer, the chamfer reads as a line. Put the lower slab only 4 mm below (no z-fighting), drop the chamfer where the slabs touch (split the chamfer at the crossing points) and use a world-space concrete material on both so the pattern continues.
 - A new savegame starts the player at the `careerStartPoint` node of the map i3d (world coordinates), not at the farmhouse `spawnNode`.
 - Do not leave gaps between walkable collision hulls (stair ramp, grating). With a 20 cm gap the foot drops in and the next edge becomes a step the player cannot climb (above roughly 0.25 m). Let walkable hulls overlap and check a floor profile along the path (highest hull top every 10 cm, flag jumps).
+- Check passages with the player capsule, not by eye. A gap that looks open can be closed for the player (radius about 0.3 m): the
+  diagonal distance between a wall corner and the corner of a raised platform was 0.6 m. Rasterise all non-trigger collisions between
+  0.35 and 1.85 m above the floor into a top view (2 cm cells), dilate by 0.3 m and check that the free area connects the entrances.
+  Aim for at least about 0.75 m clear width at the narrowest point.
+- Stairs: one riser height for the whole flight (height / round(height / 0.175)), no leftover step at the top or bottom, one fixed
+  tread (e.g. 0.26 m). If the stair has to follow a flatter floor, add an intermediate landing instead of mixing tread depths. Mark
+  landing edges with the nosing as well.
+- A stair arriving at an angle on an axis-aligned landing: move the landing edge so the nosing of the top step lies completely in front
+  of it and cut the last (landing-height) tread at the landing edge; otherwise step and landing interpenetrate diagonally. Keep grating
+  bars at 90° to the nosing on every step of the flight and parallel to the main beams on the platforms.
+- Copings and similar frames: build one body from mitred pieces without rounded edges and leave out the mitre faces between pieces
+  (coincident inner faces flicker and fail an overlap check). Four rounded boxes overlapping at the corners read as "bars pushed together".
+- Open pipes show the sky through their back faces; put a dark disc a few centimetres inside a downpipe below the gutter head.
 - When parts are placed on a fixed pitch per segment, a per-segment end margin drops parts near every segment boundary. Use one global grid and apply end margins only at the real ends.
 
 ## Face filters that delete "hidden" faces can open holes; brick UVs; doors in generated placeables (untested in game) ❓
