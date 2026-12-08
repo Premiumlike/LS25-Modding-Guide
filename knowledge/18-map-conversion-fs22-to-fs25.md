@@ -751,3 +751,20 @@ A generated factory placeable (three independent buildings plus a cellar) took ~
   use `spawn` and re-import `__main__`, so guard start-up checks with `if __name__ == '__main__'`.
 - Run lossless shrinking only on request. Steps that read the generated building's geometry (yard layout) still need a full rebuild
   before a test release; for quick checks write only the building into the mod and warn if its footprint changed.
+- Duplicate `fileId`s in a generated i3d: when a referenced i3d and a texture share one `fileId`, the game logs
+  `Error: Can't load resource '...'` for the reference even though the file exists, and the reference is missing in game. Check the
+  `<Files>` list for duplicate ids before hunting for missing files, and make the generator fail on duplicates.
+
+## Working through yellow log warnings of a large map (untested in game) ❓
+- "Reference i3d ... has more than one root node": base-game prop files with several roots (e.g. `gardenChairAndTables.i3d`, table +
+  chair) only load their first root as a ReferenceNode. Write one small i3d per root into the mod, pointing `externalShapesFile` at a
+  1:1 copy of the shapes file and keeping `$data` textures. In mapEU there are 2–4 chairs per table, 1.3–1.6 m from its centre,
+  local +z facing the table (±15°).
+- "Missing clear/indoor/leveling/ai update areas" on simple placeables: empty elements as in base-game decoration (`<clearAreas/>`,
+  `<leveling/>`, `<indoorAreas/>`, `<ai><updateAreas/></ai>`) are enough.
+- "Lifetime has to be greater than 0": FS22 train wagons used `<lifetime>0</lifetime>`; use 600.
+- "UnloadingStation does not have a regular UnloadTrigger for fillType 'GRAPE'": a pallet trigger with `fillTypeCategories` that
+  include bulk goods; list the station's fill types with `fillTypes="..."` instead.
+- "Unable to find ai navigation spline for ai navigation blocker" at copied railway crossings: the blocking positions are children
+  of the barrier bases; moving the bases outwards for a wider road moves them away from a centre-line AI spline as well. Move them back.
+- Not fixable by script: the terrain occluder cache (written by GIANTS Editor on save), the core LOD tile warning on very large maps.
