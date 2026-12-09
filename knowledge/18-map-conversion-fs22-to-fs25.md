@@ -726,6 +726,7 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
   looks empty from below. Window bands must not start behind the wall flashing - shorten the band and its frame. For a flat-roof tower,
   put the roof just above the window head behind a ~0.3 m parapet with coping, show the roof beams inside and drain through a spout,
   gutter head and downpipe.
+- "Make it exactly like building X": copy the reference's dimensions, material slot and builder functions 1:1 (render the reference and read its build code first) instead of re-creating it by eye. Drop wide foundation rims next to a plinth, add a step at floor level in front of doors, and keep column base plates inside the plinth/wall.
 - When parts are placed on a fixed pitch per segment, a per-segment end margin drops parts near every segment boundary. Use one global grid and apply end margins only at the real ends.
 
 ## Face filters that delete "hidden" faces can open holes; brick UVs; doors in generated placeables (untested in game) ❓
