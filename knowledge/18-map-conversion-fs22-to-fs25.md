@@ -796,3 +796,8 @@ A generated factory placeable (three independent buildings plus a cellar) took ~
 - "abrupt change of traffic spline direction" (logged only once a car drives there): traffic lanes that meet in a point at a
   turnaround (end of one lane = start of the opposite lane, a 180° turn on the spot). Build the turnaround as a half circle from
   lane to lane with a point every ~15°.
+
+- **Connecting a truss bridge to a wall:** avoid one small end plate per member (looks assembled, oblique walls leave members ending in
+  the air or inside the wall). Use one anchor plate (~30 mm) on the wall face, cut every member at its front face with a single
+  half-space, and add through-bolts with nuts/anchor plates visible on the inside. Inside parts belong to the neighbouring building's
+  mesh part if the bridge part is clipped at the wall.
