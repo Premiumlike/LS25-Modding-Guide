@@ -717,6 +717,15 @@ At the FS22 railroad silos GIANTS places a regular `electricityPole` directly in
 - Copings and similar frames: build one body from mitred pieces without rounded edges and leave out the mitre faces between pieces
   (coincident inner faces flicker and fail an overlap check). Four rounded boxes overlapping at the corners read as "bars pushed together".
 - Open pipes show the sky through their back faces; put a dark disc a few centimetres inside a downpipe below the gutter head.
+- Measure the cross-section of every new steel profile from the built triangles, not from the call: a 140 x 80 cross beam built with
+  width and height swapped left the struts 3 cm short and the posts 3 cm inside it, and the gusset plates looked wrong. Use one gusset
+  plate per node (a quad over both struts, free edges perpendicular to the struts), not one per strut - two plates on one face overlap.
+- Close leftover gaps between a landing, a platform edge and machinery over an opening with grating plus an edge flat, 4-6 mm from the
+  neighbouring faces (flicker distance). Check with a top-down height map (rays from above, mark anything well below the walking surface).
+- A canopy needs the same structure right up to the wall it joins (truss, purlins, cross beam on wall plates with anchors); bare sheet
+  looks empty from below. Window bands must not start behind the wall flashing - shorten the band and its frame. For a flat-roof tower,
+  put the roof just above the window head behind a ~0.3 m parapet with coping, show the roof beams inside and drain through a spout,
+  gutter head and downpipe.
 - When parts are placed on a fixed pitch per segment, a per-segment end margin drops parts near every segment boundary. Use one global grid and apply end margins only at the real ends.
 
 ## Face filters that delete "hidden" faces can open holes; brick UVs; doors in generated placeables (untested in game) ❓
