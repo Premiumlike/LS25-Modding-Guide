@@ -801,3 +801,9 @@ A generated factory placeable (three independent buildings plus a cellar) took ~
   the air or inside the wall). Use one anchor plate (~30 mm) on the wall face, cut every member at its front face with a single
   half-space, and add through-bolts with nuts/anchor plates visible on the inside. Inside parts belong to the neighbouring building's
   mesh part if the bridge part is clipped at the wall.
+
+### Shortened shapes keep their precooked collision
+If a script shortens an existing shape's geometry (e.g. an old FS22 rail piece), the precooked collision attachment in the .i3d.shapes
+stays as it was, so the full original length is still solid in game. Clear the attachment; FS25 then cooks collision from the new
+geometry at load time ("Mesh cooking" log line). Loaded prefab pallets often collide only at pallet height (~0.17 m); add stacked,
+unscaled copies of the collision box up to the load's top.
