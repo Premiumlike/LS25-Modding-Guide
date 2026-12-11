@@ -815,3 +815,7 @@ smoothstep blend back into the existing terrain, keeping road surfaces protected
 terrain change at its position, put ground props (and whole stacks, keeping their relative offsets) on the yard height, and stand them
 upright by reducing the rotation to pure yaw taken from the rotated x axis (`yaw = atan2(-x_z, x_x)`, GIANTS Euler XYZ order; note that
 `180 β 180` is already upright, i.e. yaw 180 − β). Move nearby trees in the blend band by the same terrain delta.
+To keep a yard free of grass, clearing the foliage density maps right after the yard step is not enough when a later vegetation pass
+fills open ground: add the yard area to that pass's "keep clear" mask as well. Extend the paved ground texture under the fence by copying
+all terrain weight layers from the nearest paved pixel (distance transform with return_indices), using a slightly larger mask than the
+foliage mask so no bare grass strip remains along the fence.
