@@ -807,3 +807,11 @@ If a script shortens an existing shape's geometry (e.g. an old FS22 rail piece),
 stays as it was, so the full original length is still solid in game. Clear the attachment; FS25 then cooks collision from the new
 geometry at load time ("Mesh cooking" log line). Loaded prefab pallets often collide only at pallet height (~0.17 m); add stacked,
 unscaled copies of the collision box up to the load's top.
+
+### Levelling a yard under frozen decoration
+If yard props were placed on a terrain transition band, they end up tilted (aligned to the slope) or floating. Level the whole yard as one
+surface (no per-object pads, which leave edges): convex hull of the fence posts plus ~1.5 m set to the yard height, then a ~5 m
+smoothstep blend back into the existing terrain, keeping road surfaces protected. Then re-place the frozen props once: shift each by the
+terrain change at its position, put ground props (and whole stacks, keeping their relative offsets) on the yard height, and stand them
+upright by reducing the rotation to pure yaw taken from the rotated x axis (`yaw = atan2(-x_z, x_x)`, GIANTS Euler XYZ order; note that
+`180 β 180` is already upright, i.e. yaw 180 − β). Move nearby trees in the blend band by the same terrain delta.
