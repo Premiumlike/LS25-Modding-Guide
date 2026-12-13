@@ -581,3 +581,13 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   color="r g b 1" uiColor="…" isDefault="true"/>…` (base game `rudolfHormann/cargoHangarBig`). The slot name must be stored on the paint
   shapes in the .shapes file; the colour acts as the vehicleShader `colorScale`. Variants with/without an add-on can share one .shapes
   file with two i3d files (one simply omits the nodes). Untested in game.
+
+## FS17 vehicles to FS25
+
+- FS17 `.i3d.shapes` are version 5 (same as FS19), i3d version 1.6, so the FS19 geometry path works unchanged.
+- FS17 has no colorMask/detail array: the colour is painted into `<name>_diffuse`, plus `_normal` and `_specular`.
+- The FS17 glossMap is not an FS25 vmask. FS17 `vehicleShader.xml`: R = roughness/gloss, G = ambient occlusion, B = dirt mask (`texDirt = 1 - B`, higher gets dirty earlier), A = colour mask. FS25 vmask: R = paint wear, G = AO, B = dirt. Build the vmask as (R 0, G, B) from the FS17 `_specular`; copying R makes wear appear wherever FS17 was glossy. (Not yet confirmed in game.)
+- FS25 colour formula (`vehicleShader.xml`): `baseMap * detailDiffuse * colorScale`. Use the FS17 diffuse as baseMap with a white detail diffuse (`metallic/clear_diffuse`), `flat_normal` and the gloss of `calibratedPaint_specular` (with its clear-coat values).
+- Windows like base-game FS25 tractors: `$data/shared/window_diffuse` + `window_vmask`, detail clear/flat/`grainSmall_specular`, alpha blending, `alphaBlendingClipThreshold 0`.
+- FS17 `emissiveLightsShader` (coronas, light surfaces), `numberShader` (speedometer) and planar mirrors do not exist in FS25: hide those shapes and add lights via `realLights`/`sharedLight` in the vehicle XML.
+- The FS17 vehicle XML (descVersion 32) uses the old flat format (`<motorSound file="...wav">`, `index="0>5"`): rewrite it in the FS25 format instead of converting it.
