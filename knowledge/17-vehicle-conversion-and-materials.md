@@ -673,3 +673,14 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
 
   Whether the bottom-arm reset (`bottomArm#resetSpeed`) overrides that `objectChange` is still unverified.
 - On a carrier with a fixed body, the body's hose `<target>` only needs the hitch joint index added to `attacherJointIndices`.
+- A better low hitch than the asset block above follows the GIANTS Terra Variant 585: a drawbar shape (`detachedAttacher`) is a child of the bottom-arm translation node, and the `trailerLow` joint sits inside it.
+  - Three `objectChange` entries on that joint set the active pose of the lower arms, the drawbar and the upper link.
+  - The three-point joint hides the drawbar while it is in use.
+
+  When moving the drawbar to another carrier, compute its pose from world space instead of copying local values: match the arm-end height and the drawbar orientation. Bottom-arm frames are tilted differently and arm lengths differ between vehicles.
+- To show a copy of part of a skinned merge mesh somewhere else:
+  1. Run a box-split on a scratch copy.
+  2. Take only the new shape, give it a new id, and add it to the real `.shapes` file.
+  3. Place it with its own node.
+
+  To show a part only while a hose is connected, put `<objectChange visibilityActive="true" visibilityInactive="false"/>` inside the `<hose>` element.
