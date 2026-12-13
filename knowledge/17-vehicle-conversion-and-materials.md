@@ -687,6 +687,8 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
 - When moving a drawbar between carriers, place its origin, the cross-tube axis, exactly in the hook centre of the target lower links. A good way to find that centre is to fit the source hook outline to the target hook in a side slice.
   - The drawbar then sits in the hooks both at rest and when coupled; only its rotation around that axis changes.
   - Also aim the upper-link base at the drawbar's top pin, in both states.
+  - Give the upper-link `baseNode` the rest rotation (the `rotationInactive` value) in the i3d as well. After an implement is detached from the three-point hitch, the game resets the upper link to the rotation it read from the i3d at load time, not to another joint's objectChange. The GIANTS TV 585 does this: i3d −35° equals rotationInactive −35°.
+  - With a drawbar, the upper link always holds it when no implement is attached, so an upper-link holding chain is not needed.
   - Check whether parts such as the hook balls are skinned to a bone inside the drawbar. If so, extract them as well.
 - The z-axis of a hose target node sets the direction in which the hose arrives. A target that points sideways makes the hose loop. For a straight hose, point the target towards the hose source.
 - To make a decorative part of an old merged mesh movable, such as a suction arm, split it into connected triangle groups. Treat vertices at the same position as connected.
