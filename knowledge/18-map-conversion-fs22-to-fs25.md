@@ -830,3 +830,11 @@ To keep a yard free of grass, clearing the foliage density maps right after the 
 fills open ground: add the yard area to that pass's "keep clear" mask as well. Extend the paved ground texture under the fence by copying
 all terrain weight layers from the nearest paved pixel (distance transform with return_indices), using a slightly larger mask than the
 foliage mask so no bare grass strip remains along the fence.
+
+## Embree ray tests: build the scene once, serially
+- trimesh/pyembree builds the BVH lazily on the first ray. If that first call comes from many threads at once, every thread builds or waits (measured: 7.5 min instead of 3 s for 1.4 M camera rays). Fire one serial ray first.
+
+## Placeable interior lighting with a light switch
+- Base-game tube `$data/shared/assets/lights/terraLed/fluorescentTube50W.i3d` as a runtime-loaded ReferenceNode: housing 1.2 m along local x, 0.072 m below the origin, ±0.039 wide; the emissive glass is child `|0` of the reference.
+- Switch = `animatedObject` with visibility keyframes (0 off, 0.02 on) for every glass node plus two groups of point lights (low/high profile); trigger group 0x20000000 / mask 0x100000, action `ACTIVATE_HANDTOOL`, texts `action_placeableLightPos/Neg`. Let an adjacent door trigger end where the switch trigger begins.
+- Mirrored placeable frame (x = c − u, z = c − v): R_local = diag(−1, 1, −1) · R_world; convert with the game's Euler order Rz·Ry·Rx.
