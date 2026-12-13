@@ -684,3 +684,8 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   3. Place it with its own node.
 
   To show a part only while a hose is connected, put `<objectChange visibilityActive="true" visibilityInactive="false"/>` inside the `<hose>` element.
+- When moving a drawbar between carriers, place its origin, the cross-tube axis, exactly in the hook centre of the target lower links. A good way to find that centre is to fit the source hook outline to the target hook in a side slice.
+  - The drawbar then sits in the hooks both at rest and when coupled; only its rotation around that axis changes.
+  - Also aim the upper-link base at the drawbar's top pin, in both states.
+  - Check whether parts such as the hook balls are skinned to a bone inside the drawbar. If so, extract them as well.
+- The z-axis of a hose target node sets the direction in which the hose arrives. A target that points sideways makes the hose loop. For a straight hose, point the target towards the hose source.
