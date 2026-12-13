@@ -648,3 +648,14 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
 - To move skinned support legs without rebuilding the mesh, animate the bones instead. The bind pose is the bone state stored in the i3d. An animation part on a bone, held constant over the whole animation (`startTrans` = `endTrans`), moves every vertex bound to it together with its child nodes, including collisions. Do not edit the bone's i3d translation as well: that moves the bind pose with it, and the mesh stays where it was. For collisions that are animated themselves, offset their own parts by the same amount in the child space.
 - Body modules that a carrier drives under work well with these values: supports at least 20 cm outside the carrier's widest tyres, and the parked body about 0.5 m higher than when attached.
 - With a `TypedMotionPathEffect` manure spreader, the position of the `linkNode` belongs to its effect texture (`manureEffectArray.dds`). The base-game spreader places the node about 1.5 m below and 0.2 m behind the discs. Other arrays need other offsets, so always copy the texture and the node position together.
+
+## FS19 vehicles from the GIANTS "FS19 Rewritten" packs
+
+- These GIANTS mods run FS19 vehicles in FS25. Their XML is already in FS25 format (descVersion 93) and their shapes are already version 10. The materials, however, are still FS19 colorMask, rendered through a bundled `shaders/vehicleShader.xml`. To bring such a vehicle to native FS25 materials:
+  - Convert only the i3d, with the FS19 vehicle tool. Pass the vehicle folder as `$data/vehicles/<brand>/<name>/`, so its own textures stay local and `_specular` maps become `_vmask`.
+  - Re-cook the collision hulls.
+  - Copy the textures.
+  - Keep the XML and only change its `vehicles/…` paths to the mod root.
+- Relative shader paths (`../../../shaders/vehicleShader.xml`) on decal materials must point to `$data/shaders/vehicleShader.xml`.
+- FS19 `uvRotate_colorMask` (rotating discs driven by `speedRotatingPart shaderNode`) becomes FS25 `uvTransform` with the same `uvCenterSize`. FS25 rotates through `offsetUV.z`. If the texture has alpha, set `alphaBlending="true"`.
+- Effect meshes referenced by `effectNode … materialType="sprayer"` look like huge grey planes in an offline render. The game assigns their material at runtime.
