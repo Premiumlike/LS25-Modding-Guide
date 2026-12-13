@@ -689,3 +689,9 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   - Also aim the upper-link base at the drawbar's top pin, in both states.
   - Check whether parts such as the hook balls are skinned to a bone inside the drawbar. If so, extract them as well.
 - The z-axis of a hose target node sets the direction in which the hose arrives. A target that points sideways makes the hose loop. For a straight hose, point the target towards the hose source.
+- To make a decorative part of an old merged mesh movable, such as a suction arm, split it into connected triangle groups. Treat vertices at the same position as connected.
+  - Classify the groups as fixed, rotating or tilting, and check the result in a numbered, colour-coded render.
+  - Read the joint positions from the geometry itself: a bolt ring around a pillar marks the swivel axis, and a hole in a bracket marks the tilt pin.
+  - Leave the vertices unchanged. Give the new shape node the inverse offset of its joint transform group.
+  - Copy the controls from a comparable base-game vehicle: `movingTool` with `AXIS_PIPE`/`AXIS_PIPE2` and `rotationBasedLimits`.
+
