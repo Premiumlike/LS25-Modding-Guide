@@ -665,3 +665,11 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   - both use the same `type`, for example TOOL_CONNECTOR_TOP_RIGHT.
 
   The body and the trailer each need a `<hose>` of that type. Size the hose length by the largest distance at ±60° steering.
+- To retrofit a low trailer hitch without modelling one, use a base-game asset. `$data/shared/assets/trailerLowAttacher.i3d` is an unused hitch block (shape `trailerLowNode`, 52 × 22 × 23 cm, origin at the jaw).
+  - Load it with `<dynamicallyLoadedPart node="0" linkNode="…" position="0 0 0" filename="…"/>`. The node carries its own translation in the file, so `position` must reset it.
+  - Add a `trailerLow` attacher joint at the same point.
+  - Mark the three-point joint and the hitch as interfering, so only one of them can be used at a time.
+  - Lift the lower links with an `objectChange` while a trailer is attached.
+
+  Whether the bottom-arm reset (`bottomArm#resetSpeed`) overrides that `objectChange` is still unverified.
+- On a carrier with a fixed body, the body's hose `<target>` only needs the hitch joint index added to `attacherJointIndices`.
