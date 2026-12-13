@@ -626,3 +626,12 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
 - Galvanised frame (silverScratched) vs. painted frame: leave `materialTemplateUseColorOnly` off for that configuration so the whole template (detail maps, smoothness) is applied. Use `materialTemplateName="silverScratched"` as the first (default) option; detail-library templates work as option names. Default colours then use `defaultColorMaterialTemplateName` (default `calibratedPaint`).
 - Parts that are already paint (hoses) only need a colour swap (`materialTemplateUseColorOnly="true"`).
 - Not yet confirmed in game.
+
+## FS17 conversions: paint colours and support legs
+
+- Paint painted into the diffuse (no colour mask): detect paint texels by colour, sample each triangle at its three corners plus its centre (V flipped when reading the DDS), and require 3 of the 4 samples to match.
+  - Move the matching triangles to a new material.
+  - Give that material a desaturated texture copy. The grey comes from the dominant channel, scaled so the median paint texel becomes about 245. Lines and AO stay.
+  - Set the brand `colorScale`, and use the material name as the slot name for `materialTemplateUseColorOnly` colour configurations.
+- FS17 body modules hide their parking supports in the `moveSupport` animation with a visibility part on one node. That node is a skinned mesh containing all four legs; the other support nodes are only bones. Keep that visibility part when converting, or the legs stay visible on the carrier.
+- Taking parts from a merged mesh: when the source parts are welded into a large frame mesh, select the triangles by centroid inside a box. Check in a side section that the box only hits the wanted part and that the target model has supporting geometry at the cut edge.
