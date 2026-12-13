@@ -659,3 +659,9 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
 - Relative shader paths (`../../../shaders/vehicleShader.xml`) on decal materials must point to `$data/shaders/vehicleShader.xml`.
 - FS19 `uvRotate_colorMask` (rotating discs driven by `speedRotatingPart shaderNode`) becomes FS25 `uvTransform` with the same `uvCenterSize`. FS25 rotates through `offsetUV.z`. If the texture has alpha, set `alphaBlending="true"`.
 - Effect meshes referenced by `effectNode … materialType="sprayer"` look like huge grey planes in an offline render. The game assigns their material at runtime.
+- To run a hose from a trailer to a body mounted on the same carrier vehicle, give the carrier a `<toolConnectorHose>`:
+  - its `startTarget attacherJointIndices` lists the rear joints, the trailerLow joint included;
+  - its `endTarget` names the body joint;
+  - both use the same `type`, for example TOOL_CONNECTOR_TOP_RIGHT.
+
+  The body and the trailer each need a `<hose>` of that type. Size the hose length by the largest distance at ±60° steering.
