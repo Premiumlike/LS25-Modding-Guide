@@ -697,3 +697,17 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   - Leave the vertices unchanged. Give the new shape node the inverse offset of its joint transform group.
   - Copy the controls from a comparable base-game vehicle: `movingTool` with `AXIS_PIPE`/`AXIS_PIPE2` and `rotationBasedLimits`.
 
+
+## FS17 suction arm made movable, FS17 paint to the FS25 paint system
+- Inspect every connected triangle group around a mechanism before splitting (numbered orthographic views). Everything above the fixed turret
+  flange belongs to the rotating part, including the drive (motor, chain, sprocket), otherwise parts float or chains detach.
+- Put the tilt pivot on the real pins (often inside a rubber bellows), not on a lug below.
+- **Bending a bellows by half the arm angle without Lua:** a movingPart node on the head side placed d (e.g. 5 cm) in front of the pivot aims at a
+  reference node on the arm d behind the pivot. The isosceles triangle makes the aim direction turn by exactly θ/2; the node sits d beside the
+  pivot, giving a centre offset of 2·d·sin(θ/4) (< 1 cm at 20°). Avoids a second movingTool with speedScale, which drifts at limits.
+- Cylinder between two moving bodies: barrel node (child of body A) aims at the rod eye, rod node (child of body B) aims at the barrel pivot,
+  `referenceFrame` = the rotating body; list both as `dependentPart` in every movingTool that moves either body. Check lengths at the limits.
+- Single-sided FS17 funnels: add a flipped copy (reverse winding, negate normal and tangent w).
+- FS17 paint has colour and grain baked into the diffuse, and the vmask green taken from FS17 `_specular` is blotchy → dotted paint in FS25.
+  Do it like GIANTS: base map `$data/shared/white_diffuse.png`, detail `calibratedPaint_*`, colour only from colorScale/configurations; smooth
+  vmask G/B only under the paint triangles (normalised Gaussian). When pruning `<Files>`, count `customShaderId` as a reference too.
