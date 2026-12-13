@@ -635,3 +635,11 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   - Set the brand `colorScale`, and use the material name as the slot name for `materialTemplateUseColorOnly` colour configurations.
 - FS17 body modules hide their parking supports in the `moveSupport` animation with a visibility part on one node. That node is a skinned mesh containing all four legs; the other support nodes are only bones. Keep that visibility part when converting, or the legs stay visible on the carrier.
 - Taking parts from a merged mesh: when the source parts are welded into a large frame mesh, select the triangles by centroid inside a box. Check in a side section that the box only hits the wanted part and that the target model has supporting geometry at the cut edge.
+
+## Body modules on implement carriers (lessons from an in-game test)
+
+- A spreader body module never touches the ground. Give its work area `requiresGroundContact="false"` and `<onlyActiveWhenLowered value="false"/>`, otherwise it runs but spreads nothing.
+- FS17 `turnedOnRotationNodes` belong in `turnOnVehicle.animationNodes`, which run when the machine is turned on. Under `sprayer.animationNodes` they only run while it is actually spreading.
+- Keep the body collision narrow, like the GIANTS carrier modules (a central column of about ±0.75 m). Only carrier–body collision is disabled through `enableCollision="false"` on the joint. Implements on the carrier's rear hitch, such as folded trailing-hose arms, still collide with the body. They also push a parked body away when the carrier reverses under it.
+- After moving collision vertices, re-cook the stored convex hull in the shape attachment.
+- When a transform group and its mesh share a name (for example `fillVolume`), the mapping must point to the mesh. Otherwise no fill plane is shown.
