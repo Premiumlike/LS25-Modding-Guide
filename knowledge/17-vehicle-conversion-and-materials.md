@@ -618,3 +618,11 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   - **Align it.** Line it up on the functional points (for example hydraulic coupler faces). Then count triangles in the gap behind it to make sure it does not float.
   - **Remove the old part.** Rebuild each subset without it. On skinned shapes, carry `blend_indices` and `blend_weights` along.
   - **Insert the new part.** Add it as new unskinned shapes: clear the skinning and generic flags and keep the stored rest-pose positions. Append them as the last children of a node so that existing index paths stay valid. Copy their materials and file entries, and reference the other model's textures with relative paths.
+
+## Base-game vehicle with colour choices in a mod pack
+
+- Copy only the i3d, .shapes and xml; keep textures as `$data/...` references.
+- Base-game materials have empty material slot names. Set slot names for the wanted subsets in the .shapes file, then reference them with `<material materialSlotName=.../>` in a colour configuration.
+- Galvanised frame (silverScratched) vs. painted frame: leave `materialTemplateUseColorOnly` off for that configuration so the whole template (detail maps, smoothness) is applied. Use `materialTemplateName="silverScratched"` as the first (default) option; detail-library templates work as option names. Default colours then use `defaultColorMaterialTemplateName` (default `calibratedPaint`).
+- Parts that are already paint (hoses) only need a colour swap (`materialTemplateUseColorOnly="true"`).
+- Not yet confirmed in game.
