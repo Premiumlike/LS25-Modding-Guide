@@ -711,3 +711,7 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
 - FS17 paint has colour and grain baked into the diffuse, and the vmask green taken from FS17 `_specular` is blotchy → dotted paint in FS25.
   Do it like GIANTS: base map `$data/shared/white_diffuse.png`, detail `calibratedPaint_*`, colour only from colorScale/configurations; smooth
   vmask G/B only under the paint triangles (normalised Gaussian). When pruning `<Files>`, count `customShaderId` as a reference too.
+
+- **Rubber sleeve / bellows in an articulated joint via skinning**: A rigid bellows part turned by half the angle with a movingPart separates from both flanges. Use 2-bone skinning instead: `skinBindNodeIds="<head node> <arm node>"`, shape placed under the head node, arm weight along the bellows length 3s²−2s³, flanges ~1 cm rigid. The shapes file needs HAS_SKINNING_INFO without SINGLE_BLEND_WEIGHTS, 4 float weights + 4 index bytes per vertex. Verify offline with v = Σ wᵢ·Bᵢ(now)·Bᵢ(bind)⁻¹·S(bind)·v. (Not yet confirmed in game.)
+- **Compare angles with wrap-around**: when searching a rotation by minimising |a−b|, −179.7° vs +180.3° gives 360° and the search picks a wrong value. Use `(a−b+180) % 360 − 180`.
+- **Slewing ring on a suction arm**: only the gear ring carrying the head rotates; bearing rings, bolts, chain and hydraulic motor stay fixed (the chain drive turns the gear ring).
