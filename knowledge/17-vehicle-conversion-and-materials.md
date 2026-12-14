@@ -747,3 +747,14 @@ Status: not yet confirmed in game.
 - Do not use the percentile remap on a surface that is already smooth (e.g. a cleaned-up tank): it stretches tiny variations into visible clouds.
   There, add dirt as a smooth height-based offset (constant along the length, weaker on top faces, capped) on top of the existing values.
 - In the test the full FS22 level still looked a bit too dirty on the FS17 models; 0.7 × the remapped value was the next step.
+
+## Boarding ladder that moves when entering/leaving the vehicle
+
+GIANTS' FS22 Holmer Terra Variant 585 raises its ladder on enter: `<enterable><enterAnimation name="enterAnimation"/>` plus an `<animation>`
+whose `part` moves the ladder node (+0.2 m, -9° about z), and two swing links as `movingPart` with `scaleZ="true"` pointing at a reference
+node on the ladder. The links only follow if the ladder node is also a `movingTool` (no controls) with the links as `dependentPart`.
+To add this to another model whose ladder sits in a skinned merge mesh: put the ladder triangles on a new bone (a TransformGroup under a
+pivot group at the top guide, appended to `skinBindNodeIds`, blend indices set; vertices stay in model space) and the links on a second bone.
+Do not copy the keyframes blindly. The mechanism is a four-bar linkage: the ladder slides in a fixed guide at the top while the link keeps
+its length. Solve the slide along the stile direction and the rotation for the new geometry so the link length stays constant, and limit
+the travel so the ladder does not move into the body panel behind it.
