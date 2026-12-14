@@ -770,3 +770,9 @@ whole assembly: ladder, swing links, guide plates, brackets, bolts and top step,
 bolt. Then the donor's animation and its non-skinned `movingPart` link work unchanged. Cut the donor triangles out of its skinned merge
 mesh into plain shapes in world position plus offset, remove whole components from the target, copy the donor materials with their files
 (relative paths into the donor folder) and add their slot names to the target's colour configuration.
+
+A `movingPart` swing link can visibly flip near the end of its travel: the up vector is the reference frame's y axis, and if the link swings
+through that direction (here within 0.5 degrees at 94 % of the animation), setDirection rolls it around. Rotate the movingPart node and its
+reference frame so their y axis is the link's hinge axis (always perpendicular to the link) and put the mesh below with a compensating
+rotation. When the donor's body behind the ladder is recessed and the target's is flat, map the target wall (largest x per y/z by ray
+casting), trim plates at the wall, pull screws forward, shorten tube arms along their axis and straighten slanted rods slice by slice.
