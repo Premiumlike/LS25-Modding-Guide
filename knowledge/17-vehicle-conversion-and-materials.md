@@ -764,3 +764,9 @@ straight rail; take the slot centre line (rasterise the gap, fit a circle) and s
 driven as a `movingPart` on a skinned bone twisted around in game. Animating the link's angle directly as `part` keyframes in the same
 animation (about ten segments, computed from the linkage) is robust and stays within half a millimetre. Also move everything GIANTS puts on
 the ladder bone: the guide bolts and the long grab handle ride with the ladder on the 585.
+
+If another vehicle in the pack (here GIANTS' Terra Variant 585) has a ladder of the same design, the cleanest result is to transplant the
+whole assembly: ladder, swing links, guide plates, brackets, bolts and top step, shifted rigidly so the guide bolt lands on the old guide
+bolt. Then the donor's animation and its non-skinned `movingPart` link work unchanged. Cut the donor triangles out of its skinned merge
+mesh into plain shapes in world position plus offset, remove whole components from the target, copy the donor materials with their files
+(relative paths into the donor folder) and add their slot names to the target's colour configuration.
