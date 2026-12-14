@@ -731,3 +731,16 @@ Sharp-edged boxes with flat normals look like a beginner model next to GIANTS pa
   - Caveat: `default_vmask` has blue = 0, so the vehicle no longer gets in-game dirt. Better: keep the neutral normal map, but rebuild an own smoothed vmask from the original (per texel: neighbourhood by position + normal, ~300 samples, AO 70th / dirt 30th percentile; then refill wide imprints detected as outliers against height+orientation classes). Keeps the dirt gradient, removes all spots at once.
 - **Connection hose target orientation**: the target node's −z points into the arriving hose (the hose start node's +z points into the hose).
 - **Local hose meeting a tool hose at one point**: if the local hose's end node points down while the tool hose arrives horizontally, the two form a 90° kink. Orient the local hose end node so its z-axis is opposite to the target node's z (hose node z always points into the hose), so both hoses continue in a straight line.
+
+## FS17 models too dirty: match the vmask to a GIANTS reference
+
+The vmask built from an FS17 `_specular` map has very high dirt (B channel, mean ~110 out of 255) and dirt on top surfaces too. FS22 GIANTS vehicles
+of the same type sit at ~30–60, with a clear gradient (top ~0, bottom ~90–110). FS17 also has no scratch mask (R = 0), while FS22 vehicles have fine
+scratches on convex edges (R > 20 on ~1 % of texels). The approach that worked:
+- Sample every texel of the vmask through the triangles that use it (world position + normal), for the old model and for the reference.
+- Remap B with a percentile mapping per orientation class (up/side/down) and relative-height band, blending linearly between bands. The old
+  pattern stays, but levels and gradient match the reference.
+- Draw R along convex edges (dihedral > 30°, vertices welded by position) in UV0, broken up by noise and stronger low on the vehicle;
+  scale the amount to the reference share.
+- Carry the change into the island gutters (nearest island texel, ~12 px) so mipmaps do not bleed old values.
+Status: not yet confirmed in game.
