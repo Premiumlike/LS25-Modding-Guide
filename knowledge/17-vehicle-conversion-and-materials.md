@@ -758,3 +758,9 @@ pivot group at the top guide, appended to `skinBindNodeIds`, blend indices set; 
 Do not copy the keyframes blindly. The mechanism is a four-bar linkage: the ladder slides in a fixed guide at the top while the link keeps
 its length. Solve the slide along the stile direction and the rotation for the new geometry so the link length stays constant, and limit
 the travel so the ladder does not move into the body panel behind it.
+
+Lessons from testing this on a converted skinned model: look closely at the guide first. It may be a curved slot in a plate rather than a
+straight rail; take the slot centre line (rasterise the gap, fit a circle) and solve the linkage with the bolt on that arc. A swing link
+driven as a `movingPart` on a skinned bone twisted around in game. Animating the link's angle directly as `part` keyframes in the same
+animation (about ten segments, computed from the linkage) is robust and stays within half a millimetre. Also move everything GIANTS puts on
+the ladder bone: the guide bolts and the long grab handle ride with the ladder on the 585.
