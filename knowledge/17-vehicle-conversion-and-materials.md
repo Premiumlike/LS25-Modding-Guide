@@ -776,3 +776,6 @@ through that direction (here within 0.5 degrees at 94 % of the animation), setDi
 reference frame so their y axis is the link's hinge axis (always perpendicular to the link) and put the mesh below with a compensating
 rotation. When the donor's body behind the ladder is recessed and the target's is flat, map the target wall (largest x per y/z by ray
 casting), trim plates at the wall, pull screws forward, shorten tube arms along their axis and straighten slanted rods slice by slice.
+Do not flatten donor plates against the new wall: move the bent mounting tab as a whole by the wall difference (screws by the same amount)
+and only trim the plate section between tab and wall. Rotate rods rigidly about their pivot until the straight middle section is parallel
+to the wall instead of bending them slice by slice, and drop screws that sat on a donor chamfer the target does not have.
