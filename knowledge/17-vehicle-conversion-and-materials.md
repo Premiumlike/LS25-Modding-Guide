@@ -744,3 +744,6 @@ scratches on convex edges (R > 20 on ~1 % of texels). The approach that worked:
   scale the amount to the reference share.
 - Carry the change into the island gutters (nearest island texel, ~12 px) so mipmaps do not bleed old values.
 Status: not yet confirmed in game.
+- Do not use the percentile remap on a surface that is already smooth (e.g. a cleaned-up tank): it stretches tiny variations into visible clouds.
+  There, add dirt as a smooth height-based offset (constant along the length, weaker on top faces, capped) on top of the existing values.
+- In the test the full FS22 level still looked a bit too dirty on the FS17 models; 0.7 × the remapped value was the next step.
