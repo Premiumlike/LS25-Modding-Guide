@@ -793,3 +793,7 @@ shares the UV set is sparsely used.
 A movingTool `dependentAnimation` needs `minValue`/`maxValue` (degrees for rotationAxis); without them every load logs "Divide by zero" in
 `Cylindered:updateDependentAnimations` and the animation never moves. When pruning unused `<File>` entries, also count `ReferenceNode`
 `referenceId`, otherwise shared lights vanish ("Failed to find child … only 0 children given").
+Old (FS17/FS19) models sometimes have separate physics wheel nodes further out than their visual wheel nodes; in FS25 the tire is
+centered on `physics#repr`, so tires can stick out past the body. Move repr to the visual wheel position and check tire width/2 against
+the body edge. For UV-scrolled chains (`uvTransform`, `offsetUV`): the shader adds offsetUV to the UV; derive the travel from the UV units
+per radian along the sprocket arc times the rotation, with the sign chosen so the links move with the sprocket.
