@@ -779,3 +779,7 @@ casting), trim plates at the wall, pull screws forward, shorten tube arms along 
 Do not flatten donor plates against the new wall: move the bent mounting tab as a whole by the wall difference (screws by the same amount)
 and only trim the plate section between tab and wall. Rotate rods rigidly about their pivot until the straight middle section is parallel
 to the wall instead of bending them slice by slice, and drop screws that sat on a donor chamfer the target does not have.
+If the target also has a chamfer but with a different bend height and angle, map the tab "bend onto bend": measure both wall profiles
+(bend point and chamfer direction), translate vertices below the bend, rotate those on the chamfer about the bend (normals too), and
+assign each vertex by the angle bisector; screws use the same mapping. When the last user of a material is replaced, remove its slot
+from `baseColorConfigurations`, or the slot points at no shape.
