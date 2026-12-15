@@ -783,3 +783,10 @@ If the target also has a chamfer but with a different bend height and angle, map
 (bend point and chamfer direction), translate vertices below the bend, rotate those on the chamfer about the bend (normals too), and
 assign each vertex by the angle bisector; screws use the same mapping. When the last user of a material is replaced, remove its slot
 from `baseColorConfigurations`, or the slot points at no shape.
+
+Pack-wide cleanup: remove duplicate triangles only when the winding matches (opposite-winding twins are intentional double-sided
+faces). Hidden triangles can also be removed from skinned merge meshes if each bone group is tested on its own (parts on the same bone
+move and hide together; skip triangles spanning several bones). Alpha-tested materials such as gratings and stickers often lack
+alphaBlending and must be excluded from both candidates and occluders, otherwise the surface below them disappears; verify that the
+remaining occluder textures have an opaque alpha channel. Lossless texture repacking only works when every map of the material that
+shares the UV set is sparsely used.
