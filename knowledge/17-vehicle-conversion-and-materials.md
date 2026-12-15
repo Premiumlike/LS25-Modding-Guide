@@ -798,3 +798,5 @@ Old (FS17/FS19) models sometimes have separate physics wheel nodes further out t
 centered on `physics#repr`, so tires can stick out past the body. Move repr to the visual wheel position and check tire width/2 against
 the body edge. For UV-scrolled chains (`uvTransform`, `offsetUV`): the shader adds offsetUV to the UV; derive the travel from the UV units
 per radian along the sprocket arc times the rotation, with the sign chosen so the links move with the sprocket.
+
+- 📖 Transplanting skinned parts between models: cut the triangles out with their blend data, move vertices and the copied bone subtrees by the same offset, and rewrite `skinBindNodeIds` to the new nodeIds (compact the indices; bones you do not copy can all point to one static node). The engine derives the bind pose at load time from the initial node transforms. When copying whole shapes, keep the shape attachment (collision hull) or the collision component loses its hull. Also check for old standalone shapes with the same role (e.g. tie rods under the old wheel nodes) and remove them.
