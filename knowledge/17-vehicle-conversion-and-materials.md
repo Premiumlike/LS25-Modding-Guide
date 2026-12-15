@@ -790,3 +790,6 @@ move and hide together; skip triangles spanning several bones). Alpha-tested mat
 alphaBlending and must be excluded from both candidates and occluders, otherwise the surface below them disappears; verify that the
 remaining occluder textures have an opaque alpha channel. Lossless texture repacking only works when every map of the material that
 shares the UV set is sparsely used.
+A movingTool `dependentAnimation` needs `minValue`/`maxValue` (degrees for rotationAxis); without them every load logs "Divide by zero" in
+`Cylindered:updateDependentAnimations` and the animation never moves. When pruning unused `<File>` entries, also count `ReferenceNode`
+`referenceId`, otherwise shared lights vanish ("Failed to find child … only 0 children given").
