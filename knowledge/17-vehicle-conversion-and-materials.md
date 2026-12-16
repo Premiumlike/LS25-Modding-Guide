@@ -861,3 +861,16 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 - No heads modelled: use the base-game sockets (`socket="air_red"` / `"air_yellow"`; the node sits on the mounting face, the socket
   sticks out about 11 cm along −z). To show them only when needed, put the targets in a group with `visibility="false"` and give each
   target `<objectChange node="group" visibilityActive="true" visibilityInactive="false"/>`. Target object changes switch on plug-in.
+
+### Turning part of a shared skinned mesh into a swinging arm
+- Select the connected parts in a box and rebind their vertices to a new bone: a TransformGroup under the skinned shape at the pivot,
+  its nodeId appended to `skinBindNodeIds`, weight 1. Vertices stay in object space; the engine uses the bind pose.
+- A bellows that bends along: three bones (fixed / half angle / arm), weights blended linearly by height. The animation rotates the
+  middle bone to half and the arm bone to the full `endRot`.
+- A rigid stay becomes a hydraulic cylinder: remove its triangles (recount the subsets, unused vertices may stay), build barrel and rod
+  (barrel node at the fixed eye with local +z towards the rod eye, rod as child at z = length, reference node as child of the arm bone
+  at the rod eye), then `movingPart referencePoint/referenceFrame` with a `translatingPart`. Check the length over the whole swing
+  first (barrel + rod − overlap ≥ extended length).
+- Yes/no option: `designConfigurations isYesNoOption="true"` with object changes on the arm group; "No" shows a blind flange. Existing
+  savegames get the first option. Mouse control like a crane arm: `movingTool` with `<controls axis="AXIS_CRANE_ARM"
+  mouseSpeedFactor="0.4"/>`, an `<animation animName=…/>` and a `dependentPart` on the cylinder.
