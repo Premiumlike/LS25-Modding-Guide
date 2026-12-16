@@ -909,3 +909,9 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   assembly (valve, bend, coupling) rigidly about its axis and bolt its own flange straight onto the pump flange (flange centre to flange
   centre, axis taken from the centres of the two valve flanges). Cut parts that sat inside the dropped piece by their projection onto
   the axis. Also check decal shapes: bolt heads on a flange that disappears go into their own shape under the "Yes" node, or they float.
+- **Switching a material by configuration** (e.g. painted vs. tread-plate fenders): vehicle configurations only swap materials for
+  colour configurations (`materialTemplateName`). Instead split the part out of the merged mesh into two shapes with the same geometry
+  and different materialIds and toggle them with `objectChange` (both options can cost 0). Only split triangles bound to the root bone
+  (check skin weights). Pick the outer side by normal pointing away from the nearest wheel centre (plus the vertical outer skirt) for
+  tread plate, underside/inner faces silver. The material is a copy of an existing metal material with `steelTreadPlate_*` detail maps
+  (world-space, no UV work). ❓ (in-game check pending)
