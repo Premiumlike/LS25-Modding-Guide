@@ -854,3 +854,10 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   them, use a strap with a bolt lug around a square tube instead of a round ring, and pass hoses through a rubber grommet.
 - Parked coupler hanging from below in a tilted comb: `adapterNode rotation="-90 0 40"`. i3d order is Rz·Ry·Rx, so x −90° first turns
   +z upward, then z tilts it by the comb angle.
+
+## Adding air brake connections to a tractor
+- Modelled air coupling heads do nothing without targets: add an empty TransformGroup at the back face of each head (rotation 0, z
+  forward like the hydraulic targets) and `<target type="airDoubleRed|airDoubleYellow" node=…>` without `socket=`.
+- No heads modelled: use the base-game sockets (`socket="air_red"` / `"air_yellow"`; the node sits on the mounting face, the socket
+  sticks out about 11 cm along −z). To show them only when needed, put the targets in a group with `visibility="false"` and give each
+  target `<objectChange node="group" visibilityActive="true" visibilityInactive="false"/>`. Target object changes switch on plug-in.
