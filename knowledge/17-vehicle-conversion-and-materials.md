@@ -905,4 +905,7 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   angle, using the radius per section (eye, barrel, gland, rod). If they collide, also translate the bellows middle bone outwards and
   down in the animation (`startTrans`/`endTrans` on the same node), as the reference does. This keeps the reach and adds clearance.
 - "Without option": find open pipe ends (boundary edges per part, split into loops, centre and normal by SVD). Where another part closes
-  them in the "Yes" state, add a cap as a child of the "No" shape.
+  them in the "Yes" state, a welded cap looks wrong. Rebuild it like a real machine instead: drop the branch piece, rotate the connector
+  assembly (valve, bend, coupling) rigidly about its axis and bolt its own flange straight onto the pump flange (flange centre to flange
+  centre, axis taken from the centres of the two valve flanges). Cut parts that sat inside the dropped piece by their projection onto
+  the axis. Also check decal shapes: bolt heads on a flange that disappears go into their own shape under the "Yes" node, or they float.
