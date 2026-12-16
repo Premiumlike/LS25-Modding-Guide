@@ -823,3 +823,22 @@ Use case: one slurry tanker sold in three heights (e.g. 15.5 / 17 / 18.5 m³, sa
   (cook the convex hulls). Nodes on top (hose start, sensor link) are moved per option with `objectChange translationActive` – set every
   value in every option and omit `...Inactive` values to avoid order-dependent overrides.
 - Use a fixed `saveId` for the original size so vehicles in existing savegames keep their capacity.
+
+## Hydraulic motor instead of a PTO shaft without Lua (console-safe)
+Use case: a PTO-driven pump that should show a hydraulic motor when the tanker is towed by a vehicle without PTO. Status: built, in-game
+test pending.
+- No base-game key switches parts depending on whether the PTO input is connected (`powerTakeOffs.input` only knows `ptoName` types).
+- Use a hose that only the intended towing vehicle has a target for (e.g. a self-propelled carrier's suction connector). Its
+  `<hose><objectChange>` toggles: connected → motor visible, PTO `inputNode` and `detachNode` invisible (the shaft is linked below them);
+  disconnected → the reverse. Works only with vehicles that provide that hose target.
+
+## Parked hoses like the base game
+`<hose node="X" adapterNode="X_connector" ...><objectChange node="X_detached" visibilityActive="false" visibilityInactive="true"/></hose>`.
+In the i3d: TransformGroup `X` (hose start, +z towards the towing vehicle) → Shape `X_detached` (hose looping into a parking socket,
+origin = X) → TransformGroup `X_connector` at the coupler tip.
+
+## New parts using the vehicle's existing vmask
+To give new geometry exactly the frame/pump material, map all its UVs to one calm texel: collect the triangles of that material, sample
+vmask and normal map at their UV centres, pick a point with the most common vmask value, a flat normal and a uniform 11×11 neighbourhood.
+Extra colours (dust caps) get their own material with `default_normal`/`default_vmask` and `colorScale` (UV independent).
+
