@@ -842,3 +842,15 @@ To give new geometry exactly the frame/pump material, map all its UVs to one cal
 vmask and normal map at their UV centres, pick a point with the most common vmask value, a flat normal and a uniform 11×11 neighbourhood.
 Extra colours (dust caps) get their own material with `default_normal`/`default_vmask` and `colorScale` (UV independent).
 
+
+## Reusing a base-game part: rebuild or cut out?
+- Many base-game trailers have small parts (hose holders, brackets) baked into the big **skinned** main mesh with their own material set.
+  Cutting such a part out means the game loads the donor's whole texture set (diffuse/normal/vmask) just for a few hundred triangles.
+  Rebuilding it from measured dimensions costs the same triangle count and reuses the vehicle's already loaded textures (one calm vmask
+  UV point per material), so it is the better choice for performance and memory. Cutting out only pays off for a separate, non-skinned
+  shape whose materials the vehicle loads anyway.
+- Build it like real steelwork: no profiles stuck into each other. Cut the post at the boom angle and add a head plate, let the boom sit
+  on it with fillet welds, weld base and head plates all round, add gussets, cap open profile ends, lap plates onto profiles and weld
+  them, use a strap with a bolt lug around a square tube instead of a round ring, and pass hoses through a rubber grommet.
+- Parked coupler hanging from below in a tilted comb: `adapterNode rotation="-90 0 40"`. i3d order is Rz·Ry·Rx, so x −90° first turns
+  +z upward, then z tilts it by the comb angle.
