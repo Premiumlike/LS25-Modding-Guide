@@ -895,3 +895,14 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 - Parts copied from a sister model do not meet the old lines: cut the line out and redraw it as a Bézier from its old start (same
   direction) into the stub (tangent = stub axis), keeping the old material and UV.
 - Enter hose targets (`attacherJointIndices`) for every attacher joint a tool can hang on; otherwise only the listed connections attach.
+
+### Parts on tanks with size configurations, swing-arm clearance, open pipe ends
+- Tank sizes done with a skin bone (`objectChange node="tankTop" translationActive="0 -0.28 0"`): anything mounted on the tank must
+  follow. Put rigid top parts under the bone. Parts that run over the stretched side wall (cables) become their own skinned shape with
+  `skinBindNodeIds="<self> <tankTop>"`, weighted per vertex by height, interpolated from the tank wall vertex weights. They then follow
+  the wall in every size. Check by moving the bone in a preview and applying the weights.
+- Swing arm with a cylinder next to a bellows: compute the distance between the cylinder axis and the deformed bellows vertices over the
+  angle, using the radius per section (eye, barrel, gland, rod). If they collide, also translate the bellows middle bone outwards and
+  down in the animation (`startTrans`/`endTrans` on the same node), as the reference does. This keeps the reach and adds clearance.
+- "Without option": find open pipe ends (boundary edges per part, split into loops, centre and normal by SVD). Where another part closes
+  them in the "Yes" state, add a cap as a child of the "No" shape.
