@@ -863,14 +863,16 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   target `<objectChange node="group" visibilityActive="true" visibilityInactive="false"/>`. Target object changes switch on plug-in.
 
 ### Turning part of a shared skinned mesh into a swinging arm
-- Select the connected parts in a box and rebind their vertices to a new bone: a TransformGroup under the skinned shape at the pivot,
-  its nodeId appended to `skinBindNodeIds`, weight 1. Vertices stay in object space; the engine uses the bind pose.
-- A bellows that bends along: three bones (fixed / half angle / arm), weights blended linearly by height. The animation rotates the
-  middle bone to half and the arm bone to the full `endRot`.
-- A rigid stay becomes a hydraulic cylinder: remove its triangles (recount the subsets, unused vertices may stay), build barrel and rod
-  (barrel node at the fixed eye with local +z towards the rod eye, rod as child at z = length, reference node as child of the arm bone
-  at the rod eye), then `movingPart referencePoint/referenceFrame` with a `translatingPart`. Check the length over the whole swing
-  first (barrel + rod − overlap ≥ extended length).
-- Yes/no option: `designConfigurations isYesNoOption="true"` with object changes on the arm group; "No" shows a blind flange. Existing
-  savegames get the first option. Mouse control like a crane arm: `movingTool` with `<controls axis="AXIS_CRANE_ARM"
-  mouseSpeedFactor="0.4"/>`, an `<animation animName=…/>` and a `dependentPart` on the cylinder.
+- Not working (game test): new bones inside a large shared skinned mesh for a part that should move and be switchable. The arm did not
+  move and hiding a parent group of the bones did not hide it. Working pattern (base-game style tank arm): cut the triangles out into
+  their **own skinned shape**; the first bone is the shape itself, the bone TransformGroups are its children, vertices stay in shape
+  space. Hide it with an object change on the shape. Make the bounding sphere cover the whole swing (centre = pivot).
+- A bellows that bends along: own shape, bones fixed / half angle / arm, weights blended linearly by height.
+- Cylinder in a vertical swing plane: give the cylinder node and its reference point rotation `(rx, 90, 0)` with rx = atan2(−dy, dx) of
+  the eye-to-eye direction; local z is then the direction, local x = −world z (pin axis). Put the reference point under the arm with the
+  same rotation and use it as `referenceFrame`, so the up vector turns along and never lines up with the cylinder. A generic matrix to
+  Euler conversion hits gimbal lock here (gave `0 -90 0`: cylinder sideways, rod fully extended in game). Check the length over the
+  whole swing first (barrel + rod − overlap ≥ extended length).
+- Yes/no option: `designConfigurations isYesNoOption="true"`, "No" shows a blind flange; existing savegames get the first option. Mouse
+  control: `movingTool` with `<controls axis="AXIS_CRANE_ARM" mouseSpeedFactor="0.4"/>`, `<animation animName=…/>` and a
+  `dependentPart` on the cylinder.
