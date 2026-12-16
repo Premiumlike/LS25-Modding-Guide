@@ -915,3 +915,8 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   (check skin weights). Pick the outer side by normal pointing away from the nearest wheel centre (plus the vertical outer skirt) for
   tread plate, underside/inner faces silver. The material is a copy of an existing metal material with `steelTreadPlate_*` detail maps
   (world-space, no UV work). ❓ (in-game check pending)
+- **Round fenders as new geometry**: a thin sheet whose arcs are concentric with the wheels (radius = old top edge − wheel centre, so the
+  height stays), flat between them, ends down to the old lower edge. Offset the path by the sheet thickness into a closed profile and
+  sweep it across the old width; split the outer side (normal away from the wheel) for tread plate. Parts mounted on the old fender
+  move along: end stays only along the length until they touch the arc (bisection on the minimum distance to the wheel centre), flat
+  signs without rotation to where the arc has the same normal. Put these parts into both variants as separate shapes.
