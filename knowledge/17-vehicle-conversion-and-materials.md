@@ -876,3 +876,22 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 - Yes/no option: `designConfigurations isYesNoOption="true"`, "No" shows a blind flange; existing savegames get the first option. Mouse
   control: `movingTool` with `<controls axis="AXIS_CRANE_ARM" mouseSpeedFactor="0.4"/>`, `<animation animName=…/>` and a
   `dependentPart` on the cylinder.
+
+### "Without option" like the reference, retrofitted work lights, hose targets per attacher joint
+- Without a swing arm, hide everything that only serves the arm (bellows bracket, lugs, cylinder mount, spacer pipe) by moving it into a
+  rigid shape under the arm shape. Keep the connection chain (bend, valve, coupling) twice: on the arm, and shifted inwards as its own
+  shape for "No". Select parts by box and connected components, print the list and check the count. Drop the materialId of any subset
+  that becomes empty in the merged mesh.
+- Compare reference and own model with and without the option from the same camera positions; measure swing depth by rotating the arm
+  bone vertices instead of guessing.
+- Work lights (base-game pattern): `sharedLight` with `hellaWorkingLight06.xml` and `lightTypes="1"` on a link node (foot at origin,
+  facing local +z), plus a `Light type="spot"` (range 25, coneAngle 90) in `realLights/high` with `lightTypes="1"`. Spot lights shine
+  along −z of their node: rotation (rx, ry, 0) with (sin ry·cos rx, −sin rx, cos ry·cos rx) = −light direction. Switch the whole group
+  with an object change; a hidden parent also hides the loaded shared light model and the spot.
+- Tank profile for brackets and cables: draw the triangle cross-section with a plane and get surface points by ray casts from outside.
+  Use all visible shapes (the tank top can be a separate shape) and do not filter triangles by centroid (long strips get dropped and
+  rays fall through). Nudge rays that hit an edge exactly.
+- Route a new cable into an existing protective sleeve at a gap: come in from above and bend into the open end.
+- Parts copied from a sister model do not meet the old lines: cut the line out and redraw it as a Bézier from its old start (same
+  direction) into the stub (tangent = stub axis), keeping the old material and UV.
+- Enter hose targets (`attacherJointIndices`) for every attacher joint a tool can hang on; otherwise only the listed connections attach.
