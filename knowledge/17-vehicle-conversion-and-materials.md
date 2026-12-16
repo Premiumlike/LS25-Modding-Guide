@@ -809,3 +809,17 @@ per radian along the sprocket arc times the rotation, with the sign chosen so th
 - ✅ (measured in game with a logging mod) `<topArm zScale="-1">` rotates the asset root node `upperLink` by 180° around Y (local rotation 0 180 0); it does not mirror z. For clearance work use T = base · rot(objectChange) · diag(−1, 1, −1). An objectChange rotation on the top-arm base node is applied as-is.
 - When the in-game pose of a node is unclear, measure it: a tiny dev mod that walks the node tree from `vehicle.rootNode` and prints `worldToLocal` positions and axes to the log beats guessing.
 - Cross-sections of an asset (for clearances, wrapping a chain): intersect triangle edges with the plane. Taking vertices in a z window misses long cylinders, which only have vertices at their ends.
+
+## Tank height as a configuration via one skin bone (no second model)
+Use case: one slurry tanker sold in three heights (e.g. 15.5 / 17 / 18.5 m³, same tank length). Status: built, in-game test pending.
+- Find a horizontal band where the tank wall is straight and vertical (here y 1.98–2.39). List all connected mesh parts whose bounding box
+  crosses the band; everything except the tank skin (and long hoses) must be handled explicitly.
+- Add a new TransformGroup as the last child of the skinned mesh node (index paths stay valid) and append its nodeId to `skinBindNodeIds`.
+- Switch the shape from single blend weights (option bit 0x100) to 4 weights per vertex. Weight w = 1 above the band, w = (y − y0)/(y1 − y0)
+  inside it, 0 below. Moving the bone by Δ then compresses/stretches the band linearly to (y1 − y0 + Δ) while everything above moves rigidly.
+- Round attachments inside the band (gauges) get a constant w (their centre) so they are not squashed; parts with their own bone are moved via
+  their parent node. Non-skinned decals above the band go into a separate shape under the new bone.
+- Collision: shrink the main body to the lowest height and add one extra box per taller variant, switched with `compoundChildActive`
+  (cook the convex hulls). Nodes on top (hose start, sensor link) are moved per option with `objectChange translationActive` – set every
+  value in every option and omit `...Inactive` values to avoid order-dependent overrides.
+- Use a fixed `saveId` for the original size so vehicles in existing savegames keep their capacity.
