@@ -990,3 +990,6 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   - the vmask of the adjacent face, which is a separate UV island (find it via that triangle's UV);
   - bolt holes in the normal map.
 - Detect the holes from the R/G deviation from the median along the hole band. Fill them vertically when holes are close together; horizontal fills smear. A filler bolt next to the moved part must stay outside its outline, because decals draw over it.
+- Copies of a shape with remapped UVs need their own UV objects. If they share them, the next copy remaps the already-moved coordinates again.
+- Keep new texture areas away from the texture border to avoid bleeding.
+- A sticker bent over a curved surface looks wrong. Keep it flat, touching the highest point, and search nearby heights for the flattest spot.
