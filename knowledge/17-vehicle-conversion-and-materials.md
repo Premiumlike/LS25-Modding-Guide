@@ -1059,3 +1059,9 @@ rules: every vertex above the bottom needs a downward edge, and every vertex bel
 hull only as a fallback, and give it a flat top and bottom: a slanted top gives "No path from fill volume top plane to a
 vertex". Particle emitter shapes must be flagged as CPU meshes too. FS17 `pipeScroller` belts map to `ScrollingAnimation`
 with the same `shaderParameterComponent` (1 = U). Check that the chosen UV axis runs along the belt.
+
+The game seems to treat very shallow edges (a few millimetres of drop) as not downward when it checks fill volume meshes.
+Check the rules with a tolerance of about 1 cm and lift such vertices slightly. When a detachable module's support
+collisions slide down from high up during the support animation, the module briefly rests on its narrow center support
+and tips. Use separate animation parts per direction (`direction="1"` puts the collisions straight at their end position on
+detach, as on the base-game Holmer MB 35).
