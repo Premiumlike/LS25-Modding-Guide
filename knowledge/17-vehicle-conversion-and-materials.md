@@ -1034,6 +1034,16 @@ shape with the same translation and `skinBindNodeIds` and take blend indices fro
 fitting a plane per channel to the surrounding ring (a flat average leaves bright dots in AO gradients). Re-encode only the
 touched DXT1 blocks of each mip level.
 
+Applying the same bolt-decal pass to other FS17 vehicles: on many of them the base material is itself coloured (for example a
+red diffuse outside the paint material), so decide "painted area" by diffuse saturation, not only by material. Painted heads
+there can be light grey. Without a colour rule, the normal-map search picks up many edges, corners, slots and gear teeth.
+Require the head to be a free-standing dot in the diffuse: strong deviation inside, a calm ring around it, but allow some
+unrest because neighbouring heads and hole circles often fall into the ring. Then review a contact sheet (diffuse and normal
+crop per candidate, used texture areas only) and drop the rest by hand. Heads right at the texture border are missed by
+windowed searches, so find those from a per-pixel UV render. Not every FS17 model has painted bolts, so look at the contact
+sheet first. To reuse the decal material in another vehicle, copy the material and its file entries, assign new file ids, and
+make the vmask path relative to the new vehicle folder.
+
 ## FS17 bunker: log errors seen in the first game test
 - "Missing collision group bit 30 (FILLABLE)": the exactFillRootNode needs `collisionFilterGroup="0x40000000"`
   `collisionFilterMask="0x20000000"` and **no** `trigger="true"` (as on GIANTS' Holmer MB 35).
