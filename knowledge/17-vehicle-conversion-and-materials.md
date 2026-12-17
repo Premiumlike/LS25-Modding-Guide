@@ -976,3 +976,11 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 ### Move the original mounts with the parts they hold
 - When you move a stay or rod, move its original frame mount by the same offset. Find the mount by the stay's frame end: same side, same z, same triangle count.
 - For extra identical mounts, extract the original part with its real UVs, normals and material as its own shape. Then instance it with several Shape nodes that share the shapeId and differ only in `translation`. A re-modelled copy with generic UVs is obvious in game.
+
+### Moved parts leave baked AO and decals behind
+- Moving an original part leaves its ambient occlusion in the carrier's vmask: a dark disc in G and a bright one in B. To find it, take the carrier triangle's UV at the part centre (barycentric).
+- Repairing it:
+  - Take the base tone per row from a linear blend of the border columns.
+  - Add detail as a high-pass from a patch a whole number of bolt pitches away; pick the side with the lower high-pass energy.
+  - Re-encode only the affected BC1 blocks.
+- Decals with a decalLayer draw over geometry in front of them, even a few cm away. Move covered bolt decals into a configuration-dependent shape, and fill the freed spot with a copy of the neighbouring bolt.
