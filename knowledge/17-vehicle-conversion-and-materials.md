@@ -1052,3 +1052,10 @@ A fill volume mesh must be connected: vertices have to be shared between triangl
 vertices per triangle gives no log error, but the fill plane stays invisible. Check with trimesh `is_watertight` on the raw
 mesh (`process=False`). Belts converted from FS17 `ScrollingAnimation` (offsetUV component 2) may need the sign of
 `scrollSpeed` flipped.
+
+Correction: the "local minimum" fill volume error on an FS17 conversion can come from split vertices, not from the shape.
+Normal or UV seams duplicate vertices, so the edge search sees a disconnected mesh. Weld the vertices first and check both
+rules: every vertex above the bottom needs a downward edge, and every vertex below the top needs an upward edge. Use a convex
+hull only as a fallback, and give it a flat top and bottom: a slanted top gives "No path from fill volume top plane to a
+vertex". Particle emitter shapes must be flagged as CPU meshes too. FS17 `pipeScroller` belts map to `ScrollingAnimation`
+with the same `shaderParameterComponent` (1 = U). Check that the chosen UV axis runs along the belt.
