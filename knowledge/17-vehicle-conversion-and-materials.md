@@ -985,3 +985,8 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   - Re-encode only the affected BC1 blocks.
 - Decals with a decalLayer draw over geometry in front of them, even a few cm away. Move covered bolt decals into a configuration-dependent shape, and fill the freed spot with a copy of the neighbouring bolt.
 - Only add a filler bolt if it clears the moved part by more than its own radius plus a margin. Where no bolt is added, fill the vmask with base tone and clamped grain only, because a ring with no decal looks like a ghost bolt. Where a bolt is added, align the source so that an existing AO ring lands exactly under it.
+- A moved part leaves traces in three places:
+  - the vmask of the face it sat on;
+  - the vmask of the adjacent face, which is a separate UV island (find it via that triangle's UV);
+  - bolt holes in the normal map.
+- Detect the holes from the R/G deviation from the median along the hole band. Fill them vertically when holes are close together; horizontal fills smear. A filler bolt next to the moved part must stay outside its outline, because decals draw over it.
