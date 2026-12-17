@@ -1044,6 +1044,10 @@ windowed searches, so find those from a per-pixel UV render. Not every FS17 mode
 sheet first. To reuse the decal material in another vehicle, copy the material and its file entries, assign new file ids, and
 make the vmask path relative to the new vehicle folder.
 
+Belt stops before the crop effect is gone: `pipe` animation nodes stop with their `turnOffFadeTime`, while a
+`MorphPositionEffect` runs out with its `fadeTime`. Set both to the same length (GIANTS' MB 35 uses 2 s on the belts), and
+fade out the belt sound the same way.
+
 ## FS17 bunker: log errors seen in the first game test
 - "Missing collision group bit 30 (FILLABLE)": the exactFillRootNode needs `collisionFilterGroup="0x40000000"`
   `collisionFilterMask="0x20000000"` and **no** `trigger="true"` (as on GIANTS' Holmer MB 35).
