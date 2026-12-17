@@ -1014,3 +1014,22 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   `data/shared/wheels/wheels.xml` (several tires = brand choice in the shop). More sizes = more `wheelConfiguration`s with their own
   `saveId`. `<hubs>` are shared by all configurations, so only offer tires with the same rim size. `hubMaterial useBaseColor="true"`
   makes hubs follow the base color.
+
+## Replacing painted-on bolts with base-game bolt decals
+FS15/17 models paint bolts and rivets into the diffuse and normal map only (4–6 px), which looks pixelated in FS25. GIANTS' own
+FS22/25 vehicles (e.g. Holmer Terra Variant 435/585) use a very cheap method:
+- One **flat quad (2 triangles) per bolt**, slightly above the surface, all in one shape (`bolts_decal`) with `decalLayer="1"` and
+  `clipDistance="30"`.
+- Material `assetLibraryDecals_silver` (alphaBlending, shader variation `vmaskUV2`): Texture/Normalmap
+  `$data/shared/assets/assetLibraryDecals_diffuse/normal` — only the **shape** is in the alpha (round head, hex nut, slot), the
+  relief comes from the normal map; detailDiffuse `metallic/silverScratched`; Glossmap = the vehicle's vmask through **UV2**.
+- Atlas cells (UV1, v offset by 1.5–2.0 as in the original): round head `0.0149 1.5119 – 0.2393 1.7361`, hex nut
+  `0.2775 1.776 – 0.4737 1.9724`. Quads are about 1.5 cm (up to 2 cm) — smaller than the old painted heads (~4 cm).
+- Tangent = +u direction, bitangent = n × t (w = 1).
+Automating it: detect heads in diffuse (luminance minus a 17 px median) and normal map (normal minus median), keep only spots with
+relief in the normal map and a calm surrounding (reject tread plate and dirt). Note that painted materials in FS25 do not use the
+diffuse, but the old paint still marks the bolt positions. Map each UV point to every triangle containing it (mirrored UVs give
+several bolts) and place the quad 1.5 mm above the surface, sized from texel density. For skinned source shapes, add a sibling
+shape with the same translation and `skinBindNodeIds` and take blend indices from the nearest vertex. Paint out the old heads by
+fitting a plane per channel to the surrounding ring (a flat average leaves bright dots in AO gradients). Re-encode only the
+touched DXT1 blocks of each mip level.
