@@ -993,3 +993,4 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 - Copies of a shape with remapped UVs need their own UV objects. If they share them, the next copy remaps the already-moved coordinates again.
 - Keep new texture areas away from the texture border to avoid bleeding.
 - A sticker bent over a curved surface looks wrong. Keep it flat, touching the highest point, and search nearby heights for the flattest spot.
+- Before moving decals on a deformable body, render a simple orthographic front view per configuration (paint, other materials, decal outlines) to see what blocks the new position.
