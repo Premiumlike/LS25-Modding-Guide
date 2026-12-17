@@ -950,3 +950,25 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 
 ### Moving parts to a configuration by box: mirror check
 - Parts with an exact mirrored twin on the other side (bounding box mirrored in x, < 2 mm) usually belong to the base equipment. Keep them out of the configuration-only set.
+
+### Bellows: several bones rotating about one pivot instead of a translated mid joint
+- If the arm pivots at the bellows centre, any constant-curvature arc between the end rings lies below the pivot. The bellows then looks pushed down, and with 3 Bernstein-weighted bones it can open up enough to see inside.
+- Better: use 5 bones (fixed, 1/4, 1/2, 3/4, arm), all transform groups at the pivot and rotation only.
+  - The share follows smoothstep((t−0.12)/0.76) over the bellows height.
+  - Each vertex blends only two neighbouring bones (≤ 27° apart), so linear blend skinning does not shrink it.
+  - The centreline passes through the pivot (a knee).
+- Compute the clearance to nearby cylinders over the whole swing. If it is too small at the end, let the mid joints move sideways by (a/max)² across the cylinder axis. Keep that move small, or the compressed inner folds poke out. Never move the arm bone.
+- For hoses between a fixed block and a rotating cylinder, add joints at the cylinder eye that turn by 1/3 and 2/3 of the cylinder rotation. Animate them in 8 segments, because the cylinder angle is not linear in the arm angle.
+
+### Bolted pipe clamp on a sheet
+- Build the U-strap as a rectangle-profile path sweep: two feet, plus a half circle of radius r + t/2.
+- On each foot, put a bolt head on the far side of the sheet and a nut on the foot.
+- When pushing a stay against a curved fender, measure only the part of the stay under the sheet, not its frame end.
+
+### Per-configuration numbers in a decal sheet
+- Rebuild missing numbers from the glyphs already in the sheet.
+  - Draw any missing digit in the matching system font; identify the font first by IoU.
+  - Place the result in a free area of the sheet, found with alpha and an integral image.
+  - Re-encode only the affected 4×4 blocks per mip (BC3/BC1), and copy the vmask too.
+- Split the number triangles into their own shape, then add one copy per configuration with remapped UV0. Toggle them with objectChange and add their i3dMappings.
+- A decal that sits across a skinned seam floats when it is moved rigidly per configuration. Instead, project a subdivided grid per configuration onto the surface as that configuration deforms it, with a 1.5 mm offset.
