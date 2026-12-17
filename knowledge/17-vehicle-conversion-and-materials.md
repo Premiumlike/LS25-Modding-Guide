@@ -1090,3 +1090,13 @@ Check the rules with a tolerance of about 1 cm and lift such vertices slightly. 
 collisions slide down from high up during the support animation, the module briefly rests on its narrow center support
 and tips. Use separate animation parts per direction (`direction="1"` puts the collisions straight at their end position on
 detach, as on the base-game Holmer MB 35).
+
+### Several colour choices per implement
+- Like the base-game Vibro: `designColorConfigurations` (frame), `designColor2Configurations` (hoses), `designColor3Configurations`
+  (parts), each with its own `<material materialSlotName=…>`. The slot name is set per subset in the `.i3d.shapes`
+  (`material_slot_names[j]`), chosen by the material name from the i3d (`materialIds` per subset, in order).
+- One slot may cover several materials and shapes (e.g. four red materials into one paint slot, hoses in the main mesh and a skinned hose).
+- If the model has its own textures, always set `materialTemplateUseColorOnly="true"`, otherwise the template (e.g. `silverScratched`)
+  replaces the whole material including textures. Put the original colour first so the default stays the same (`color="r g b"` works too).
+- Check the assignment with a slot preview render (each slot in its own colour) before shipping: material names like `color0…3`
+  say nothing about which part they belong to.
