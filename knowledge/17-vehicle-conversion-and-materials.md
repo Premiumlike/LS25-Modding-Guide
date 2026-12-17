@@ -1100,3 +1100,7 @@ detach, as on the base-game Holmer MB 35).
   replaces the whole material including textures. Put the original colour first so the default stays the same (`color="r g b"` works too).
 - Check the assignment with a slot preview render (each slot in its own colour) before shipping: material names like `color0…3`
   say nothing about which part they belong to.
+- "Galvanized" as a colour option: with `materialTemplateUseColorOnly="true"`, `silverScratched` only passes its grey tone and the
+  paint stays. If an option must switch the material (galvanized vs. paint), create the slot without UseColorOnly (like the base-game
+  Vibro); the model's base textures stay, the template sets detail maps and values. More than three choices:
+  `designColor4Configurations` up to 16, each with its own l10n title.
