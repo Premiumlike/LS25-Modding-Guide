@@ -929,3 +929,13 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 - **Relocated part chains: slide, do not cut**: when a pipe that ran through a housing is cut at a flange face, the housing behind it
   is hollow and its unmodelled inner walls make it see-through from the side. Instead move every pipe vertex beyond the face along
   the pipe axis onto the face so the pipe ends flush. List open edges per part and check culled renders after every relocation.
+
+### Hand-built tubes/boxes: check winding or small parts "wander"
+- Symptom: small parts (clamps, tube bends) seem to jump with the camera angle, and you can look into tubes. Cause: inverted triangle winding. With back-face culling the far inner wall shows instead of the near outer face.
+- Offline check: per connected component, the signed volume `Σ a·(b×c)/6` (relative to the centroid) must be positive for the generator's winding. Mirrored copies (x·−1) need exactly one `T[:, ::-1]`.
+
+### Frame-mounted stay tubes
+- A round flange (~80 mm, 4 bolt heads) flat on the side member, with the tube leaving horizontally and then bending up, looks far better than a square foot plate with the tube entering at an angle.
+
+### Bellows skinning on a swinging arm
+- Use three bones: fixed, a mid joint and the arm. The mid joint rotates slightly more than half the arm angle (≈56.5° at 105°) and translates a few cm. Use smooth, overlapping weights across all three bones instead of a hard 50 % split.
