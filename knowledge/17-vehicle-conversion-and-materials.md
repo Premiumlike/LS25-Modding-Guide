@@ -1033,3 +1033,17 @@ several bolts) and place the quad 1.5 mm above the surface, sized from texel den
 shape with the same translation and `skinBindNodeIds` and take blend indices from the nearest vertex. Paint out the old heads by
 fitting a plane per channel to the surrounding ring (a flat average leaves bright dots in AO gradients). Re-encode only the
 touched DXT1 blocks of each mip level.
+
+## FS17 bunker: log errors seen in the first game test
+- "Missing collision group bit 30 (FILLABLE)": the exactFillRootNode needs `collisionFilterGroup="0x40000000"`
+  `collisionFilterMask="0x20000000"` and **no** `trigger="true"` (as on GIANTS' Holmer MB 35).
+- "No path to fill volume bottom plane from a vertex via downward edges (local minimum)": the fill volume mesh has hollows.
+  Replacing it with its convex hull fixes this, because a convex mesh has no local minimum. Mark it as a CPU mesh again
+  afterwards. With concave walls, the volume grows a little.
+- "Index not found: …" for `<effectNode effectNode="…">`: that attribute needs an i3dMapping like any node reference.
+- "has no shader parameter 'offsetUV'": belt materials need `customShaderVariation="uvTransform"` on the vehicle shader.
+
+When replacing painted bolts, also handle light heads on dark rubber (mud flaps), which have weak relief: detect them by
+brightness. Heads often sit just outside the UV island, so allow a few pixels of tolerance when searching the containing
+triangle. Paint out slots and notches without adding a decal, and clean up small leftover marks on painted areas in both the
+normal map and the vmask AO. Otherwise they read as shadows.
