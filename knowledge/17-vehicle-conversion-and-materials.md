@@ -1001,3 +1001,16 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 - Free texture space for new decal content means two things: alpha is zero, and no shape using that material maps UVs there. Decal quads are often larger than their visible text, so new content placed in their transparent part shows up beside the sticker.
 - If the atlas is full, build numbers from per-digit quads whose UVs point at existing digits. Add only the missing glyphs.
 - A decal reaching a few mm under nearby geometry is drawn on top of it and looks like it floats.
+
+## FS17 overloading bunker to FS25 augerWagon; tire configurations
+- FS17 `<pipe numStates="2">` with state rotations plus `foldingParts` maps to an FS25 `pipe` with `<states num="2" unloading="2"/>`
+  and a single animation (time 0 = folded, end = the i3d pose); reverse the FS17 animation times when FS17 started folded
+  (`startMoveDirection="1"`). FS17 allowed two movingTools per node (with and without controls); FS25 allows one, so merge controls
+  and all dependentParts, use `freezingPipeStates="0 1"` and limits that contain the animation poses. Nodes moved only by the
+  animation become movingTools without `controls` so their cylinders follow. `overloading trailerTrigger` becomes
+  `unloadingTriggers` (trigger filter 0x20000000/0x40000000), `raycastNodeIndex` becomes `dischargeNode.raycast#node`.
+  FS17 scroller `shaderParameterComponent` is 0-based (1 = v); FS25 uses 2 for the same channel.
+- `<wheel dimensions="520_50R17">` with `wheelConfigurations tireCategories="TRAILER"` picks every tire of that size from
+  `data/shared/wheels/wheels.xml` (several tires = brand choice in the shop). More sizes = more `wheelConfiguration`s with their own
+  `saveId`. `<hubs>` are shared by all configurations, so only offer tires with the same rim size. `hubMaterial useBaseColor="true"`
+  makes hubs follow the base color.
