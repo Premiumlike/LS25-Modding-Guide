@@ -1048,6 +1048,12 @@ Belt stops before the crop effect is gone: `pipe` animation nodes stop with thei
 `MorphPositionEffect` runs out with its `fadeTime`. Set both to the same length (GIANTS' MB 35 uses 2 s on the belts), and
 fade out the belt sound the same way.
 
+When the bolt head is its own modelled part (for example a 12-sided cap) with only its texture painted, the painted dot is often
+off-centre. Place the decal at the area-weighted centroid of the cap's flat face instead of the UV hit point. To find that face,
+flood across neighbouring triangles with the same normal. Give these caps priority over other spots, otherwise a small spot that
+lands on the same position blocks the centre. Bolts on bright galvanised parts are filtered out by a "bright plate" rule, so add
+them by hand.
+
 ## FS17 bunker: log errors seen in the first game test
 - "Missing collision group bit 30 (FILLABLE)": the exactFillRootNode needs `collisionFilterGroup="0x40000000"`
   `collisionFilterMask="0x20000000"` and **no** `trigger="true"` (as on GIANTS' Holmer MB 35).
