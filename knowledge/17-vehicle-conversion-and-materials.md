@@ -1054,6 +1054,11 @@ flood across neighbouring triangles with the same normal. Give these caps priori
 lands on the same position blocks the centre. Bolts on bright galvanised parts are filtered out by a "bright plate" rule, so add
 them by hand.
 
+Extra tyre sizes for a vehicle: "R17" in a tyre name does not guarantee the rim used in game. Check `outerRim widthAndDiam`
+in the tyre XML (for example some 500/50 R17 tyres use a 16.5 × 18 rim). The hubs are scaled for one rim size, so a different
+rim, or a smaller `physics radius`, shows the wheel off-centre or too small. Search `data/shared/wheels/wheels.xml` for the
+same radius and category first.
+
 ## FS17 bunker: log errors seen in the first game test
 - "Missing collision group bit 30 (FILLABLE)": the exactFillRootNode needs `collisionFilterGroup="0x40000000"`
   `collisionFilterMask="0x20000000"` and **no** `trigger="true"` (as on GIANTS' Holmer MB 35).
