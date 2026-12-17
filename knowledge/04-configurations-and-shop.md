@@ -43,6 +43,8 @@
 - Correcting a bought configuration on the server: `ConfigurationUtil.addBoughtConfiguration(manager, object, configName, configId)`. 🔎
 - **Shop preview vehicles** have `propertyState == VehiclePropertyState.SHOP_CONFIG` (others: `OWNED`, `LEASED`, `MISSION`). Courseplay prepends `Vehicle.load` and removes its event listeners for such vehicles – useful when your spec must not run in the shop. 🔎 (Courseplay, UniversalAutoload)
 
+- **Making part of a decal switchable (e.g. a capacity number on a tank):** split the triangles (by UV centroid) out of the decal shape into a shape of their own and append it as the *last* child of the parent, so existing i3dMapping paths stay valid. Then add a `designNConfigurations isYesNoOption="true"` with `objectChange visibilityActive/visibilityInactive`; make "yes" the default with `#isDefault="true"` on that entry. If another configuration already toggles the same shapes (e.g. one number per tank size), put a wrapper TransformGroup in between so each configuration only switches its own node.
+
 ## Shop configurator (`ShopConfigScreen`)
 
 - **Row order** (seen in game for a trailer): wheels, then `design`, `design2`, `design3`, `design4` …, then `cover`, `trailer`, then the colours. This matches the registration order in `Vehicle.init` (design/designColor pairs) followed by the specialization types. To group rows, choose the designN numbers accordingly. Renumbering swaps the stored choice of vehicles already bought. ✅
