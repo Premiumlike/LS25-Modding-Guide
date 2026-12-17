@@ -939,3 +939,14 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 
 ### Bellows skinning on a swinging arm
 - Use three bones: fixed, a mid joint and the arm. The mid joint rotates slightly more than half the arm angle (≈56.5° at 105°) and translates a few cm. Use smooth, overlapping weights across all three bones instead of a hard 50 % split.
+
+### Bellows mid joint on a curved path
+- A linear translation of the bellows mid joint is only right at the end pose. Halfway through, the middle sags.
+- Fit the joint offset per angle so that the skinned centre line follows a Hermite curve from the fixed ring to the arm ring. Use least squares over the ring height. Write it as several consecutive animation parts (startTime/endTime segments) on the same node.
+- Use Bernstein weights (1−t)², 2t(1−t), t² over the bellows height for fixed/mid/arm. They are smooth, with no creases.
+
+### Hoses between a fixed block and a swinging cylinder
+- Make a separate skinned shape with `skinBindNodeIds="<fixed> <cylinderTG>"`, in rest-pose coordinates. Use weight 1 along the cylinder and blend it smoothly to 0 towards the block. Start the free section near the cylinder's lower eye, where it moves least.
+
+### Moving parts to a configuration by box: mirror check
+- Parts with an exact mirrored twin on the other side (bounding box mirrored in x, < 2 mm) usually belong to the base equipment. Keep them out of the configuration-only set.
