@@ -920,3 +920,12 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   sweep it across the old width; split the outer side (normal away from the wheel) for tread plate. Parts mounted on the old fender
   move along: end stays only along the length until they touch the arc (bisection on the minimum distance to the wheel centre), flat
   signs without rotation to where the arc has the same normal. Put these parts into both variants as separate shapes.
+- **Flanged fenders with centre stays**: a common real-world fender section is a thin top sheet with both long edges bent ~5 cm towards
+  the wheel (bend radius ~2 cm), held between the axles by two round tubes per side rising in a V from the chassis rail and bending
+  under the sheet to the outer edge (clamps under the sheet, black end cap). Build the section as a closed loop in (x, depth) with
+  filleted corners (outer line + inner line offset by the sheet thickness), place every path point's ring along that point's wheel
+  normal (point = arc point + depth · normal), connect the rings and close the ends by ear-clipping the section. Mirror the other side
+  with x · −1 and reversed triangle order. Render with back-face culling to check the winding against existing generated parts. ❓
+- **Relocated part chains: slide, do not cut**: when a pipe that ran through a housing is cut at a flange face, the housing behind it
+  is hollow and its unmodelled inner walls make it see-through from the side. Instead move every pipe vertex beyond the face along
+  the pipe axis onto the face so the pipe ends flush. List open edges per part and check culled renders after every relocation.
