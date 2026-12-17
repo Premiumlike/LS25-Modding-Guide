@@ -994,3 +994,7 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
 - Keep new texture areas away from the texture border to avoid bleeding.
 - A sticker bent over a curved surface looks wrong. Keep it flat, touching the highest point, and search nearby heights for the flattest spot.
 - Before moving decals on a deformable body, render a simple orthographic front view per configuration (paint, other materials, decal outlines) to see what blocks the new position.
+- Let the build script place stickers per configuration:
+  - Shift the sticker until the bulge under it is ≤ 3 mm and nothing is in the way.
+  - Count geometry in front of the surface as in the way, except moving parts.
+  - Count decals on the same side too. Filter them by z, or the back-side decals block every position.
