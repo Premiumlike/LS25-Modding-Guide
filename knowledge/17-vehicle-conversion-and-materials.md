@@ -1106,3 +1106,13 @@ detach, as on the base-game Holmer MB 35).
   `designColor4Configurations` up to 16, each with its own l10n title.
 - Disc arrays (`vtxRotate`) often use two materials per row: paint for the hub, `silverScratched` for the blade. To recolour the
   whole disc, put both into the slot. Exclude single parts that should stay (e.g. a support stand) by shape name.
+
+- **Longer variant with an extra axle in the same size selection (e.g. tandem → tridem slurry tank):** move all rear nodes into one
+  TransformGroup and shift it per configuration with `objectChange translationActive`; bind the skinned vertices behind a cut plane to
+  that group (or to a child group that also carries a height offset – skin bones may be nested, translation works). Put the cut where
+  only long smooth parts cross it (tank, frame rails), so only their long triangles stretch. Static shapes crossing the cut get a twin;
+  for patterns (tread plate, bolt rows) do not stretch – clip at a plane, shift the rear part and insert a piece cut from a straight
+  section. The extra axle lives in a second component (`componentConfigurations` with `isSelectable="false"`, the size option sets
+  `dependentConfiguration name="component"`); wheels on an inactive component are skipped, so append them to every wheel list.
+  Resolve all i3dMappings to nodes before re-parenting and write every path again afterwards.
+
