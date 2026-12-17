@@ -998,3 +998,6 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   - Shift the sticker until the bulge under it is ≤ 3 mm and nothing is in the way.
   - Count geometry in front of the surface as in the way, except moving parts.
   - Count decals on the same side too. Filter them by z, or the back-side decals block every position.
+- Free texture space for new decal content means two things: alpha is zero, and no shape using that material maps UVs there. Decal quads are often larger than their visible text, so new content placed in their transparent part shows up beside the sticker.
+- If the atlas is full, build numbers from per-digit quads whose UVs point at existing digits. Add only the missing glyphs.
+- A decal reaching a few mm under nearby geometry is drawn on top of it and looks like it floats.
