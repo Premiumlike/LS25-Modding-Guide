@@ -972,3 +972,7 @@ Extra colours (dust caps) get their own material with `default_normal`/`default_
   - Re-encode only the affected 4×4 blocks per mip (BC3/BC1), and copy the vmask too.
 - Split the number triangles into their own shape, then add one copy per configuration with remapped UV0. Toggle them with objectChange and add their i3dMappings.
 - A decal that sits across a skinned seam floats when it is moved rigidly per configuration. Instead, project a subdivided grid per configuration onto the surface as that configuration deforms it, with a 1.5 mm offset.
+
+### Move the original mounts with the parts they hold
+- When you move a stay or rod, move its original frame mount by the same offset. Find the mount by the stay's frame end: same side, same z, same triangle count.
+- For extra identical mounts, extract the original part with its real UVs, normals and material as its own shape. Then instance it with several Shape nodes that share the shapeId and differ only in `translation`. A re-modelled copy with generic UVs is obvious in game.
