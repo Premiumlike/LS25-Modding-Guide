@@ -1104,3 +1104,5 @@ detach, as on the base-game Holmer MB 35).
   paint stays. If an option must switch the material (galvanized vs. paint), create the slot without UseColorOnly (like the base-game
   Vibro); the model's base textures stay, the template sets detail maps and values. More than three choices:
   `designColor4Configurations` up to 16, each with its own l10n title.
+- Disc arrays (`vtxRotate`) often use two materials per row: paint for the hub, `silverScratched` for the blade. To recolour the
+  whole disc, put both into the slot. Exclude single parts that should stay (e.g. a support stand) by shape name.
