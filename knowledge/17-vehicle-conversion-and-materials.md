@@ -1047,3 +1047,8 @@ When replacing painted bolts, also handle light heads on dark rubber (mud flaps)
 brightness. Heads often sit just outside the UV island, so allow a few pixels of tolerance when searching the containing
 triangle. Paint out slots and notches without adding a decal, and clean up small leftover marks on painted areas in both the
 normal map and the vmask AO. Otherwise they read as shadows.
+
+A fill volume mesh must be connected: vertices have to be shared between triangles. A convex hull written with separate
+vertices per triangle gives no log error, but the fill plane stays invisible. Check with trimesh `is_watertight` on the raw
+mesh (`process=False`). Belts converted from FS17 `ScrollingAnimation` (offsetUV component 2) may need the sign of
+`scrollSpeed` flipped.
