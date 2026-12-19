@@ -1281,3 +1281,10 @@ Status: built and checked statically, **not yet tested in game** – items marke
 - One-directional follower (hose that may only sag): an extra skin bone as `translatingPart` of a `movingPart` that points down at a ref
   on the drawbar. The game sets the translatingPart's local z to the **full distance** to the reference point, not to the change – place the
   bone on the ref (z = rest distance) and clamp with `minZTrans` = rest distance, `maxZTrans` = rest distance + travel.
+
+### Baked shadows and dirt on single parts
+Converted models often have shadows of attachments, dirt and rings painted into the atlas texture. Removing an attachment
+leaves its shadow behind. Fix: take the part (a connected component of the mesh) out of the main mesh and re-attach it with a
+clean material (fixed UV on a clean texel, vmask via UV2); simple parts such as exhaust pipes are better regenerated
+(cylinder, slanted cut, dark inner wall). Close open gaps between parts with a plate slightly (3 mm) below the edge, so the edge
+covers the plate and there is no z-fighting.
