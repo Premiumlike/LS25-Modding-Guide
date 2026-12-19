@@ -1171,6 +1171,13 @@ detach, as on the base-game Holmer MB 35).
 - Lengthening a skinned body: to keep a part at the same relative position in the stretched section (e.g. a lid at 54 % between riser
   and tank end), blend its vertices between the front and the rear bone; the offset is −w·A and the part stays rigid. When moving a
   part, also check what it is mounted on and its counterparts (lid below, connection node, objectChange partners).
+- Base-game warning stickers: `$data/shared/assets/assetLibraryStickers_diffuse` is a 4096 atlas of 16×16 cells (256 px each).
+  GIANTS material: vehicleShader with variation `vmaskUV2`, custom parameter `alphaBlendingClipThreshold 1`, default_normal,
+  default_specular as glossmap, metalPainted detail maps; decalLayer 1 and a UV2 set on the shape. Replacing blurry legacy
+  stickers with new quads on the same plane (least-squares fit of the old corners) is cleaner than copying textures. Some cells
+  bleed into their neighbour; crop and inspect a cell before using it.
+- Old decal atlases often carry foreign AO in the vmask green channel, which shows as dark blocks on signs. Check the per-region
+  mean and reset outliers to the clean value, patching BC1 blocks in place.
 - **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
   stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
   (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
