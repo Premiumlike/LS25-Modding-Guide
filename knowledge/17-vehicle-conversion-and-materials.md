@@ -230,6 +230,16 @@ Learned while converting an FS19 tipper trailer to FS25 (November 2026). Status 
   border edges) behind the holes, otherwise you look through the vehicle.
 - Check the vmask first: if the old hole pattern is baked into AO, point UV2 at a clean area.
 
+### Blotchy light paint and soft lettering from old atlases ❓
+- Grey blotches on white panels: measure texels per metre (example: ~190/m) and look for dirt speckles painted into the diffuse.
+  Move those triangles into their own shape with a base-game paint material (white_diffuse + colorScale + calibratedPaint details,
+  the vehicle normal map and vmask via the same UVs): bevels stay (normal map), dirt stays (vmask), the painted speckles are gone.
+  Colour = median of the old white texels, converted to linear. Select by the share of white texels under each triangle.
+- Sharp lettering: move the decal triangles into their own shape, remap UV1 to a dedicated 4x texture of just the lettering,
+  keep the old UV1 as UV2 and use `vmaskUV2` so the old decal vmask still fits. Upscale by premultiplied bicubic alpha with a hard
+  threshold (~0.4, keeps 2-3 px outline strokes intact) and snap colours to a k-means palette of the source; render at 2x and
+  average 2x2 for anti-aliasing. Per-colour class maps break thin strokes.
+
 ### Sharp-edged light/dark rectangles on glossy paint: normal-map mips
 - Symptom: slightly lighter or darker rectangles that follow face boundaries on clear-coated frame parts, mostly at mid distance. Diagnose by elimination: point the material's normal map to `$data/shared/default_normal.png` (or the vmask to `$data/shared/default_vmask.png`) on a test build and see which removes them. ✅ (normal map was the cause)
 - Cause: mip 0 was flat on the faces, but standard mip generation blends bevel lines and neighbouring UV islands into thin faces (a 17 px beam face was tilted ~5° at mip 3). Clear coat makes every tilt visible.
