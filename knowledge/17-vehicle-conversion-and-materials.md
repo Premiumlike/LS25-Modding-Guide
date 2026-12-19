@@ -1130,6 +1130,11 @@ detach, as on the base-game Holmer MB 35).
 - **Fine dots on painted surfaces = bake noise in the vmask:** single bright (AO, G) or dark (dirt, B) texels from an old bake.
   Replace outliers on a calm neighbourhood (8 neighbours with low spread, texel far from their median) by the neighbour median and
   re-encode only the affected BC1 blocks per mip; run 2–3 passes and check a difference map so no edges or details are touched.
+- **Retrofitting a pendulum (walking) axle on a trailer:** follow the base-game Krampe HP20: own axle component
+  (`inertiaScale="4 4 4"`), joint node in the frame at the pivot, `<joint component1="1" component2="2" node="..." rotLimit="4 0 0" transLimit="0 0 0"/>`.
+  Move the wheel repr nodes and the axle geometry into the axle component. Its collision must stay below the frame's collision even
+  at full tilt: collisions of different components of the same vehicle push each other apart, so any overlap makes the vehicle
+  jump and dance already in the shop. Per-size variants via componentConfigurations (one joint node per variant is the safest).
 - **Joint indices in a componentConfiguration count the LOADED components:** if a configuration loads `<component index="1"/>` and
   `<component index="3"/>`, the joint must still say `component1="1" component2="2"`. With `component2="3"` the log prints
   `Invalid component indices ... for component joint 0` and no joint is created, so the second part floats, tilts or dances.
