@@ -1130,4 +1130,7 @@ detach, as on the base-game Holmer MB 35).
 - **Fine dots on painted surfaces = bake noise in the vmask:** single bright (AO, G) or dark (dirt, B) texels from an old bake.
   Replace outliers on a calm neighbourhood (8 neighbours with low spread, texel far from their median) by the neighbour median and
   re-encode only the affected BC1 blocks per mip; run 2–3 passes and check a difference map so no edges or details are touched.
+- **Steering-axle parts as rigid shapes:** base-game trailers put the steering knuckle/tie-rod brackets as plain shapes under the
+  wheel's `repr` node (pivot = kingpin, wheel node ~0.3 m outboard). If an old model only skins them to that node inside a big mesh,
+  split the triangles with weight 1 on that bone into their own shape (position = shape world - bone world, clear skinning bits).
 
