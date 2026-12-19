@@ -1158,6 +1158,12 @@ detach, as on the base-game Holmer MB 35).
   those texels. An edge-based collision test misses a cable running parallel through the top edge of a plate: also cut cross
   sections along the route. Cable ties around a round tube plus cable: sweep the band along the convex hull of both circles;
   measure the cross-section first, a bounding box does not tell round from square.
+  Locate the spot before fixing it: derive the side from the view direction (rear on the right of the image = seen from the
+  right) and confirm with a render from the same perspective; a small software rasteriser (z-buffer, normal map via UV gradients,
+  vmask AO) is enough, and a per-pixel ray test names shape, face and UV. When a face samples foreign texels, move its UVs onto a
+  clean part rather than overwriting the texture, since other parts may share those texels. Join a new cable to an old one only on a
+  straight run, cut across the run, never inside an old bend. Sweep tubes with vertical runs using rotation-minimising frames;
+  re-projecting the up vector per ring twists and pinches the tube after a vertical piece.
 - **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
   stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
   (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
