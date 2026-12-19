@@ -1127,4 +1127,7 @@ detach, as on the base-game Holmer MB 35).
   A part that must end up exactly in the middle (a bogie hanger) gets a 0.5/0.5 blend between the fixed and the shifted bone.
   Trailer steering axles only steer without a steering reference on the tractor if `attachable.steeringAxleAngleScale#forceUsage`
   is true (base-game Hawe SUW 5000 also sets backwards="true" speedDependent="false").
+- **Fine dots on painted surfaces = bake noise in the vmask:** single bright (AO, G) or dark (dirt, B) texels from an old bake.
+  Replace outliers on a calm neighbourhood (8 neighbours with low spread, texel far from their median) by the neighbour median and
+  re-encode only the affected BC1 blocks per mip; run 2–3 passes and check a difference map so no edges or details are touched.
 
