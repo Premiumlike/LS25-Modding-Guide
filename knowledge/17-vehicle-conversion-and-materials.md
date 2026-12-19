@@ -1164,6 +1164,10 @@ detach, as on the base-game Holmer MB 35).
   clean part rather than overwriting the texture, since other parts may share those texels. Join a new cable to an old one only on a
   straight run, cut across the run, never inside an old bend. Sweep tubes with vertical runs using rotation-minimising frames;
   re-projecting the up vector per ring twists and pinches the tube after a vertical piece.
+- Trailer forced steering, base-game reference values: wheel angle = articulation angle × `steeringAxle#scale`, clamped to
+  rotMin/rotMax. Slurry tankers: tandem rear −0.6…−0.7 at 10–15°; tridem (Samson PG II 28) front +0.4, rear −0.7. Equal opposite
+  scales front and rear (±0.7) feel twitchy. `attachable.steeringAxleAngleScale#speed` (default 60°/s) sets how fast the wheels
+  follow; around 20°/s feels like real hydraulics.
 - **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
   stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
   (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
