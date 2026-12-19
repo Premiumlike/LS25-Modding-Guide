@@ -1209,3 +1209,44 @@ detach, as on the base-game Holmer MB 35).
   bones. Unskinned shapes (hose holders, bolt decals) can be turned into 2-bone skinned shapes; weight decals per quad by the
   surface beneath, otherwise they tear.
 - Check what is bolted to the frame first: a pump between the drawbar spars may be held by a frame bracket that has to go.
+
+## Rebuilding a base-game wheel loader into an articulated tractor
+
+Status: built and checked statically, **not yet tested in game** – items marked ❓ are derived from base-game data, not confirmed.
+
+- **Turn the chassis, not the cab**: keep the engine/cab half as component 1, turn the whole chassis around the vertical axis (move the
+  nodes, leave the root nodes unrotated) and only shift the cab. Cameras, seat, mirrors and interior then need no rework. Reorder the
+  wheels in the XML (1, 2 = front); spring and damper values stay with the physical axle, whatever it is called afterwards.
+- **Sign of `articulatedAxis#rotSpeed`** ❓: base-game articulated vehicles whose main component is at the **rear** (wheel loaders) use a
+  positive value, those with the main component at the **front** (large articulated tractors) a negative one. Flip the sign after turning
+  the vehicle; `customWheelIndices1/2` stay "1 2"/"3 4" once the wheels are reordered.
+- **Brand rims without the `rim` shader variation**: `rims/volvo/rim01.i3d` has no vertex colours and no `widthAndDiam` material
+  parameter, yet the three loaders pass `outerRim#widthAndDiam` ("31.5 27" for an R25 tyre, "32 31" for R29, "36.2 31"). The numbers fit a
+  plain scale of the 40 × 40 inch model (radius 0.514 m, width 0.828 m) by width/40 and diameter/40: diameter = tyre rim size + 2 inches,
+  width ≈ rim width from the tyre XML + 8 inches ❓.
+- **Agricultural tyres on construction machines**: `wheelConfigurations#tireCategories="TRACTOR"`, `wheel#dimensions="710_60R34"` and
+  `numDynamicConfigurations="1"` make the game offer every brand of that size; `outerRim` and `innerRim filename="-"` replace the rim that
+  the tyre XML brings along.
+- **Stepless electric drive** (pattern: base-game electric truck): `motor minRpm="0" maxRpm="7000"`, `torqueScale` is the torque in kNm
+  (power = torqueScale × speed; 0.775 kNm × 2500 rpm = 203 kW), torque curve 1.0 up to the corner speed and cornerSpeed/rpm above it
+  (constant power). `transmission minForwardGearRatio` = motor rad/s at maximum rpm ÷ top speed in m/s (7000 rpm = 733 rad/s; 40 km/h → 66.0),
+  `maxForwardGearRatio="1000"`, name `$l10n_info_transmission_variableCustom` with `param="$l10n_configuration_electric"`. Drop
+  `gearLevers`, `exhaustEffects`, the fan `animationNodes` and the DEF consumer.
+- **Electric vehicles in the base game**: fill type `ELECTRICCHARGE` with `unitTextOverride="$l10n_unit_kw"`, consumer
+  `fillType="electricCharge"`, charged through the same `exactFillRootNode` that is used for refuelling. The electric loader conversion
+  has no charging animation, visible plug or recuperation.
+- **Turn signal from a single-function lamp**: a shared light that only knows `DEFAULT_LIGHT` can be reassigned per `<sharedLight>` in the
+  vehicle XML with `<function name="TURN_LIGHT_LEFT" uvSlotIndex="1" uvOffset="32"/>` (the base game does the same for a reverse light) ❓.
+- **Retrofitting a rear three-point hitch**: copy the node and XML pattern of a large base-game tractor (`attacherJointBackRot/Rot2`,
+  `ArmBottom/…Trans`, `referencePointBackBottom`, lift arm as `movingPart` with `localReferencePoint` and `limitedAxis="1"`, cylinders and
+  lift rods as dependent `movingPart`s). Trailer joints fold the lower links up with
+  `objectChange rotationActive/rotationInactive interpolation="true"`. Compute `lowerRotation`/`upperRotation` from your own linkage and
+  pick the lift-rod length so the lift arm swings equally far up and down.
+- **Check without starting the game**: collect every element/attribute path of all base-game vehicle and sound XMLs once, then report any
+  path of your own file that never occurs there, plus missing `$data` files. Catches typos and misplaced elements; it does not replace a
+  load test.
+- **Derive the XML from the original instead of rewriting it**: load the original with an XML library, modify it, regenerate
+  `i3dMappings` from the finished i3d (used nodes only) and assert that every old mapping name still in use exists as a node. Python's
+  ElementTree writes `>` inside attributes as `&gt;` – convert it back before saving if text-based tools read the node paths.
+- **Z-fighting traps with added plates**: never give a foot and the upright plate on it a common back face (stand the plate on the foot and
+  let the foot protrude 6 mm); let a plate that ends at another one stick 2 mm into it instead of ending flush.
