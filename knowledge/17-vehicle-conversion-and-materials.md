@@ -1208,7 +1208,9 @@ detach, as on the base-game Holmer MB 35).
   assert the expected count) and blend parts bridging frame and drawbar (pipes, hose bundles) with a smoothstep ramp between two
   bones. Unskinned shapes (hose holders, bolt decals) can be turned into 2-bone skinned shapes; weight decals per quad by the
   surface beneath, otherwise they tear.
-- Check what is bolted to the frame first: a pump between the drawbar spars may be held by a frame bracket that has to go.
+- Check what is bolted together first: pump, steel connecting pipe and valve form one rigid block – never bend the steel pipe or
+  delete brackets. Only the rubber hose to the tank bends; braces to the frame stay and are blended over a short length at their
+  frame end. Anything attached to the moving block (filling arm) moves with it.
 
 ## Rebuilding a base-game wheel loader into an articulated tractor
 
