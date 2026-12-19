@@ -1168,6 +1168,9 @@ detach, as on the base-game Holmer MB 35).
   rotMin/rotMax. Slurry tankers: tandem rear −0.6…−0.7 at 10–15°; tridem (Samson PG II 28) front +0.4, rear −0.7. Equal opposite
   scales front and rear (±0.7) feel twitchy. `attachable.steeringAxleAngleScale#speed` (default 60°/s) sets how fast the wheels
   follow; around 20°/s feels like real hydraulics.
+- Lengthening a skinned body: to keep a part at the same relative position in the stretched section (e.g. a lid at 54 % between riser
+  and tank end), blend its vertices between the front and the rear bone; the offset is −w·A and the part stays rigid. When moving a
+  part, also check what it is mounted on and its counterparts (lid below, connection node, objectChange partners).
 - **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
   stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
   (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
