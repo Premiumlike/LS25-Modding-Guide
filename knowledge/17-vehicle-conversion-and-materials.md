@@ -1143,6 +1143,9 @@ detach, as on the base-game Holmer MB 35).
   Never pass a hose "through" a frame member with only a grommet and no hole: in game it reads as clipping. Find a free path
   (over, under or around the member) and prove it with a collision test: ray-test the new triangles' edges against the frame
   triangles (Moller-Trumbore) and group the hits by location (bolted lugs may touch).
+  A tube sweep whose segment runs parallel to the profile's up vector produces NaN rings (invisible, broken bounding volume):
+  carry the previous frame vector forward and check every built shape with np.isfinite. Lines that lead to moving parts (axle,
+  bogie) should end on a frame-mounted bulkhead bracket above the motion envelope instead of reaching into the part.
 - **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
   stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
   (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
