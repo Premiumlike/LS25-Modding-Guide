@@ -1146,6 +1146,12 @@ detach, as on the base-game Holmer MB 35).
   A tube sweep whose segment runs parallel to the profile's up vector produces NaN rings (invisible, broken bounding volume):
   carry the previous frame vector forward and check every built shape with np.isfinite. Lines that lead to moving parts (axle,
   bogie) should end on a frame-mounted bulkhead bracket above the motion envelope instead of reaching into the part.
+  Hoses should look like hoses: tight corner radii (about 2x the hose radius) and coarse bends (6 segments per 90 deg) read as
+  kinks in game. Sample free transitions (e.g. frame to lamp bracket) as a cubic Bezier with tangent ends; elsewhere use the
+  largest radius the geometry allows and 12+ segments. Around a frame edge, a bend fits up to roughly d + r when the hose
+  centre runs d from the face; larger radii cut the edge. Rerouted lines leave the old lines' baked shadows (a line plus clamp
+  stripes) in the vmask: equalise them with a fine smoothing along the strip (sigma ~1.5 px) so the stripes go too. On a
+  stretched variant, one long face spreads its UVs, so the same texel lies at a different world position.
 - **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
   stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
   (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
