@@ -1135,6 +1135,14 @@ detach, as on the base-game Holmer MB 35).
   Move the wheel repr nodes and the axle geometry into the axle component. Its collision must stay below the frame's collision even
   at full tilt: collisions of different components of the same vehicle push each other apart, so any overlap makes the vehicle
   jump and dance already in the shop. Per-size variants via componentConfigurations (one joint node per variant is the safest).
+- **Re-routing floating hoses from old models:** find each hose as a connected component of the shape (bounding-box rules,
+  not indices), keep its start ring (centre + radius), delete the rest, clip the part you keep at a plane, and sweep a new tube
+  along a polyline with per-node bend radii, ending on the old end's direction. Add real fixings: strap clamps (thin rectangle
+  swept along a U path), rubber grommets where hoses pass frame members, flat bars with lugs, bolts; give new parts a fixed UV on a
+  clean vmask texel. Plane cross-sections show free space far better than bounding boxes of long tank triangles.
+- **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
+  stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
+  (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
 - **Joint indices in a componentConfiguration count the LOADED components:** if a configuration loads `<component index="1"/>` and
   `<component index="3"/>`, the joint must still say `component1="1" component2="2"`. With `component2="3"` the log prints
   `Invalid component indices ... for component joint 0` and no joint is created, so the second part floats, tilts or dances.
