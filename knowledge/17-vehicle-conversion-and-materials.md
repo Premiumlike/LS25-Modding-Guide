@@ -1152,6 +1152,12 @@ detach, as on the base-game Holmer MB 35).
   centre runs d from the face; larger radii cut the edge. Rerouted lines leave the old lines' baked shadows (a line plus clamp
   stripes) in the vmask: equalise them with a fine smoothing along the strip (sigma ~1.5 px) so the stripes go too. On a
   stretched variant, one long face spreads its UVs, so the same texel lies at a different world position.
+  Dark patches are not always AO: a long face whose UV strip overlaps unused foreign atlas islands shows their normal-map relief as
+  "shadows", and a vmask fix changes nothing in game. Unwrap the normal map and vmask onto the face through its UVs and shade them
+  (n.L x AO) to see foreign motifs; fix by copying a clean part of the same strip (same rows) after checking every shape that uses
+  those texels. An edge-based collision test misses a cable running parallel through the top edge of a plate: also cut cross
+  sections along the route. Cable ties around a round tube plus cable: sweep the band along the convex hull of both circles;
+  measure the cross-section first, a bounding box does not tell round from square.
 - **Moving parts exposes baked shadows:** vmask AO is baked for the original layout. If a neighbouring part moves away, its shadow
   stays on the surface (dark in AO, often bright in the dirt channel). Find the face via its UVs, fill AO smoothly from the border
   (Laplace), copy dirt grain from a clean strip, and re-encode only the affected BC1 blocks. Shared UVs fix every copy at once.
