@@ -1123,4 +1123,8 @@ detach, as on the base-game Holmer MB 35).
   Mirroring an axle in z: z→2z₀−z, negate normal/tangent z and tangent w, swap triangle winding; nodes without rotation keep their
   frame (children (x,y,−z)), nodes rotated about Y get 180°−θ (local z still points at the moving-part reference), their children
   (−x,y,z). A pipe crossing the cut stretches evenly if the vertices of a straight section blend between the front and rear bone.
+  Take an inserted fender piece only from the truly straight section (measure the profile per z), or the seam shows a step.
+  A part that must end up exactly in the middle (a bogie hanger) gets a 0.5/0.5 blend between the fixed and the shifted bone.
+  Trailer steering axles only steer without a steering reference on the tractor if `attachable.steeringAxleAngleScale#forceUsage`
+  is true (base-game Hawe SUW 5000 also sets backwards="true" speedDependent="false").
 
