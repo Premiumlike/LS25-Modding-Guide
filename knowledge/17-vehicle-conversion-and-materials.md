@@ -1115,4 +1115,12 @@ detach, as on the base-game Holmer MB 35).
   section. The extra axle lives in a second component (`componentConfigurations` with `isSelectable="false"`, the size option sets
   `dependentConfiguration name="component"`); wheels on an inactive component are skipped, so append them to every wheel list.
   Resolve all i3dMappings to nodes before re-parenting and write every path again afterwards.
+  Pitfalls: when rebuilding a shape from subsets, `first_index` is the running sum of triangles × 3 (wrong values draw foreign
+  triangles: invisible parts, torn textures) – check every shape for contiguous subsets after a build; hidden originals still need an
+  i3dMapping; a component's `centerOfMass` is local to that component (put the axle's z in it, or the mass lifts the axle).
+  Steering like base-game tridems (front steers along, middle fixed, rear counter-steers): shift the existing axles and their repr
+  nodes back with the rear group (configuration objectChanges apply before the wheels load) and put the extra axle in front.
+  Mirroring an axle in z: z→2z₀−z, negate normal/tangent z and tangent w, swap triangle winding; nodes without rotation keep their
+  frame (children (x,y,−z)), nodes rotated about Y get 180°−θ (local z still points at the moving-part reference), their children
+  (−x,y,z). A pipe crossing the cut stretches evenly if the vertices of a straight section blend between the front and rear bone.
 
