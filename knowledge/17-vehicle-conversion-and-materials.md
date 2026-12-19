@@ -1286,5 +1286,6 @@ Status: built and checked statically, **not yet tested in game** – items marke
 Converted models often have shadows of attachments, dirt and rings painted into the atlas texture. Removing an attachment
 leaves its shadow behind. Fix: take the part (a connected component of the mesh) out of the main mesh and re-attach it with a
 clean material (fixed UV on a clean texel, vmask via UV2); simple parts such as exhaust pipes are better regenerated
-(cylinder, slanted cut, dark inner wall). Close open gaps between parts with a plate slightly (3 mm) below the edge, so the edge
-covers the plate and there is no z-fighting.
+(cylinder, slanted cut, dark inner wall). For see-through gaps, first find where the light comes through (often a floor that does not reach
+the wall) and close it there; a plate across the whole opening at rim height reads as a lid and changes the shape.
+Build pipe bends from reference photos: real exhaust bends have a wide radius (over 2x the pipe diameter), not a sharp kink.
