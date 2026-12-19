@@ -1195,3 +1195,17 @@ detach, as on the base-game Holmer MB 35).
   wheel's `repr` node (pivot = kingpin, wheel node ~0.3 m outboard). If an old model only skins them to that node inside a big mesh,
   split the triangles with weight 1 on that bone into their own shape (position = shape world - bone world, clear skinning bits).
 
+
+## Retrofitting a hydraulic drawbar (mouse-controlled hitch height)
+- Base-game pattern (Bergmann Shuttle 490S, Dewulf GBC): a `drawbar` transform group at the pivot is a `movingTool` with
+  `<controls axis="AXIS_DRAWBAR" mouseSpeedFactor="0.3" iconName="DRAWBAR_ROTATE_X"/>`, `<rotation rotationAxis="1" rotMin rotMax/>`,
+  `<inputAttacherJoint value="true"/>` (joint follows), `<powerTakeOffs indices="1"/>` (PTO follows) and one `<dependentPart>` per
+  cylinder. Reparent attacher joint, `pto`, `ptoDetachNode`, support, hose connector nodes and the front collision under `drawbar`
+  (keep world position). Cylinders: barrel node at the upper eye with local z towards the lower eye, `referencePoint`/`referenceFrame`
+  = ref node under `drawbar` at the lower eye, rod as `translatingPart`.
+- Limit angles from the cylinder stroke: solve |A − R(θ)·B| = L0 ± stroke for θ. Negative x rotation lifts a drawbar pointing +z.
+- In a skinned merged mesh append new bones to `skinBindNodeIds`, move connected triangle groups to them (select by world box and
+  assert the expected count) and blend parts bridging frame and drawbar (pipes, hose bundles) with a smoothstep ramp between two
+  bones. Unskinned shapes (hose holders, bolt decals) can be turned into 2-bone skinned shapes; weight decals per quad by the
+  surface beneath, otherwise they tear.
+- Check what is bolted to the frame first: a pump between the drawbar spars may be held by a frame bracket that has to go.
