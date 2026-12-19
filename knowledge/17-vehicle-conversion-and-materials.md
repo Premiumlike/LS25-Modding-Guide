@@ -1295,3 +1295,7 @@ and render new and old side by side from the same views; only modernise the exec
 opposite wall instead of the hole. Cull back faces like the game does, then map a suspicious colour (e.g. red showing in a gap)
 to its triangle by casting a ray from the pixel (front faces only, skip collision and window shapes) and replace exactly that.
 Converted models often lack single triangles at box edges.
+
+**Check holes with rays, not pictures.** A hole against a grey background looks like a wall in a render. Cast rays outward from just
+inside each wall edge; every ray must hit a front face within a few cm (back faces do not count, as in the game). Count before and
+after. Only remove main-mesh faces when the replacement covers the whole area – another shape having "something" at that edge is not enough.
