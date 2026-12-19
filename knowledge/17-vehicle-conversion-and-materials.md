@@ -1252,3 +1252,6 @@ Status: built and checked statically, **not yet tested in game** – items marke
   ElementTree writes `>` inside attributes as `&gt;` – convert it back before saving if text-based tools read the node paths.
 - **Z-fighting traps with added plates**: never give a foot and the upright plate on it a common back face (stand the plate on the foot and
   let the foot protrude 6 mm); let a plate that ends at another one stick 2 mm into it instead of ending flush.
+- One-directional follower (hose that may only sag): an extra skin bone as `translatingPart` of a `movingPart` that points down at a ref
+  on the drawbar. The game sets the translatingPart's local z to the **full distance** to the reference point, not to the change – place the
+  bone on the ref (z = rest distance) and clamp with `minZTrans` = rest distance, `maxZTrans` = rest distance + travel.
