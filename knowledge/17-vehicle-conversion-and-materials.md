@@ -1289,3 +1289,8 @@ clean material (fixed UV on a clean texel, vmask via UV2); simple parts such as 
 (cylinder, slanted cut, dark inner wall). For see-through gaps, first find where the light comes through (often a floor that does not reach
 the wall) and close it there; a plate across the whole opening at rim height reads as a lid and changes the shape.
 Build pipe bends from reference photos: real exhaust bends have a wide radius (over 2x the pipe diameter), not a sharp kink.
+
+**Render with backface culling.** Software renders without backface culling hide missing triangles: you see the back of the
+opposite wall instead of the hole. Cull back faces like the game does, then map a suspicious colour (e.g. red showing in a gap)
+to its triangle by casting a ray from the pixel (front faces only, skip collision and window shapes) and replace exactly that.
+Converted models often lack single triangles at box edges.
