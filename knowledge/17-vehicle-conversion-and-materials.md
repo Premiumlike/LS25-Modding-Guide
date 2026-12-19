@@ -217,6 +217,19 @@ Learned while converting an FS19 tipper trailer to FS25 (November 2026). Status 
 
 - When cleaning a vmask (median, bilateral, deblocking), leave the R channel (scratches/wear) alone unless it is the problem. Wear consists of thin lines along edges and bevels, and a smoothing pass over all channels erases it: paint wear is then gone in game. Compare mean, p99 and the share of R > 20 before and after. ✅
 
+### Sharp perforated sheets / vent grilles: own shape with a tiled grid texture ❓
+- A hole pattern baked into a vehicle atlas never gets sharp (example: a 1.2 m² grille got 115 x 142 texels, holes 1–2 texels).
+  Detail maps do not help: the vehicleShader projects them from local position at a fixed 1 tile per metre, no scale parameter.
+- Base-game way (40+ vehicles, e.g. Holmer Terra Dos T540 `gridHolesRed`): separate shape, material variation `vmaskUV2`,
+  Texture = grid with alpha holes (`$data/shared/assets/grid*_diffuse`), matching normal map, Glossmap = the vehicle vmask via UV2.
+  UV1 tiles the grid (T540: `grid_diffuse` at 11.09 tiles/m; a 512 px 30 x 30 hole grid at 3.67 tiles/m gives 6 mm holes on a 9 mm pitch).
+  Colour via colorScale; for paint add the slot to the colour configuration with `materialTemplateUseColorOnly="true"`.
+- Rebuilding from a merged mesh: select the triangles by UV rectangle AND position (other parts share texels), unroll them (arc length of
+  the cross-section, height), split into a perforated inner area and a 1–3 cm plain rim (rim UV1 = one solid spot between the holes),
+  clip each piece against its original triangle and map it back barycentrically. Put a dark tray (offset floor + side walls along the
+  border edges) behind the holes, otherwise you look through the vehicle.
+- Check the vmask first: if the old hole pattern is baked into AO, point UV2 at a clean area.
+
 ### Sharp-edged light/dark rectangles on glossy paint: normal-map mips
 - Symptom: slightly lighter or darker rectangles that follow face boundaries on clear-coated frame parts, mostly at mid distance. Diagnose by elimination: point the material's normal map to `$data/shared/default_normal.png` (or the vmask to `$data/shared/default_vmask.png`) on a test build and see which removes them. ✅ (normal map was the cause)
 - Cause: mip 0 was flat on the faces, but standard mip generation blends bevel lines and neighbouring UV islands into thin faces (a 17 px beam face was tilted ~5° at mip 3). Clear coat makes every tilt visible.
