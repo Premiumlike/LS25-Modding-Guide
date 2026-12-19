@@ -229,6 +229,9 @@ Learned while converting an FS19 tipper trailer to FS25 (November 2026). Status 
   clip each piece against its original triangle and map it back barycentrically. Put a dark tray (offset floor + side walls along the
   border edges) behind the holes, otherwise you look through the vehicle.
 - Check the vmask first: if the old hole pattern is baked into AO, point UV2 at a clean area.
+- Put the dark tray only behind the perforated field (walls along the field border, depth smaller than the plain rim); trays
+  built along the outer border stick out at corners and top edges. Measure the free space behind the sheet per height and stop
+  the perforated field where other parts (e.g. the inner rim of a box) sit directly behind it.
 
 ### Blotchy light paint and soft lettering from old atlases ❓
 - Grey blotches on white panels: measure texels per metre (example: ~190/m) and look for dirt speckles painted into the diffuse.
