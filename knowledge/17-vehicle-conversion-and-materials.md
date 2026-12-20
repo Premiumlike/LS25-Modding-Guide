@@ -1422,3 +1422,9 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   Place a forgotten part with the rigid transform its already transferred neighbour received (Kabsch on that neighbour's points).
 - Non-convex cut-outs: split the field and its mitred inset into convex pieces, clip each wall triangle with half-planes, check that
   the areas add up.
+- A watermark/AI-marker grep (e.g. for `c2pa`) can hit an `.i3d.shapes` file by pure chance: the file is encrypted with a seed byte
+  (byte 2) and the cipher output is random-looking. Re-encrypt with another seed and verify that all entities stay byte-identical
+  instead of touching the model.
+- Reusing a part from a sister vehicle (e.g. a fuel cap) often beats rebuilding it: take the triangles from every mesh the part lives in,
+  align the axis with a small rotation about a reference point, measure the height above the supporting surface with a ray on both
+  vehicles and match it; copy the materials with file paths rewritten relative to the other vehicle folder.
