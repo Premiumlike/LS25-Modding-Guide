@@ -1400,3 +1400,25 @@ result matches vertex-colour interpolation, and BC1 blocks reproduce linear ramp
 
 Also not in the cache: BC7 normal maps (`NORMAL_MAP_FORMAT_4C`) on plain vehicleShader / `vmaskUV2` materials (re-encode as
 DXT1 like the base game) and shader-less materials that only carry a normal map (particle emitter placeholders; drop the map).
+
+## Replacing old round lamps, reflectors and pixelated spots
+- **Base-game lamps instead of painted discs:** `<sharedLight linkNode="…" filename="$data/shared/assets/lights/…xml"/>`. The lamp points
+  along local **+y** with its base at y = 0, so rotate the link node so that local +y equals the old glass normal (i3d `rotation` is
+  extrinsic xyz, matrix Rz·Ry·Rx). Sizes (diameter × depth): `lizard/frontLight02` 77 × 56 mm, `lizard/frontLight06White/Orange`
+  67 × 42 mm, `lizard/rearLight22Orange` 83 × 30 mm, `hella/hellaFrontLight02` 107 × 43 mm (different orientation, centred),
+  `lizard/sideMarker32Orange_left/_right` 140 × 58 × 29 mm, `reflectors/lizard/yellowRound_01` 62 × 5 mm, `yellowRectangle_01`
+  202 × 90 mm. Function: `lightTypes="0"` for low beam, `turnLightLeft="true"` / `turnLightRight="true"` for indicators (left = +x).
+  Remove the old static glass from `<defaultLights>`/`<turnLights>` or delete only the affected parts of the light shape; hide a light
+  shape that would become empty.
+- Append new link nodes as the **last child of the root** (own group) so no existing `i3dMapping` path shifts.
+- In a recess add a black lamp pot behind the opening (cylinder + bottom, normals inwards). Check the fit numerically: transform the
+  lamp's vertices (from its i3d) to world space and cast a ray forward from each; a hit means that point sits behind the body.
+- A "rectangular reflector" on a side panel may be the side indicator – check the turn-light shape at that spot first.
+- **Pixelated small spots in the main atlas** (buttons, warning stripes): redraw them as vector graphics in the old texel coordinates
+  (measure colours; fit stripe angle/period/phase with a Fourier fit), supersample into a small texture, move the triangles into an own
+  shape and remap UVs affinely (old texel → new pixel), which keeps rotation and mirroring.
+- matplotlib `Path.contains_points` with `CURVE4` codes only tests the control polygon – flatten Bézier curves yourself.
+- When transferring parts from another vehicle, an assembly may be split over several meshes (rod in one shape, grip in the main mesh).
+  Place a forgotten part with the rigid transform its already transferred neighbour received (Kabsch on that neighbour's points).
+- Non-convex cut-outs: split the field and its mitred inset into convex pieces, clip each wall triangle with half-planes, check that
+  the areas add up.
