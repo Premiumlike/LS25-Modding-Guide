@@ -1378,3 +1378,16 @@ On PASS the program waits instead of exiting; the result file is already written
   shape's scale along the rotation axis (local x).
 - Wheel and rear nodes that configurations move via `objectChange translationActive` must be shifted there; use the mesh
   centre of a node's shapes to decide whether it belongs to the rear, and convert the world offset with the parent's rotation.
+
+## Console shader cache: avoid `staticLight_vertex`
+
+TestRunner 0.9.25 (patch 1.26, modDesc descVersion 117) checks every material configuration against the console shader cache.
+The vehicleShader variation `staticLight_vertex` (light colour from vertex colours, meant for porting FS22 vehicles) is not used by
+any base-game vehicle and is missing from the cache. Convert to `staticLight`: the shader samples the `lightsIntensity` custom map
+at UV2 (shader uv1); the light index is `floor(u) + 8*floor(v)`, so UVs inside (0,1) select index 0, exactly what the per-vertex
+variation used. `StaticLight.lua` sets all slots when `uvSlotIndex` is not given, so the vehicle XML stays unchanged. Bake the few
+vertex colours into a tiny palette texture (one cell per colour with a black cell next to it, so the black-to-colour gradient
+inside a triangle survives) and point every vertex's UV2 at the centre of its colour cell.
+
+Also not in the cache: BC7 normal maps (`NORMAL_MAP_FORMAT_4C`) on plain vehicleShader / `vmaskUV2` materials (re-encode as
+DXT1 like the base game) and shader-less materials that only carry a normal map (particle emitter placeholders; drop the map).
