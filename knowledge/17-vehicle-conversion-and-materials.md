@@ -1299,3 +1299,19 @@ Converted models often lack single triangles at box edges.
 **Check holes with rays, not pictures.** A hole against a grey background looks like a wall in a render. Cast rays outward from just
 inside each wall edge; every ray must hit a front face within a few cm (back faces do not count, as in the game). Count before and
 after. Only remove main-mesh faces when the replacement covers the whole area – another shape having "something" at that edge is not enough.
+
+## Before reusing parts: check where geometry comes from by point matching
+📖 measured on four FS19 source mods, no game test involved.
+
+File names and textures do not tell you where geometry comes from. In one case the textures of a third-party pack were byte-identical
+to the publisher's originals (only renamed), while its shortened frame was that modder's own work, and a third mod had reused exactly
+that shortened frame.
+
+Method: take the vertices of the part in world space, look up all vertices of the reference model with the same |x| (1 mm) and count
+the offsets (dy, dz). **One** offset that covers ~100 % of the points means the part is a cut-out of that model. 75–80 % reached only
+with **several** offsets means common ancestry but a different shortening/rebuild. Leave height and length free: with a fixed y the
+same comparison gave 2 % because the frame sits 5 cm lower on the truck than on the trailer. Skinned merged meshes and single shapes
+can be compared this way because only points count, not how shapes are split. Also compare textures by checksum across all packs.
+
+FS19 `.i3d.shapes` (version 5) can be read directly for such an inventory (tree, triangle counts, world sizes, materials per shape);
+no editor round trip is needed.
