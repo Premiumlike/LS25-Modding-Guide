@@ -1392,5 +1392,11 @@ variation used. `StaticLight.lua` sets all slots when `uvSlotIndex` is not given
 vertex colours into a tiny palette texture (one cell per colour with a black cell next to it, so the black-to-colour gradient
 inside a triangle survives) and point every vertex's UV2 at the centre of its colour cell.
 
+When the vertex colours carry real gradients (several brightness levels of one hue inside a triangle, common on FS19 lamp glass),
+one colour per triangle does not work. Use a brightness ramp per hue instead: a 32 px strip from black to the full colour whose
+texel x holds the value (x − 1)/29, and UV2 = strip start + 1.5 + brightness·29 px. Bilinear filtering interpolates u linearly, so the
+result matches vertex-colour interpolation, and BC1 blocks reproduce linear ramps exactly. Vertex alpha is not read by
+`staticLight_vertex` anyway. Verify by sampling the new texture at each lamp vertex's UV2 against its old vertex colour. ❓
+
 Also not in the cache: BC7 normal maps (`NORMAL_MAP_FORMAT_4C`) on plain vehicleShader / `vmaskUV2` materials (re-encode as
 DXT1 like the base game) and shader-less materials that only carry a normal map (particle emitter placeholders; drop the map).
