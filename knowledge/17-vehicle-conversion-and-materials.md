@@ -1365,3 +1365,16 @@ On PASS the program waits instead of exiting; the result file is already written
 
 **Support rollers without a tire file.** `<wheel><physics radius="…" width="…" mass="…"/></wheel>` is sufficient.
 
+
+## Moving the rear axles of a finished truck chassis
+- If the second rear axle group was created as a shifted copy of the first, find both groups by pairing connected components with
+  equal triangle count and a bounding box offset by exactly the axle spacing. Unpaired parts: assign by position; leave unpaired
+  remnants right behind the fixed plane alone (otherwise attached boxes get torn apart).
+- Long parts reaching forward past the axle zone (frame rails): move only the vertices behind the rear plane, so the frame
+  gets longer at the back.
+- To keep skinning, edit only the vertex positions of the shape and re-serialize it with its original attachment; vertices bound
+  to another bone are fine if that bone has the same world orientation as the shape.
+- Drive shafts: new end points, rotate the axis node with the minimal rotation onto the new direction, adjust length via the
+  shape's scale along the rotation axis (local x).
+- Wheel and rear nodes that configurations move via `objectChange translationActive` must be shifted there; use the mesh
+  centre of a node's shapes to decide whether it belongs to the rear, and convert the world offset with the parent's rotation.
