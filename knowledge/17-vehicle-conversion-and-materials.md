@@ -1315,3 +1315,53 @@ can be compared this way because only points count, not how shapes are split. Al
 
 FS19 `.i3d.shapes` (version 5) can be read directly for such an inventory (tree, triangle counts, world sizes, materials per shape);
 no editor round trip is needed.
+
+## Hook lift truck and container in FS25 (built and tool-checked, not yet tested in game)
+
+Status: the points below passed the GIANTS TestRunner and a schema check. In-game behaviour (coupling, loading, tipping) is still
+unconfirmed.
+
+**Types.** FS25 ships the vehicle types `hookLiftTrailer` (trailer with hook arm) and `hookLiftContainerTrailer` (tipping body with
+`hookLiftContainer`). A truck with a hook arm needs its own type in modDesc.xml: parent `tractor` plus the specializations
+`foldable` and `hookLiftTrailer`. The FS19 type also listed `powerConsumer`; it is not required, because a specialization only
+overwrites functions that exist. No base-game vehicle uses `jointType="hookLift"`; the schema treats `jointType` as free text.
+
+**XML.** `<hookLiftTrailer>` takes `jointLimits#refAnimation` with `key#time` / `key#rotLimit`, `unloadingAnimation#name`, `#speed`,
+`#reverseSpeed`, and `texts#unloadContainer`, `#loadContainer`, `#unloadArm`, `#loadArm` (define these l10n keys yourself).
+The body uses `<hookLiftContainer tiltContainerOnDischarge="true"/>` and an `inputAttacherJoint` of the same joint type.
+
+**Validate vehicle XML against the game schema without starting the game.** `shared/xml/schema/vehicle.xsd` in the game folder
+describes every base-game element, attribute and enumeration. It is large (16 MB) but regular, so a small script with a plain XML
+parser is enough: collect child elements and attributes per complex type (follow `xs:all`, `xs:choice`, `xs:sequence`,
+`xs:extension` and named types), walk the vehicle XML and report unknown elements, unknown attributes and values outside an
+enumeration. A base-game vehicle gives zero findings, which is the calibration. This catches keys carried over from FS19/FS22
+(here `fillUnit#unit`). Keys of script specializations from mods are not in the schema.
+
+**Splitting a skinned merged mesh.** FS19 trailers and bodies are often a single skinned mesh whose bones are frame, arm, door and
+wheels. Extract the triangles per bone, transform them into the frame of the joint node and attach them as ordinary shapes below
+that node. Animations then work without skinning and single parts can be dropped or made switchable. Render the connected parts
+one by one first and select them by number.
+
+**Shortening.** Move all points behind a cut plane forward by the shortening amount. The plane must lie in a gap of the vertex z
+values (extruded profile without intermediate points); shift the UVs with the same affine map. A beam that rises towards the rear
+needs a height correction at the joint. Collisions, fill volume and `exactFillRootNode` are shortened the same way and need new
+convex hulls.
+
+**Mounting the frame on a truck.** If the frame sits higher than on the donor trailer, the hook height with the arm folded out no
+longer matches the hoop of a body standing on the ground. Adjust the end angle of the swing animation until it does (here 143° to
+145° for +0.15 m). This can be checked offline: apply configuration and animation time to the scene, place the body with its
+attacher joint on the truck's hook joint, render side views for "loaded" and "set down".
+
+**Extracting one variant from a multi-variant truck.** Evaluate for every node whether it is ever visible or has a collision in
+any remaining configuration, delete subtrees that never are, then remove XML references to deleted nodes and unused i3dMappings.
+
+**FS19 collision masks of bodies.** 8450 (component, door collision) becomes group `0x10004`, mask `0xfe3ffb83`; 1082130432
+(`exactFillRootNode`) becomes kinematic + compound with group `0x40000000`, mask `0x20000000`.
+
+**GIANTS TestRunner rules met along the way** (0.9.24): version must be at least 1.0.0.0 (a changelog is required from the second
+version on), every title word capitalised in every language, mod icon 512x512 DXT1, brand image 512x256, `height` in the store
+size entry, and `<ai><agentAttachment …/></ai>` for trailers and bodies. Its editor check loads every i3d in the GIANTS Editor.
+On PASS the program waits instead of exiting; the result file is already written.
+
+**Support rollers without a tire file.** `<wheel><physics radius="…" width="…" mass="…"/></wheel>` is sufficient.
+
