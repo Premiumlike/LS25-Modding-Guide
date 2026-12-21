@@ -1566,3 +1566,20 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   with a base-game effect texture array plus a smoke `ParticleEffect`. FS19 `uvScroll` becomes `uvTransform` (`offsetUV`).
 - Only one `<ai>` block per vehicle: put `agentAttachment` into the existing one (spreaders/tanks already have `areaMarkers`);
   a second block is ignored and the game warns "Missing ai agent attachment definition". Measure without hidden effect meshes.
+
+## Short and long version of a body as a length option (no in-game test yet)
+- Use `designConfigurations preLoad="true"` (base-game example: Mack Anthem). With `preLoad`, the objectChanges of the chosen
+  option are applied **before** wheels, effects, fill volumes and joints load, so these pick up moved nodes.
+- Everything that differs per length (fill unit, fill volume, discharge area, scraper-floor animation, tension belts, wheels)
+  becomes a second configuration of the same type; mark both `isSelectable="false"` (otherwise each duplicated configuration
+  shows up as its own shop choice; base-game example: Lexion wheels) and select them with `dependentConfiguration`.
+  `unloadInfos` are not configurable: append shortened copies and point the short `dischargeableConfiguration` at them.
+- Move nodes without rewriting animations: give each moved node a new parent TG and move that one with `translationActive`;
+  absolute keyframes on the node itself stay valid. Changed meshes as a sibling copy switched by visibility /
+  `compoundChildActive`; mass and centre of mass via `massActive` / `centerOfMassActive` (kg).
+- Choose cuts where no part ends inside the window, or where the outline at both edges is identical (compare sampled section
+  lines, not vertices). For frames that repeat per axle group, cut the whole mesh at two planes with equal total section.
+- `meshScroll` chains: the strip lies straight along local z and the shader wraps it round a track (`lengthAndRadius` =
+  length, radius; strip length = 2L + 2πr). Remove whole link groups, stretch the rest to the new track length, set
+  `lengthAndRadius` per option with `objectChange shaderParameter="lengthAndRadius" shaderParameterActive="…"` and scale
+  `scrollLength` by the same factor. Do not count the unrolled strip in the vehicle/AI length.
