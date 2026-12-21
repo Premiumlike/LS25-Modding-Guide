@@ -1490,6 +1490,11 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
     instead of squashed UVs. Return bolt decals to original size around their own centre and scale lettering uniformly onto
     the face centre. Re-place pipe inlets through the same reshape function, or dark inlet remnants stay visible. To clear
     a new part, bend a stabiliser bar down in the middle with a smoothstep weight over |x|.
+  - Adding a second steered axle (8x8) by copying axle 1: the axle box misses the leaf spring, eye pins, shackle and
+    hanger, so copy them too. Real TGS 8x8 trucks use parabolic springs on both front axles; with 1.81 m axle spacing
+    shorten the spring piecewise (seat and eyes rigid, the rest interpolated) and put the front eye under the rear hanger of
+    axle 1. The FS25 TGS damper body is only an open 8-triangle box (invisible from inside), so build a real tube.
+    FS19 TGS 18.500 parts share UVs with the FS25 TGS atlas (u/v swapped in some readers; v5 triangle indices 1-based).
 - **Do not lower a plate that rests on another part on its own.** Lowering side tread plates (to clear a new subframe) pushed
   them below the battery box lid (visible step). Keep the original height and move the inner edge away from the obstacle
   instead (map x linearly between new inner and old outer edge).
