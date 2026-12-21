@@ -1443,6 +1443,19 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   pushed ~2 cm into the housing (find the curved front face with rays on a ring around the neck centre). Make the two shafts
   from the old one: keep both yoke ends (≈0.10 m) unscaled, stretch or compress only the middle, rotate with the smallest
   rotation onto the new direction, give each rotating node a `speedRotatingPart`, and switch visibility per wheel configuration.
+- **Turning a 6x6 into an 8x8 – side packs, exhaust, flange, hidden nodes:**
+  - Place the side packs behind axle 2 with a voxel test (surface points vs. all fixed parts per extra offset, per side).
+    Brackets whose bounding box touches a pack part on the same side must move with the pack.
+  - Real 8x8 chassis use a shorter but taller exhaust aftertreatment box between the front axles: compress the box in z towards
+    its rear edge and stretch it downwards below the frame top.
+  - Route the exhaust like a real 8x8: lengthwise under the frame over the second steered axle. Cut out the straight pipe piece,
+    move the elbow rigidly with the box inlet, and sweep a new pipe (Catmull-Rom centreline, parallel-transported frame) between
+    the old end rings. Check the centreline clearance against all parts first.
+  - Move every rotating shaft node with the rear (e.g. `pto4Rot`), not only skinned yoke bones, or a shaft spins inside another one.
+  - Give the second axle's rear input a real flange: mirror the through-drive neck + flange in z (positions, normals, tangent z
+    and w, flip triangles), rotate onto the yoke axis, delete the flat discs and move the yoke back by the neck length.
+  - Two i3dMappings can point to the same node. When checking whether a node already has a `translationActive`, compare nodes,
+    not mapping ids, or a second objectChange with the old position remains (floating reflector).
 - **Do not lower a plate that rests on another part on its own.** Lowering side tread plates (to clear a new subframe) pushed
   them below the battery box lid (visible step). Keep the original height and move the inner edge away from the obstacle
   instead (map x linearly between new inner and old outer edge).
