@@ -1455,11 +1455,13 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - **Turning a 6x6 into an 8x8 – side packs, exhaust, flange, hidden nodes:**
   - Place the side packs behind axle 2 with a voxel test (surface points vs. all fixed parts per extra offset, per side).
     Brackets whose bounding box touches a pack part on the same side must move with the pack.
-  - Real 8x8 chassis use a shorter but taller exhaust aftertreatment box between the front axles: compress the box in z towards
-    its rear edge and stretch it downwards below the frame top.
-  - Route the exhaust like a real 8x8: lengthwise under the frame over the second steered axle. Cut out the straight pipe piece,
-    move the elbow rigidly with the box inlet, and sweep a new pipe (Catmull-Rom centreline, parallel-transported frame) between
-    the old end rings. Check the centreline clearance against all parts first.
+  - Real 8x8 chassis (e.g. MAN TGS 8x8) carry a narrow, tall exhaust aftertreatment box between the two front axles: keep its
+    front edge at the front fender bracket, compress it in z until it clears the second fender, stretch it downwards and keep its
+    top below the second fender's front bracket. The fuel tank moves into the freed space behind axle 2 and gets longer
+    (stretch the middle only, move straps/brackets/caps by their centre).
+  - Fender brackets that touch the side pack but belong to the fender in front must stay with the fender.
+  - Feed the exhaust into the moved box with a short new pipe: cut the old pipe at a ring before the elbow and sweep a new tube
+    (Catmull-Rom centreline, parallel-transported frame) from that ring into the box; rasterise the free space first (frame lines).
   - Move every rotating shaft node with the rear (e.g. `pto4Rot`), not only skinned yoke bones, or a shaft spins inside another one.
   - Give the second axle's rear input a real flange: mirror the through-drive neck + flange in z (positions, normals, tangent z
     and w, flip triangles), rotate onto the yoke axis, delete the flat discs and move the yoke back by the neck length.
