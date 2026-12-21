@@ -1428,3 +1428,21 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - Reusing a part from a sister vehicle (e.g. a fuel cap) often beats rebuilding it: take the triangles from every mesh the part lives in,
   align the axis with a small rotation about a reference point, measure the height above the supporting surface with a ray on both
   vehicles and match it; copy the materials with file paths rewritten relative to the other vehicle folder.
+
+## Drive shafts on skinned bones, and an 8x8 through-drive
+- **Yokes bound to empty bones move with the axle.** In the FS25 TGS trucks the universal-joint yoke at an axle input flange is
+  skinned to a bone that is an empty TransformGroup under `movingParts` (e.g. `pto5`). If you move an axle and its shaft but
+  search only for shapes under nodes, the yoke stays behind ("the joint is missing"). Move such bones explicitly with the axle
+  (its `objectChange translationActive`). Check numerically: apply the bone offset relative to its bind pose to the bone's
+  vertices and compare with the flange of the axle housing. Preview renders show skinned parts in bind pose.
+- **Rear axle housings of these trucks are static** (part of the chassis mesh, only the wheels move with the suspension), so a
+  shaft from a fixed gearbox to the housing needs no movingPart.
+- **8x8 with two steered, driven front axles:** transfer case → second axle (input at the rear) → its through-drive at the front
+  → separate shaft → first axle, not one long shaft through the second axle. Build the through-drive from the input group of a
+  rear axle (neck + flange + yoke, same orientation), above the anti-roll bar that sits in front of the housing at shaft height,
+  pushed ~2 cm into the housing (find the curved front face with rays on a ring around the neck centre). Make the two shafts
+  from the old one: keep both yoke ends (≈0.10 m) unscaled, stretch or compress only the middle, rotate with the smallest
+  rotation onto the new direction, give each rotating node a `speedRotatingPart`, and switch visibility per wheel configuration.
+- **Do not lower a plate that rests on another part on its own.** Lowering side tread plates (to clear a new subframe) pushed
+  them below the battery box lid (visible step). Keep the original height and move the inner edge away from the obstacle
+  instead (map x linearly between new inner and old outer edge).
