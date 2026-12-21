@@ -1599,5 +1599,6 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   cylinder sits on the beam, its reference point on the left repr, and the piston is a `translatingPart`.
 - **XML**: use `physics rotSpeed="1"` like the front axle, with `repr` = Repr and `driveNode` = Steer. If the Ackermann
   centre (`rotCenterWheel1/2`) lies on the driven axle ahead, the axle behind steers the opposite way automatically.
-  `physics#rotSpeedLimit` (a FLOAT in the schema) locks steering above a speed; km/h is assumed, not yet confirmed. Set
+  **Do not use `physics#rotSpeedLimit`**: it is in the schema but no base-game vehicle uses it, and in game
+  `WheelPhysics.lua:841` throws "missing method 'getLastSpeed'" every frame until the game freezes and crashes. Set
   `yOffset` so the physics centre has the same height as on the other axles.
