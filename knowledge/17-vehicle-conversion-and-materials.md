@@ -1564,3 +1564,5 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - Hook lift slurry tank / manure spreader: types `manureBarrel`/`manureSpreader` + `hookLiftContainer`. Slurry: `SlurrySideToSideEffect`
   with a base-game `effectSlurry` mesh, `materialType="slurrySideToSide"`. Spreader: `TypedMotionPathEffect effectType="MANURE_SPREADER"`
   with a base-game effect texture array plus a smoke `ParticleEffect`. FS19 `uvScroll` becomes `uvTransform` (`offsetUV`).
+- Only one `<ai>` block per vehicle: put `agentAttachment` into the existing one (spreaders/tanks already have `areaMarkers`);
+  a second block is ignored and the game warns "Missing ai agent attachment definition". Measure without hidden effect meshes.
