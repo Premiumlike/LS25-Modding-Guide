@@ -1511,3 +1511,9 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   sprayer's `<effects>` with `<sprayTypes>`: one `<sprayType fillTypes="MANURE">` with the manure effect (`TypedMotionPathEffect`,
   `MANURE_SPREADER`) and one `<sprayType fillTypes="LIME">` with the same motion-path array but
   `effectClass="FertilizerMotionPathEffect" effectType="FERTILIZER"`. Without work modes no `workModeIndex` is needed.
+
+## Shipping a copy of an FS25 base-game vehicle in a mod
+- Copy the whole vehicle folder. Base-game i3d files reference their own textures as `$data/vehicles/<brand>/<model>/…`. Make those paths relative, otherwise the copy keeps loading the base-game files and any texture change in the mod has no effect.
+- In the vehicle XML, replace `$data/vehicles/<brand>/<model>/` with `<brand>/<model>/`. Paths in a mod vehicle XML are relative to the mod root.
+- `$data/shared/…` references stay unchanged.
+- Not verified in game yet.
