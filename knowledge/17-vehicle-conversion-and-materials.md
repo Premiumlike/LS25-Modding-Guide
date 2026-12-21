@@ -1495,6 +1495,9 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
     shorten the spring piecewise (seat and eyes rigid, the rest interpolated) and put the front eye under the rear hanger of
     axle 1. The FS25 TGS damper body is only an open 8-triangle box (invisible from inside), so build a real tube.
     FS19 TGS 18.500 parts share UVs with the FS25 TGS atlas (u/v swapped in some readers; v5 triangle indices 1-based).
+    The FS25 TGS damper top is only a pin with no bracket: add a bracket (base plate on the frame web and two ears around
+    the pin). Before shortening the spring, check for cross members under the frame between the springs; the spring eye
+    must end before them.
 - **Do not lower a plate that rests on another part on its own.** Lowering side tread plates (to clear a new subframe) pushed
   them below the battery box lid (visible step). Keep the original height and move the inner edge away from the obstacle
   instead (map x linearly between new inner and old outer edge).
