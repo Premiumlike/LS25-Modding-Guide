@@ -199,6 +199,12 @@ Learned while converting an FS19 tipper trailer to FS25 (November 2026). Status 
 - Generate one item at a time: configure it, click Ok, then Generate. With the editor already running this takes about 15 s; the first start takes about 2 min.
 - Driving it by UI automation in the background: clicking a tree item via accessibility does not select it ("Select at least one item"). Instead set the Search field to a unique name, then press "Select All" (it selects only the filtered items) and Generate. Check the timestamp of `store_<name>.dds` in the custom save directory to confirm the run.
 
+### Cab displays and control levers ❓
+- Converted cabs often render displays with the vehicleShader and a paint/metal detail map (calibratedPaint, clear coat). The screen then looks matte, glossy and washed out even at high texel density.
+- The base game (Holmer Terra Dos T5-40) uses `$data/shaders/glowShader.xml` with variation `staticLight` for displays: only the diffuse and a flat normal map; `lightControl` defaults to 1, so the screen is always lit.
+- For levers and joysticks use the base-game detail `detailLibrary/nonMetallic/plastic/plasticGearShift_*`.
+- Split display faces out of merged meshes by their UV range into their own shape and material.
+
 ## Useful base-game references
 
 - `data/vehicles/rudolphSohn/dk280RP/` – tipper with cover and a good dirt mask; `data/vehicles/kroeger/pwo24/`; `data/vehicles/fendt/vario700/vario700.xml` (`rimColorConfigurations`).
