@@ -1447,3 +1447,6 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   them below the battery box lid (visible step). Keep the original height and move the inner edge away from the obstacle
   instead (map x linearly between new inner and old outer edge).
 - After transferring an assembly from another vehicle, render the same camera on both vehicles (offset by the transfer translation), pick pixels in the source render and check per part whether it already exists in the target (< 1 mm vertex distance) - small links and latches are easily missed.
+- Parts from a sister vehicle only fit if the surface behind them matches: compare the wall position per height on both vehicles by
+  ray casts before transferring. To check animation poses without the game, write temporary i3d copies with the moving nodes'
+  `translation`/`rotation` set to the animation's start, middle and end values and render them.
