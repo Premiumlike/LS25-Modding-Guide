@@ -1541,3 +1541,17 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   (8 triangles, no back faces) need added back faces when copied, otherwise they vanish when seen from inside.
 - Leaf spring eye plates at the fixed end: tilt them mirrored to the swinging shackle at the other end, with the plate
   centre line exactly through the centre of the eye (fit the inner ring, not the spring end points).
+
+## FS19 hook lift trailer and roll-off bodies to FS25 (no in-game test yet)
+- **Wheels:** FS19 `<wheel filename=".../trelleborg/TwinRadial/560_60R22_5.xml">` becomes `<wheelConfigurations tireCategories="TRAILER">`
+  with `<tireCombination brand="TRELLEBORG" names="TwinRadial"/>` and `<wheel dimensions="560_60R22_5" ...>`; add
+  `rimMaterial`/`hubMaterial` `RIM_DEFAULT`; hubs `hub_n10_5.xml` (scale 0.335, `offset="0.012"` as on base-game trailers).
+  `hubs/color0/1` no longer exist in the FS25 schema.
+- **Lights:** FS19 `rearMultipointLight_01` and `workingLightSquare_04` have no FS25 lizard equivalents of the same name;
+  `rearLight08_left/right` and `workingLight10` are size-matched substitutes. `beaconLight02` still exists. Only keep
+  `defaultLight shaderNode` when the shape uses a light shader. `<realLights>` still load in FS25.
+- **Folding:** wrap `<foldingParts>` in `<foldingConfigurations><foldingConfiguration>`. Drop the FS19 hydraulic/attach sound templates.
+- **Tipping bodies:** replace the FS19 grain/smoke effect meshes with same-sized FS25 effect meshes, move `unloadInfoIndex`
+  from `tipSide` to `dischargeNode`, wrap discharge nodes in `dischargeableConfigurations`, `scrollPosition` → `scrollPos`,
+  `alignToWorldY` → `orientateToWorldY`, `materialType="smoke"` → `unloadingSmoke`.
+- Resolve duplicate node names (group and shape with the same name) before writing i3dMappings.
