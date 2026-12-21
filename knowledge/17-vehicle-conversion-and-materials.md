@@ -1555,3 +1555,12 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   from `tipSide` to `dischargeNode`, wrap discharge nodes in `dischargeableConfigurations`, `scrollPosition` → `scrollPos`,
   `alignToWorldY` → `orientateToWorldY`, `materialType="smoke"` → `unloadingSmoke`.
 - Resolve duplicate node names (group and shape with the same name) before writing i3dMappings.
+- Do not reuse base-game l10n keys (FS25 already has e.g. `shopItem_grainContainer`, `typeDesc_hookLiftTrailer`): the mod text is
+  dropped with "Duplicate l10n entry". Use a prefix.
+- FS19 XML may contain `linkNode="0>"`; regexes like `<hydraulic [^>]*/>` then fail. Leftover FS19 template names show up as
+  "Sound template ... was not found".
+- The default colour is the first `baseColorConfiguration`; pick it from the FS19 store image. Two-tone bodies get a second
+  `designColorConfigurations` option.
+- Hook lift slurry tank / manure spreader: types `manureBarrel`/`manureSpreader` + `hookLiftContainer`. Slurry: `SlurrySideToSideEffect`
+  with a base-game `effectSlurry` mesh, `materialType="slurrySideToSide"`. Spreader: `TypedMotionPathEffect effectType="MANURE_SPREADER"`
+  with a base-game effect texture array plus a smoke `ParticleEffect`. FS19 `uvScroll` becomes `uvTransform` (`offsetUV`).
