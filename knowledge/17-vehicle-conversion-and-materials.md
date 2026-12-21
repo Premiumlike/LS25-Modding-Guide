@@ -1467,6 +1467,16 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
     and w, flip triangles), rotate onto the yoke axis, delete the flat discs and move the yoke back by the neck length.
   - Two i3dMappings can point to the same node. When checking whether a node already has a `translationActive`, compare nodes,
     not mapping ids, or a second objectChange with the old position remains (floating reflector).
+  - Never put a tilt into a `speedRotatingPart` node: the game overwrites the node's whole rotation, so a shaft whose own node
+    is tilted wobbles in game although its mesh is centred. Use the GIANTS pattern: a parent `…Rot` node holds position and tilt,
+    the rotating child has no rotation.
+  - A front through-drive looks right with the same bearing cone as the rear input: mirror the cone triangles (select only
+    triangles reaching behind the cone tip, not the flat back wall), put the tip on the shaft axis, shear the base down to the
+    housing centre, and move neck, flange and yoke onto the tip.
+  - Stretching a fuel tank also needs a new convex hull for the `exactFillRootNode` collision shape; changing positions only
+    keeps the old hull in the shape attachment.
+  - Fuel capacity per cab: short cab = frame tank + an extra tank behind the cab, long cab = frame tank only; scale the frame
+    tank's litres with its length and pick the fill unit configuration per wheel configuration via `dependentConfiguration`.
 - **Do not lower a plate that rests on another part on its own.** Lowering side tread plates (to clear a new subframe) pushed
   them below the battery box lid (visible step). Keep the original height and move the inner edge away from the obstacle
   instead (map x linearly between new inner and old outer edge).
