@@ -1605,3 +1605,12 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - **Suspension travel**: droop = `suspTravel` × `initialCompression`/100. If an axle lifts off too easily, raise the
   preload (e.g. 0.3 / 67 % gives 20 cm droop, 10 cm bump), so the clearance to the fender stays the same. Set
   `yOffset` so the physics centre has the same height as on the other axles.
+
+## A new type number on a chrome badge from existing glyphs
+- In the TGS packs the chassis configuration switches the tonnage group (`badges18`/`badges26`) and the motor configuration
+  switches the horsepower badges inside it; the lettering is a chrome relief mesh that is a child of the badge node.
+- For a new tonnage (for example 41 t on an 8x8), do not draw new lettering. Split the relief mesh per side into connected
+  components, sort them along z, and merge parts that overlap in z into glyphs (0/6/8 have holes). The dot is the lowest
+  glyph; its position tells you the reading direction of that side (left and right run opposite ways).
+- Take the missing digits from other badges on the same cab (for example the "1" from "18.430") and move them into place.
+  Keep the spacing of the old badge and centre the text on its old midpoint.
