@@ -1477,6 +1477,12 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
     keeps the old hull in the shape attachment.
   - Fuel capacity per cab: short cab = frame tank + an extra tank behind the cab, long cab = frame tank only; scale the frame
     tank's litres with its length and pick the fill unit configuration per wheel configuration via `dependentConfiguration`.
+  - Reshaping a part (squash/stretch) without a squeezed look: move frame-mounted pieces (brackets, consoles, backing
+    plates under the frame) rigidly by the offset of their centre instead of squashing them, or paired plates on both sides
+    of the frame web stop matching. Give textured faces with a motif (recess, logo field) a UV window at the original scale
+    instead of squashed UVs. Return bolt decals to original size around their own centre and scale lettering uniformly onto
+    the face centre. Re-place pipe inlets through the same reshape function, or dark inlet remnants stay visible. To clear
+    a new part, bend a stabiliser bar down in the middle with a smoothstep weight over |x|.
 - **Do not lower a plate that rests on another part on its own.** Lowering side tread plates (to clear a new subframe) pushed
   them below the battery box lid (visible step). Keep the original height and move the inner edge away from the obstacle
   instead (map x linearly between new inner and old outer edge).
