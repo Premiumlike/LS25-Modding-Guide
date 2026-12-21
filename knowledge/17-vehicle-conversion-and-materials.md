@@ -197,6 +197,7 @@ Learned while converting an FS19 tipper trailer to FS25 (November 2026). Status 
 ## Icon Generator notes ✅
 - Open an item's configuration by double-clicking it (dialog "Configuration & State"). The configuration applies only to that single selected item. A multi-selection renders every item with its default configuration.
 - Generate one item at a time: configure it, click Ok, then Generate. With the editor already running this takes about 15 s; the first start takes about 2 min.
+- Driving it by UI automation in the background: clicking a tree item via accessibility does not select it ("Select at least one item"). Instead set the Search field to a unique name, then press "Select All" (it selects only the filtered items) and Generate. Check the timestamp of `store_<name>.dds` in the custom save directory to confirm the run.
 
 ## Useful base-game references
 
