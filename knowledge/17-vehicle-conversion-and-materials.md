@@ -1531,3 +1531,13 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   - `frontLightRectangle_02_*` → `frontLight07_*`
   - `rearLightCircleLEDRed01` → `rearLight20`
 - Not verified in game yet.
+
+### Squeezed boxes: carry attached parts along
+- When a box (e.g. an exhaust after-treatment unit) is squeezed by a coordinate mapping, openings in its lid move with it,
+  but parts from other shapes sitting on top (an intake pipe foot) do not: overhang on one side, a hole on the other. Fix:
+  squeeze/shift the foot slightly (fading out with height) and remap the lid piecewise (inverse mapping back to the original
+  position, then a new mapping) so the opening sits under the foot with 1-2 cm overlap.
+- "Like on the front axle" means copying and offsetting the original parts rather than rebuilding them. Open square rods
+  (8 triangles, no back faces) need added back faces when copied, otherwise they vanish when seen from inside.
+- Leaf spring eye plates at the fixed end: tilt them mirrored to the swinging shackle at the other end, with the plate
+  centre line exactly through the centre of the eye (fit the inner ring, not the spring end points).
