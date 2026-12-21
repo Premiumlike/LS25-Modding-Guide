@@ -1517,3 +1517,17 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - In the vehicle XML, replace `$data/vehicles/<brand>/<model>/` with `<brand>/<model>/`. Paths in a mod vehicle XML are relative to the mod root.
 - `$data/shared/…` references stay unchanged.
 - Not verified in game yet.
+
+## FS19 vehicle XML → FS25 schema (checked with the game's vehicle.xsd)
+- `base/schemaOverlay` with `default/turnedOn/...` children → `<schemaOverlay attacherJointPosition=".." name="IMPLEMENT"/>`.
+- `foldable/foldingParts` → `foldable/foldingConfigurations/foldingConfiguration/foldingParts`.
+- `fillUnit#unit` → `fillUnit#unitTextOverride`.
+- `randomlyMovingPart` `rotMean/rotVariance/rotTimeMean/...` → `rotMin/rotMax/speedScale`.
+- `workArea/testArea`, `sprayer#loadInfoIndex` and `movingParts#isActiveDirtyTimeOffset` are gone.
+- Tire paths `$data/shared/wheels/<brand>/...` → `$data/shared/wheels/tires/<brand>/...`.
+- FS19 lizard lights were renamed in FS25. The geometry is identical, so you can match them by bounding box and triangle count:
+  - `frontLightCone_01` → `frontLight02`
+  - `rear2ChamberLight_03_*` → `rearLight03_*`
+  - `frontLightRectangle_02_*` → `frontLight07_*`
+  - `rearLightCircleLEDRed01` → `rearLight20`
+- Not verified in game yet.
