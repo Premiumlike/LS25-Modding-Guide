@@ -1583,3 +1583,21 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   length, radius; strip length = 2L + 2πr). Remove whole link groups, stretch the rest to the new track length, set
   `lengthAndRadius` per option with `objectChange shaderParameter="lengthAndRadius" shaderParameterActive="…"` and scale
   `scrollLength` by the same factor. Do not count the unrolled strip in the vehicle/AI length.
+
+## Adding a steered tag axle taken from a base-game truck (no in-game test yet)
+- **Source**: Volvo FH16 "8×4 Tag" (`vehicles/volvo/fh16`). The axle is not a separate shape: it lives inside the skinned
+  merged mesh `chassisMain_lod0`, and the `chassis8x4Tag_lod` transform groups are empty bones. World position of a vertex
+  is W(bone) @ v. Use `skinBindNodeIds` to map bones to parts: `chassis8x4Tag_lod0` = axle body and suspension,
+  `wheelBack03Left/RightRepr` = knuckles with brakes, `steeringHydraulicTag(Punch)` = steering cylinder. `materialIds`
+  there is comma-separated and the slot names are empty (subset j = material j).
+- **Selection**: split into connected components and keep only those that lie completely inside a box around the axle
+  beam. Trailing arms, air bags, hangers and torque rods stick out and drop away by themselves. Keep your own truck's
+  suspension, because foreign hangers rarely match your frame width. On your own axle, remove everything that hung on
+  the old beam (differential, torque rod, stabiliser links).
+- **Nodes**: rebuild them like the original: `ReprRot > Repr > SteerRot > Steer` (repr steers, steer node spins). The
+  track rod sits on the left repr with its reference point on the right repr (`movingPart … scaleZ="true"`). The steering
+  cylinder sits on the beam, its reference point on the left repr, and the piston is a `translatingPart`.
+- **XML**: use `physics rotSpeed="1"` like the front axle, with `repr` = Repr and `driveNode` = Steer. If the Ackermann
+  centre (`rotCenterWheel1/2`) lies on the driven axle ahead, the axle behind steers the opposite way automatically.
+  `physics#rotSpeedLimit` (a FLOAT in the schema) locks steering above a speed; km/h is assumed, not yet confirmed. Set
+  `yOffset` so the physics centre has the same height as on the other axles.
