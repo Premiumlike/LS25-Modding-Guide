@@ -1652,7 +1652,7 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 
 ### Two-stage suspension on trailers and inherited wheel configurations (Dec 2026)
 - ✅ (base-game files, e.g. Horsch Avatar) When a wheel configuration inherits via `baseConfig` and the base has invisible support wheels, list one empty `<wheel/>` per support wheel in the derived configuration. A derived configuration with more `<wheel>` entries than visible base wheels would override the support wheels.
-- ❓ Tuning (computed, in-game test pending): soft spring = empty wheel load / droop; hard spring keeps the old loaded height and engages about 2 mm below the empty position. For a tandem guided by the hitch, distribute the load by moments about the hitch, not by averaging.
+- ✅ Tuning (computed, then confirmed in game): soft spring = empty wheel load / droop; hard spring keeps the old loaded height and engages about 2 mm below the empty position. For a tandem guided by the hitch, distribute the load by moments about the hitch, not by averaging.
 - Steered rear axles need `<steeringAxle>` on the support wheel too. On trucks only the soft wheel is driven, so computed traction when loaded drops to less than half.
 - Triangle counts in the GIANTS TestRunner are per node: a shared `shapeId` shrinks the file and memory, not the count. To lower the count, keep one node and move it per configuration.
 
