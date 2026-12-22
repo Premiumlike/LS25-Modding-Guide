@@ -1556,7 +1556,7 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - **Lights:** FS19 `rearMultipointLight_01` and `workingLightSquare_04` have no FS25 lizard equivalents of the same name;
   `rearLight08_left/right` and `workingLight10` are size-matched substitutes. `beaconLight02` still exists. Only keep
   `defaultLight shaderNode` when the shape uses a light shader. `<realLights>` still load in FS25.
-- **Folding:** wrap `<foldingParts>` in `<foldingConfigurations><foldingConfiguration>`. Drop the FS19 hydraulic/attach sound templates.
+- **Folding:** wrap `<foldingParts>` in `<foldingConfigurations><foldingConfiguration>`. Drop the FS19 hydraulic/attach sound templates. Replace them, or the part moves silently: `playSound="true"` on a `movingTool` alone makes no sound. For animated parts add `<sound template="hydraulicClose01" startTime endTime direction volumeScale pitchScale fadeIn fadeOut linkNode/>` inside the `<animation>` (one-shot sounds such as `clackVar6` have no `endTime`); for free moving tools use `cylindered/sounds/actionSound` with `actionNames` and `nodes`. 📖 base game, own use not yet tested in game ❓.
 - **Tipping bodies:** replace the FS19 grain/smoke effect meshes with same-sized FS25 effect meshes, move `unloadInfoIndex`
   from `tipSide` to `dischargeNode`, wrap discharge nodes in `dischargeableConfigurations`, `scrollPosition` → `scrollPos`,
   `alignToWorldY` → `orientateToWorldY`, `materialType="smoke"` → `unloadingSmoke`.
@@ -1641,5 +1641,5 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   `<shopIgnoreLastComponentPositions>true</shopIgnoreLastComponentPositions>` in `storeData`.
 
 ### Springs that are too soft: no grip when loaded (Dec 2026)
-- ❓ Computed after an in-game report (loaded truck barely driveable), fix not yet confirmed in game: the largest spring force per wheel is `spring`·10 kN/m × `suspTravel`. If the wheel load is higher, the bump stop carries the rest, and that part probably adds neither tyre grip nor roll stiffness. Check the loaded case: sum of spring forces × `frictionScale` / axle load should reach about 0.6–0.9 g.
+- ❓ Computed after an in-game report (loaded truck barely driveable), fix not yet confirmed in game: the largest spring force per wheel is `spring`·10 kN/m × `suspTravel`. If the wheel load is higher, the bump stop carries the rest, and that part probably adds neither tyre grip nor roll stiffness. Check the loaded case: sum of spring forces × `frictionScale` / axle load should reach about 0.6–0.9 g. Follow-up: about 2.4 t of spring capacity per rear wheel was still too little in game (needed 6–7 t; the rear sank into the ground). Aim for capacity ≥ 1.5 × the loaded wheel load; base-game trucks have about 5.6–22 t per rear wheel. With a linear spring this conflicts with long droop when empty.
 - Trade-off: soft springs keep every wheel of an empty multi-axle truck on the ground over kerbs, stiff springs carry the payload.
