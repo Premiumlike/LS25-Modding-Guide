@@ -1620,3 +1620,17 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   glyph; its position tells you the reading direction of that side (left and right run opposite ways).
 - Take the missing digits from other badges on the same cab (for example the "1" from "18.430") and move them into place.
   Keep the spacing of the old badge and centre the text on its old midpoint.
+
+## Length options on one vehicle: four traps (fixes built, game test pending ❓)
+- **Wheels with only `dimensions` need a selectable wheel configuration** 📖: the game generates the tyre variants only from
+  selectable base configurations. With `isSelectable="false"`, or when a `dependentConfiguration` index points at the raw base
+  entry, the vehicle has no tyres and the log says "No radius/width defined for wheel". Use an explicit
+  `filename="$data/shared/wheels/tires/....xml"` there.
+- **An `objectChange` on the main component node needs an i3dMapping for that node**, otherwise "Index not found". Neither the XML
+  schema nor the TestRunner reports this or the tyre problem; check both with a small script.
+- **Baked normal maps when shortening a body:** posts leave an imprint in the wall texture. Moving only the wall's vertices keeps
+  the imprint in place while the post moves, so a ghost post appears. Cut the section out and move the rear part with its UVs.
+  Flat-coloured previews do not show it; render with the normal map.
+- **Body jumps in the shop when switching length:** the game reuses the last settled component position. A body with a high floor
+  that tips onto its front end then starts with its rollers in the ground. Set
+  `<shopIgnoreLastComponentPositions>true</shopIgnoreLastComponentPositions>` in `storeData`.
