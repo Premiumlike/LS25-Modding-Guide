@@ -1603,8 +1603,11 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   **Do not use `physics#rotSpeedLimit`**: it is in the schema but no base-game vehicle uses it, and in game
   `WheelPhysics.lua:841` throws "missing method 'getLastSpeed'" every frame until the game freezes and crashes
   (`WheelPhysics:updateTick` calls `self:getLastSpeed()` on the wheel object, not on the vehicle; no XML workaround).
-- **Suspension travel**: droop = `suspTravel` × `initialCompression`/100. If an axle lifts off too easily, raise the
-  preload (e.g. 0.3 / 67 % gives 20 cm droop, 10 cm bump), so the clearance to the fender stays the same. Set
+- **Suspension travel and ride height** 📖❓: the spring is linear from full droop and `restLoad` does not enter it. Height above
+  the i3d pose = `suspTravel` × `initialCompression`/100 − wheel load [kN]/(`spring`·10). Droop beyond load/spring rate only
+  lifts the vehicle (0.3 / 67 % made a truck stand about 18 cm too high) and does not keep the wheel on the ground any longer;
+  only a softer spring does. So set droop = wanted height + load/spring rate per axle, then check that the loaded vehicle
+  stays within the bump travel, `suspTravel` × (1 − `initialCompression`/100). Set
   `yOffset` so the physics centre has the same height as on the other axles.
 
 ## A new type number on a chrome badge from existing glyphs
