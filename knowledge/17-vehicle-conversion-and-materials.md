@@ -1659,3 +1659,9 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 ### Copying a small skinned part (e.g. a chain) to another vehicle (Dec 2026)
 - Merged meshes with single blend weights store vertices in the space of their bone; regular skinned shapes store them in the space of their own node. Account for this when searching for parts by position.
 - Copy the shape unchanged, list the matching target nodes in `skinBindNodeIds` in the same order, and put the offset in the node's `translation`. Do not parent it to a group that a configuration hides (such as the cover).
+
+### Lossless triangle cleanup: pitfalls (Dec 2026)
+- Hidden-face tests by ray casting need many directions: with 128 per sample point about 9 % of the "hidden" triangles were still visible through narrow gaps; re-check candidates with about 2048.
+- Treat triangles as duplicates only if positions, winding, UVs and normals all match.
+- Two variants of a part (tandem/tridem) often share most triangles in place. Store the common ones in one always-visible node and keep only the differences per variant.
+- Cycles shades coincident duplicate faces differently from a single face, so compare before/after renders against a version with only the duplicates removed.
