@@ -1607,7 +1607,9 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   the i3d pose = `suspTravel` × `initialCompression`/100 − wheel load [kN]/(`spring`·10). Droop beyond load/spring rate only
   lifts the vehicle (0.3 / 67 % made a truck stand about 18 cm too high) and does not keep the wheel on the ground any longer;
   only a softer spring does. So set droop = wanted height + load/spring rate per axle, then check that the loaded vehicle
-  stays within the bump travel, `suspTravel` × (1 − `initialCompression`/100). Set
+  stays within the bump travel, `suspTravel` × (1 − `initialCompression`/100). To keep a middle axle on the ground over a small
+  heap ❓, make all axles soft (spring 15 at 1 t per wheel = 6.5 cm droop); one stiff and one soft axle only moves the gap to
+  the stiff one. The game has no axle load balancing. Check the tyre-to-fender gap before allowing more bump travel. Set
   `yOffset` so the physics centre has the same height as on the other axles.
 
 ## A new type number on a chrome badge from existing glyphs
