@@ -1608,7 +1608,7 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   lifts the vehicle (0.3 / 67 % made a truck stand about 18 cm too high) and does not keep the wheel on the ground any longer;
   only a softer spring does. So set droop = wanted height + load/spring rate per axle, then check that the loaded vehicle
   stays within the bump travel, `suspTravel` × (1 − `initialCompression`/100). To keep a middle axle on the ground over a small
-  heap ❓, make all axles soft (spring 15 at 1 t per wheel = 6.5 cm droop); one stiff and one soft axle only moves the gap to
+  heap ❓, make all axles soft (spring 15 at 1 t per wheel = 6.5 cm droop still left an axle floating at a kerb; spring 4–6 = 15–17 cm covers a 14 cm kerb by calculation); one stiff and one soft axle only moves the gap to
   the stiff one. The game has no axle load balancing. Check the tyre-to-fender gap before allowing more bump travel. Set
   `yOffset` so the physics centre has the same height as on the other axles.
 
