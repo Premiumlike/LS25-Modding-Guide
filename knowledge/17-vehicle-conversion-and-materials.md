@@ -1655,3 +1655,7 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - ❓ Tuning (computed, in-game test pending): soft spring = empty wheel load / droop; hard spring keeps the old loaded height and engages about 2 mm below the empty position. For a tandem guided by the hitch, distribute the load by moments about the hitch, not by averaging.
 - Steered rear axles need `<steeringAxle>` on the support wheel too. On trucks only the soft wheel is driven, so computed traction when loaded drops to less than half.
 - Triangle counts in the GIANTS TestRunner are per node: a shared `shapeId` shrinks the file and memory, not the count. To lower the count, keep one node and move it per configuration.
+
+### Copying a small skinned part (e.g. a chain) to another vehicle (Dec 2026)
+- Merged meshes with single blend weights store vertices in the space of their bone; regular skinned shapes store them in the space of their own node. Account for this when searching for parts by position.
+- Copy the shape unchanged, list the matching target nodes in `skinBindNodeIds` in the same order, and put the offset in the node's `translation`. Do not parent it to a group that a configuration hides (such as the cover).
