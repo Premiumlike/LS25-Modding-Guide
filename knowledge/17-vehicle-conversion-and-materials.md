@@ -476,6 +476,8 @@ Learned while porting nine FS22 start vehicles (trailers, implements, tractors, 
 ### Extracting a body from a merged mesh / tractor unit from a tipper (truck pack work, Nov 2026)
 - Keep only triangles whose bones lie under the body subtree; replace unused foreign bone ids with a body node. When subsets are dropped, **filter `material_slot_names` too**, otherwise the written shape no longer matches its header and positions read back as garbage. ✅
 - Put both LOD shapes into a new group with the original `lodDistance`, or both LODs render at once.
+- Children of a `lodDistance` node should be the Shapes themselves (or empty groups): true for all 267 two-level LODs in the base-game vehicles (✅ counted). ❓ Shapes nested one group deeper apparently are not switched, so the coarse level pokes through at close range. When splitting a LOD level into several parts, give each part its own LOD node: near = (Shape, empty group), far = (empty group, Shape), and put visibility objectChanges on that node.
+- ❓ Emblem on a chrome strip: instead of a decal on top, cut a hole into the strip, set a dark plate 1 mm deeper and add the figure as a slightly raised chrome part with side walls. No stacked faces, so nothing can flicker or vanish at flat angles.
 - Nodes that hung on the trailer frame (discharge nodes) can move into the body under a group carrying the inverse of the body's world matrix: all local translations, including `translationActive` in objectChanges, stay valid.
 - When shortening a body, choose the removed windows so logos/lettering lie outside (decal letters are separate components). Do not shift ancestors of the body (component root at z 0).
 - FS22 merged mesh at the front wheel (`axisFrontLeft`): vertices are in shape space (world = W(shape)·P), not bone space. To split parts off as a static shape: transform to world, then to the new parent, clear `HAS_SKINNING_INFO`/`SINGLE_BLEND_WEIGHTS`, empty blend indices. ✅
@@ -1636,3 +1638,7 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - **Body jumps in the shop when switching length:** the game reuses the last settled component position. A body with a high floor
   that tips onto its front end then starts with its rollers in the ground. Set
   `<shopIgnoreLastComponentPositions>true</shopIgnoreLastComponentPositions>` in `storeData`.
+
+### Springs that are too soft: no grip when loaded (Dec 2026)
+- ❓ Computed after an in-game report (loaded truck barely driveable), fix not yet confirmed in game: the largest spring force per wheel is `spring`·10 kN/m × `suspTravel`. If the wheel load is higher, the bump stop carries the rest, and that part probably adds neither tyre grip nor roll stiffness. Check the loaded case: sum of spring forces × `frictionScale` / axle load should reach about 0.6–0.9 g.
+- Trade-off: soft springs keep every wheel of an empty multi-axle truck on the ground over kerbs, stiff springs carry the payload.
