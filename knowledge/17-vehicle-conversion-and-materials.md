@@ -1519,6 +1519,10 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
   sprayer's `<effects>` with `<sprayTypes>`: one `<sprayType fillTypes="MANURE">` with the manure effect (`TypedMotionPathEffect`,
   `MANURE_SPREADER`) and one `<sprayType fillTypes="LIME">` with the same motion-path array but
   `effectClass="FertilizerMotionPathEffect" effectType="FERTILIZER"`. Without work modes no `workModeIndex` is needed.
+- `numRows`/`rowLength` select an effect mesh and must match an entry in `data/effects/<type>/…Effects.xml`. Manure offers 28x46, 22x24,
+  28x24 and 54x24; fertilizer/lime goes up to 28x24 only. Use `numRows="28" rowLength="24"` for lime, otherwise the log shows "Could not find
+  motion path effect for settings" and no effect appears. The array texture may have other dimensions, because the shader samples it bilinearly.
+- The TestRunner does not detect this, nor a smoke emitter without the CPU mesh flag. Spread both materials in game and check the log.
 
 ## Shipping a copy of an FS25 base-game vehicle in a mod
 - Copy the whole vehicle folder. Base-game i3d files reference their own textures as `$data/vehicles/<brand>/<model>/…`. Make those paths relative, otherwise the copy keeps loading the base-game files and any texture change in the mod has no effect.
