@@ -1670,3 +1670,9 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - Merged skinned meshes with one bone per vertex store vertices in bone space. A bounding sphere computed from those raw positions is too small or misplaced, so outlying parts such as a drawbar get culled. Compute it from the rest pose and add a margin for moving parts.
 - Alpha-blended needles in front of an alpha-blended gauge decal are sorted by camera distance and may disappear. Give needles an opaque material.
 - Shortening a body by scaling also squashes 45-degree mitres; re-set the strip ends afterwards.
+
+### Tyre choice combined with a length option, tape and large logos (Dec 2026, in-game confirmation pending)
+- If a length option selects the wheel configuration, the player cannot choose tyres. Reverse it: make selectable wheel options "length + tyre" (`filename`, `brand`, price, `<size>`) that set the non-selectable length through `dependentConfiguration`.
+- Reflective tape on existing geometry: sample the tape path onto the front-most visible surface, emit one quad per planar run and parent it to the part that was hit, so it moves with doors and length variants. Sample each length in its real pose.
+- Logo on corrugated walls: clip the wall triangles to a rectangle, offset them by 3 mm and project UVs from the side.
+- Upscaling a small logo leaves wavy slanted edges. Redraw the letters from a matching font, placed on the letter boxes of the original.
