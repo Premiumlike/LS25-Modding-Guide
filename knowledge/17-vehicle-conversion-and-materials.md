@@ -1684,6 +1684,7 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - **Shared lamps with a size option:** create the link nodes once, move them per size with `translationActive`, and toggle their *parent* groups. Never hide a `sharedLight` link node itself.
 - **License plate:** no custom configuration needed, the game's own plate selection includes "none". `<licensePlates defaultPlacement="NONE|BOTH|BACK_ONLY">` sets the default; an `<objectChange>` inside `<licensePlate>` toggles the holder with the plate.
 - **Beacons:** `<lights><beaconLightConfigurations>` takes `<beaconLight>` and `<objectChange>` per option, so lamps are only loaded when chosen.
+- **Strobes as a second, independent choice:** list them as fixed `<beaconLights>` and let a `designN` configuration toggle only their *parent* group, instead of multiplying beacon entries. They follow the normal beacon key. Flat LED strobe: `lizard/beaconLight18` (120 × 35 × 12 mm, faces local +y, `variationName="BLINK"`); LED beacon: `lizard/beaconLight10` (`BLINK` only). Use `useRealLights="false"` on extra strobes. ❓ Not yet confirmed in game.
 - **Rear lamps** (`lizard/rearLightNN_left|right`): the glass faces local +y, so use `rotation="-90 0 0"` at the rear; left is +x. Add `light lightTypes="0"`, `brakeLight` and `turnLightLeft/Right` under `realLights/high`.
 
 ## Surface finishes inside the colour choice
