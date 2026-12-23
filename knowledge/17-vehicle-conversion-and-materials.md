@@ -1677,3 +1677,11 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - Reflective tape on existing geometry: sample the tape path onto the front-most visible surface, emit one quad per planar run and parent it to the part that was hit, so it moves with doors and length variants. Sample each length in its real pose.
 - Logo on corrugated walls: clip the wall triangles to a rectangle, offset them by 3 mm and project UVs from the side.
 - Upscaling a small logo leaves wavy slanted edges. Redraw the letters from a matching font, placed on the letter boxes of the original.
+
+## Lights, license plate and beacons as options on implements
+Checked against the game schema and GIANTS TestRunner, not yet confirmed in game.
+- `type="implement"` already includes the `lights` and `licensePlates` specializations (all types: `<game>/sdk/xmlDoku/vehicleTypes.xml`).
+- **Shared lamps with a size option:** create the link nodes once, move them per size with `translationActive`, and toggle their *parent* groups. Never hide a `sharedLight` link node itself.
+- **License plate:** no custom configuration needed, the game's own plate selection includes "none". `<licensePlates defaultPlacement="NONE|BOTH|BACK_ONLY">` sets the default; an `<objectChange>` inside `<licensePlate>` toggles the holder with the plate.
+- **Beacons:** `<lights><beaconLightConfigurations>` takes `<beaconLight>` and `<objectChange>` per option, so lamps are only loaded when chosen.
+- **Rear lamps** (`lizard/rearLightNN_left|right`): the glass faces local +y, so use `rotation="-90 0 0"` at the rear; left is +x. Add `light lightTypes="0"`, `brakeLight` and `turnLightLeft/Right` under `realLights/high`.
