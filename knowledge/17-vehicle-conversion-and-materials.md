@@ -1665,3 +1665,8 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - Treat triangles as duplicates only if positions, winding, UVs and normals all match.
 - Two variants of a part (tandem/tridem) often share most triangles in place. Store the common ones in one always-visible node and keep only the differences per variant.
 - Cycles shades coincident duplicate faces differently from a single face, so compare before/after renders against a version with only the duplicates removed.
+
+### Parts vanish depending on the view angle (Dec 2026, in-game confirmation pending)
+- Merged skinned meshes with one bone per vertex store vertices in bone space. A bounding sphere computed from those raw positions is too small or misplaced, so outlying parts such as a drawbar get culled. Compute it from the rest pose and add a margin for moving parts.
+- Alpha-blended needles in front of an alpha-blended gauge decal are sorted by camera distance and may disappear. Give needles an opaque material.
+- Shortening a body by scaling also squashes 45-degree mitres; re-set the strip ends afterwards.
