@@ -1706,3 +1706,8 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - **A part that depends on two options:** nest two nodes and let each option switch one of them.
 - `implement` already has the `foldable` specialization. A custom type that adds it again logs `Specialization 'foldable' already exists`.
 - Do not alter the ModHub icon background (no brightening or tinting).
+
+## Custom beacon or strobe light with a different glass colour
+- `<beaconLight filename>` can point to an XML inside the mod; the i3d path in that XML is resolved against the mod folder too (from the game script, not yet tested in game).
+- The glass colour is `colorScale` in the glass material (base game orange: `1 0.25 0`). Clear glass with orange light: `beaconLight10`, `16`, `18`, `19`; orange glass: `01`-`09`, `11`-`15`, `17`.
+- With selectable attachments, check every combination and size for intersections, including moving parts such as lids.
