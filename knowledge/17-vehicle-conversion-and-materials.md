@@ -1668,7 +1668,7 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 
 ### Parts vanish depending on the view angle (Dec 2026, in-game confirmation pending)
 - Merged skinned meshes with one bone per vertex store vertices in bone space. A bounding sphere computed from those raw positions is too small or misplaced, so outlying parts such as a drawbar get culled. Compute it from the rest pose and add a margin for moving parts.
-- Alpha-blended needles in front of an alpha-blended gauge decal are sorted by camera distance and may disappear. Give needles an opaque material.
+- Alpha-blended needles in front of an alpha-blended gauge decal are sorted by camera distance and may disappear. Make both the needles and the gauge face opaque, and remove `decalLayer` from the face. With only the needles opaque they vanished completely in game: the decal is drawn later and covers anything just a few millimetres in front of it (final state pending in-game confirmation).
 - Shortening a body by scaling also squashes 45-degree mitres; re-set the strip ends afterwards.
 
 ### Tyre choice combined with a length option, tape and large logos (Dec 2026, in-game confirmation pending)
