@@ -1729,3 +1729,9 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - Driveline over a tandem axle: a joint pair at every cross member, level intermediate shafts between them, and only the last shaft drops to the hitch plate.
 - The part above the rear axle that looks like a PTO bearing on the FS22 MAN TGS is the upper V-link of the axle; the shaft passes through its opening. Check the original from the side and from above before removing parts.
 - Encrypted `.shapes` bytes can contain a short marker string such as `C2PA` by chance. Changing the shape order and writing the file again removes it.
+
+## Building trailer connection hoses from scratch (not yet confirmed in game)
+- `connectionHoses/hose` on the trailer: `node` is the hose start (z towards the tractor), `adapterNode` is where the detached plug sits, and an `objectChange` hides your own parked hose while attached. The game supplies plug and connecting hose.
+- Detached plugs in `connectors.i3d` (`linkableConnectors`) extend along +z, **except `electric`, which extends along +y**, so rotate its adapter node differently (hanging plug: 90|0|0, electric 0|0|180). Widths: air 67 mm, hydraulic and electric 46 mm; space the holder accordingly.
+- Give new pipes their own materials with `default_normal`/`default_vmask`; the vehicle's own normal/vmask UVs do not fit new geometry.
+- Check routes numerically: sample the vehicle surface as points and query a KD-tree along each pipe, once per length variant.
