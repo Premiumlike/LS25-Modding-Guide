@@ -1645,6 +1645,14 @@ DXT1 like the base game) and shader-less materials that only carry a normal map 
 - **Body jumps in the shop when switching length:** the game reuses the last settled component position. A body with a high floor
   that tips onto its front end then starts with its rollers in the ground. Set
   `<shopIgnoreLastComponentPositions>true</shopIgnoreLastComponentPositions>` in `storeData`.
+  Better (❓ computed, not yet confirmed in game): let both lengths rest on the same ground plane by raising the rollers of the
+  short variant with an `objectChange`, and put the resting pose into `shopTranslationOffset` / `shopRotationOffset`
+  (positive x rotation = front down). With the flag alone the body drops from level again on every switch.
+- **Gap between fill plane and side walls** (❓): measure the fill volume mesh against the inner wall at several heights, also near
+  the floor. Put it about 2 mm behind the wall surface, set `maxSurfaceDistanceError="0.01"` (default 0.05 m) and move the
+  `deformNode` nodes and their animation with it, because the game looks up the edge by their x/z position.
+- **PTO `outputNode` must be the i3dMapping id**, not the node name in the i3d; otherwise "Index not found" and no PTO shaft.
+  The XML schema and the TestRunner do not report this.
 
 ### Springs that are too soft: no grip when loaded (Dec 2026)
 - ❓ Computed after an in-game report (loaded truck barely driveable), fix not yet confirmed in game: the largest spring force per wheel is `spring`·10 kN/m × `suspTravel`. If the wheel load is higher, the bump stop carries the rest, and that part probably adds neither tyre grip nor roll stiffness. Check the loaded case: sum of spring forces × `frictionScale` / axle load should reach about 0.6–0.9 g. Follow-up: about 2.4 t of spring capacity per rear wheel was still too little in game (needed 6–7 t; the rear sank into the ground). Aim for capacity ≥ 1.5 × the loaded wheel load; base-game trucks have about 5.6–22 t per rear wheel. With a linear spring this conflicts with long droop when empty.
