@@ -1735,3 +1735,8 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - Detached plugs in `connectors.i3d` (`linkableConnectors`) extend along +z, **except `electric`, which extends along +y**, so rotate its adapter node differently (hanging plug: 90|0|0, electric 0|0|180). Widths: air 67 mm, hydraulic and electric 46 mm; space the holder accordingly.
 - Give new pipes their own materials with `default_normal`/`default_vmask`; the vehicle's own normal/vmask UVs do not fit new geometry.
 - Check routes numerically: sample the vehicle surface as points and query a KD-tree along each pipe, once per length variant.
+
+## Hoses on a truck with several chassis variants
+- Split the run in three: parent the end pieces to nodes the XML already moves per chassis (socket plate, valve block) and build only the straight middle piece per frame length, toggled with `objectChange` in every `wheelConfiguration`.
+- Find the free channel first: project all visible triangles along the frame onto the cross-section and print the clearance as a grid. Check every chassis and cab variant, not just one.
+- When a tank is stretched, move its brackets and cap only in the variants whose tank mesh was really stretched.
