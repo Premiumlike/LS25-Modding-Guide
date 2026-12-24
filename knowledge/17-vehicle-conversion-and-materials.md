@@ -1744,3 +1744,8 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 ## Hydraulic pipes on moving arms
 - Use rigid pipe pieces parented to each moving part and split them only at swivel rings centred on the joint axis. No skinning or hose scripts needed, and it fits in every pose.
 - Check clearance over the whole motion, not just at rest: apply the animation end values to the nodes, aim the cylinder at its `referencePoint`, and measure in about 25 poses. Paths that are clear at rest can still collide while the arm folds.
+
+## Reusing base-game brake and axle parts
+- Brake drums are usually unnamed components inside a vehicle's main mesh. Search by shape instead (round, 0.3-0.5 m diameter, near the wheel axis). Fliegl varioV2 has a complete set: drum, camshaft, slack adjuster and brake chamber.
+- Parent the drum to the wheel node so it spins and steers; keep camshaft and chamber on the axle body.
+- Copy the material and reference its textures through `$data` instead of shipping copies. When mirroring, flip x of positions, normals and tangents, plus tangent w and triangle winding.
