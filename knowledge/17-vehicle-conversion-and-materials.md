@@ -1715,3 +1715,9 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - `<beaconLight filename>` can point to an XML inside the mod; the i3d path in that XML is resolved against the mod folder too (from the game script, not yet tested in game).
 - The glass colour is `colorScale` in the glass material (base game orange: `1 0.25 0`). Clear glass with orange light: `beaconLight10`, `16`, `18`, `19`; orange glass: `01`-`09`, `11`-`15`, `17`.
 - With selectable attachments, check every combination and size for intersections, including moving parts such as lids.
+
+## Truck PTO driveline and per-hitch PTO outputs
+- 📖 PTO outputs per hitch option: `powerTakeOffs/powerTakeOffConfigurations/powerTakeOffConfiguration(n)/output`, selected by `powerTakeOffConfigId` on the `attacherJointConfiguration`. Name the joints with `attacherJointNodes` instead of `attacherJointIndices`, so options with fewer joints do not need index bookkeeping (base game example: Case IH Puma).
+- Driveline over a tandem axle: a joint pair at every cross member, level intermediate shafts between them, and only the last shaft drops to the hitch plate.
+- The part above the rear axle that looks like a PTO bearing on the FS22 MAN TGS is the upper V-link of the axle; the shaft passes through its opening. Check the original from the side and from above before removing parts.
+- Encrypted `.shapes` bytes can contain a short marker string such as `C2PA` by chance. Changing the shape order and writing the file again removes it.
