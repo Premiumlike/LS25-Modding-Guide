@@ -1740,3 +1740,7 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - Split the run in three: parent the end pieces to nodes the XML already moves per chassis (socket plate, valve block) and build only the straight middle piece per frame length, toggled with `objectChange` in every `wheelConfiguration`.
 - Find the free channel first: project all visible triangles along the frame onto the cross-section and print the clearance as a grid. Check every chassis and cab variant, not just one.
 - When a tank is stretched, move its brackets and cap only in the variants whose tank mesh was really stretched.
+
+## Hydraulic pipes on moving arms
+- Use rigid pipe pieces parented to each moving part and split them only at swivel rings centred on the joint axis. No skinning or hose scripts needed, and it fits in every pose.
+- Check clearance over the whole motion, not just at rest: apply the animation end values to the nodes, aim the cylinder at its `referencePoint`, and measure in about 25 poses. Paths that are clear at rest can still collide while the arm folds.
