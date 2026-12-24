@@ -1749,3 +1749,9 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - Brake drums are usually unnamed components inside a vehicle's main mesh. Search by shape instead (round, 0.3-0.5 m diameter, near the wheel axis). Fliegl varioV2 has a complete set: drum, camshaft, slack adjuster and brake chamber.
 - Parent the drum to the wheel node so it spins and steers; keep camshaft and chamber on the axle body.
 - Copy the material and reference its textures through `$data` instead of shipping copies. When mirroring, flip x of positions, normals and tangents, plus tangent w and triangle winding.
+
+## Height-adjustable drawbars and extra cab screens
+- Parent the `attacherJoint` to the drawbar node and use a `movingTool` with `<inputAttacherJoint value="true"/>` plus a `dependentPart` per cylinder. For cylinders pointing straight down, rotate both the cylinder node and its reference node by `90 0 0`, otherwise the roll is undefined.
+- Level ride out of the box: set the start angle per wheel configuration with `<objectChange node="drawbar" movingToolStartRotActive="..."/>`, calculated from springs, initial compression, mass and centre of mass. Leave out wheels that carry no load. Hitch height on the truck changes with the tyres too, so correct it per wheel configuration.
+- Cab screen without scripts: two pages in one texture, the second quad 1 mm in front, `displayType="VISIBILITY"` with a dashboard group using `attacherJointNodes`. `groups` accepts several names, all of which must be active. The currently selected implement is not available to XML dashboards.
+- Base-game screens that come with a mounting arm: Volvo L180H/L200H `copilotDisplay`, Valtra S `aPillarDisplay`, Volvo EC250DL `kollerP60Display`.
