@@ -224,6 +224,7 @@ Learned while converting an FS19 tipper trailer to FS25 (November 2026). Status 
 ### AO blotches on beams, alpha-tested gratings
 - Old AO (vmask G) on straight frame beams often has blotches and steps along the beam. Replacing each row by its median along the long face keeps the cross profile and removes them. Process both triangles of a quad together (same UV box), otherwise each half gets its own median and a diagonal seam appears.
 - Alpha-tested gratings seen at a grazing angle show regular teeth/moiré. Mitigation: close the holes in mip levels where holes are below ~1.5 texels (colour = bar colour mixed with a dark see-through tone by coverage). Base-game alpha parts (e.g. Rudolph DK 280) use alpha test without `alphaBlending`; trying `alphaBlending="true"` on the grating material is untested ❓.
+- **Bright perforated sheet flickers at medium distance:** mips that lose the holes unevenly leave a few random holes that jump with the camera (dark sheet on dark backing hides it). Keep real holes in mips 0-1 with constant hole coverage, close alpha from mip 2 on with the holes painted dark, and use one flat average colour (averaged in linear light) once the hole spacing is below ~4 texels. ❓ (simulated, in-game check open)
 
 - When cleaning a vmask (median, bilateral, deblocking), leave the R channel (scratches/wear) alone unless it is the problem. Wear consists of thin lines along edges and bevels, and a smoothing pass over all channels erases it: paint wear is then gone in game. Compare mean, p99 and the share of R > 20 before and after. ✅
 
@@ -1221,6 +1222,12 @@ detach, as on the base-game Holmer MB 35).
   rotMin/rotMax. Slurry tankers: tandem rear −0.6…−0.7 at 10–15°; tridem (Samson PG II 28) front +0.4, rear −0.7. Equal opposite
   scales front and rear (±0.7) feel twitchy. `attachable.steeringAxleAngleScale#speed` (default 60°/s) sets how fast the wheels
   follow; around 20°/s feels like real hydraulics.
+  Tridem steered front and rear: start with front 0.2 (±10°) / rear −0.4 (±15°), as on Bergmann HTW 65, Brantner TR 34090 and Krone GX 520 📖; 0.5 / −0.5 was too aggressive in game ✅.
+- Moving brackets on a base-game model leaves their imprint behind: vmask (G = AO) and the normal map contain baked shadows and edges of every attached part ✅.
+  Give the carrier its own cropped texture and replace AO/normal per profile column with the typical value; keep the color slot name in the shape.
+  `vehicleShader` samples detail textures by local position, so UV0 can be rescaled freely 📖.
+- Copying an axle: trace every hose from open end to open end and copy it whole instead of cutting it at the bundle; check summed bone weights, single stray vertices mislead.
+  To keep hose holes in a cross member at their height while the frame is raised, put the member in a weighted skin and bind only the hole rim to a separate joint.
 - Lengthening a skinned body: to keep a part at the same relative position in the stretched section (e.g. a lid at 54 % between riser
   and tank end), blend its vertices between the front and the rear bone; the offset is −w·A and the part stays rigid. When moving a
   part, also check what it is mounted on and its counterparts (lid below, connection node, objectChange partners).
@@ -1729,6 +1736,12 @@ Checked against the game schema and GIANTS TestRunner, not yet confirmed in game
 - Driveline over a tandem axle: a joint pair at every cross member, level intermediate shafts between them, and only the last shaft drops to the hitch plate.
 - The part above the rear axle that looks like a PTO bearing on the FS22 MAN TGS is the upper V-link of the axle; the shaft passes through its opening. Check the original from the side and from above before removing parts.
 - Encrypted `.shapes` bytes can contain a short marker string such as `C2PA` by chance. Changing the shape order and writing the file again removes it.
+
+## Vehicle sizes with sliding bones instead of duplicate meshes
+- ❓ A merged mesh has one bone per vertex. Move all parts of a zone (axle, rear end) to a new node, append its id to `skinBindNodeIds`, and make each size option an `objectChange` with `translationActive` per zone. No duplicate geometry is needed. (Built and checked offline, not yet tested in game.)
+- 🔎 In the base-game merged mesh that was checked, no triangle spans two bones. Put stretched beams into a separate weighted skin (four weights, like the hoses).
+- 🔎 The shape header differs: merged meshes store points in bone space (high option bit `0x80000000`), weighted skins in bind pose (bit off). Change it when converting one into the other.
+- 📖 `maxMass` per option exists only on `base/componentConfigurations/componentConfiguration`, not on `designConfiguration`.
 
 ## Building trailer connection hoses from scratch (not yet confirmed in game)
 - `connectionHoses/hose` on the trailer: `node` is the hose start (z towards the tractor), `adapterNode` is where the detached plug sits, and an `objectChange` hides your own parked hose while attached. The game supplies plug and connecting hose.
