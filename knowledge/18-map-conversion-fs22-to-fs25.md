@@ -844,3 +844,12 @@ foliage mask so no bare grass strip remains along the fence.
 - Hang trays below steel beams (2 cm under the lowest beam edge, C-channel traverse, two M10 rods to an anchor plate, ≤ 1.5 m spacing) instead of letting them intersect the beams; put lamps on the slab between beams and junction boxes on a wall.
 - Grating cut-outs flicker when the edge flat bar sits inside the grating footprint with both bottom faces at the same height: cut the grating back by the bar width and drop the bar 2 mm.
 - Door hinges (untested in game) ❓: knuckle tangent to the leaf's outer face, fixed half welded to the frame, moving half with a leaf on the door; frame flush with the leaf; pivot = knuckle axis.
+
+## Building a new map from scratch (measured in game, December 2026)
+- Smaller map derived from mapUS: keep the terrain node with all layers and halve every size (DEM 1025², weights 1024², `lodTextureSize` 1024, `DisplacementLayer` 8192), drop `ProceduralPlacementMasks`. Empty GDM: keep the header, lower byte 8 by 1, write `00 01 00 00` per block and channel range.
+- The sun light needs the user attribute `onCreate = Environment.onCreateSunLight`. Without it `Lighting.lua` reports `setDirection … Actual: Nil` every frame.
+- Terrain decals are drawn from above, so height decides what ends up on top. Road markings at surface height stayed invisible even with `decalLayer="1"`; 0.9 m above the surface they show (base game: 0.94 m).
+- Static collision without "Mesh cooking": `static` shapes need a precooked triangle mesh (attachment `tm`); a convex hull (`cm`) is not enough. For boxes, reuse a base-game unit cube including its attachment (shape 549 in `mapUS.i3d.shapes`) and size it with `scale` on the node. Triggers are fine with `cm`.
+- Do not use `textures/terrain/` images on ordinary meshes: their alpha channel holds height, which makes the mesh transparent.
+- Exact slopes: compute the ramp at 0.1 m, round foot and crest with a moving average, then sample to the 1 m grid (0.01 % maximum error in game).
+- Automated test start: `-autoStartSavegameId` needs a valid savegame. Create one by hand once, save in game and reuse that save as template for a clean log. Saving also writes to `savegameBackup`.
