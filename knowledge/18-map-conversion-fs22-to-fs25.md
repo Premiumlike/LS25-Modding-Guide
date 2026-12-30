@@ -870,3 +870,12 @@ foliage mask so no bare grass strip remains along the fence.
 - ✅ Keys per field: `weedState`, `stoneLevel`, `plowLevel` (0–1), `limeLevel` (0–3); fertilizer via `<spray type="NONE" level="2"/>` (0–2).
 - ✅ States: silage maize `MAIZE`/`HARVESTREADYGREEN`, freshly sown `INVISIBLE` with ground `SOWN`, stubble `HARVESTED` with `HARVEST_READY`, no crop `UNKNOWN` with `CULTIVATED` or `PLOWED`.
 - ✅ Testing start fields from an auto-started savegame: wrap `FieldManager.loadMapData` and `FarmlandManager.loadMapData` in a test mod and set `missionInfo.isValid = false` during the call.
+
+## Traffic, AI roads, start stock and foliage on a new map (tested in game)
+- ✅ Ring traffic: one closed loop of splines per direction, each end exactly on the next start, points every 3 m, group with `onCreate = TrafficSystem.onCreate` and `xmlFile`. The game hands traffic splines to the AI helper as well, so do not add them twice.
+- ✅ The AI helper cuts across grass whenever that is shorter. Build a real track with a spline there. Leave splines off steep test ramps, or it uses them as a shortcut.
+- ✅ mapEU `dairyPlaceable`: the AI node at the milk unloading point faces straight away from the wall, so a tractor with trailer gets "target not reachable". Rotate `unloadTriggers[i].aiNode` by 90° after loading (`setWorldRotation`).
+- ✅ Only barns with a milking robot (`cowBarnMedium`, `cowBarnBig`) produce milk; `cowBarnSmall`, `cowBarn` and `specialCowStable` have no `<milk>` entry.
+- ✅ Animals and stock from the start: the map's `placeables.xml` accepts the savegame elements `<husbandryAnimals><clusters><animal …/>`, `<husbandry><storage><node …/>`, `<husbandryFood><fillLevel …/>`, `<husbandryFence><fence><segment …/>` and `<silo><storage index="1"><node …/>`.
+- ✅ Filled bunker silo: the content is the heap on the ground, not an XML value. In Lua call `silo:setState(BunkerSilo.STATE_DRAIN)`, tip silage with `DensityMapHeightUtil.tipToGroundAroundLine` along three lines, then measure and set `fillLevel`. Manure heap: `manureHeap:setFillLevel(liters, FillType.MANURE)`.
+- ✅ Foliage mix measured on mapUS: open land is almost entirely tall `meadow` (state 4), road edges use `decoFoliage` states 9 and 10. Values in `densityMap_fruits` are `type | state << 6`.
