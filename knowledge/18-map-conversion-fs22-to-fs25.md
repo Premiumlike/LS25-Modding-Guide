@@ -862,3 +862,11 @@ foliage mask so no bare grass strip remains along the fence.
 - **Base game placeables from another map** (for example mapAS or mapEU on a US based map) need an entry in the map's own `storeItems.xml`, otherwise the log says "not defined in store items". Preplaced buildings do not level or paint the ground. `sellingStationVehicles` from mapUS has fixed Riverbend world coordinates in its hotspot, the mapAS version does not.
 - **`vehicleTrader.i3d` (mapUS)** holds the dealership and its workshop hall 120 m apart. Split it into two i3d files that share one `.shapes` file to move them together.
 - **Measuring clearance for trucks:** `overlapBox` reports the whole yard of `sugarMillAS` as blocked. Short `raycastClosest` rays through every 1 m cell at several heights show only the real walls, stairs and posts.
+
+## Fields on a new map
+- ✅ Fields can be created without the editor: field nodes under `gameplay/fields` (`onCreate = FieldUtil.onCreate`), `infoLayer_farmlands.grle`, `farmlands.xml` and `fields.xml`. The map's density maps can stay empty.
+- 📖 Rules on load (`FieldManager`): exactly one field per farmland, and every pixel of the field must lie on that farmland; otherwise an `Error` is logged and the field gets no farmland. The farmland is looked up at a centre point the game computes from the polygon.
+- 📖 `fields.xml` and `defaultFarmProperty` only apply to a new game (`missionInfo.isValid` is false), initial ownership only in single player. Unowned fields without an entry get a random crop.
+- ✅ Keys per field: `weedState`, `stoneLevel`, `plowLevel` (0–1), `limeLevel` (0–3); fertilizer via `<spray type="NONE" level="2"/>` (0–2).
+- ✅ States: silage maize `MAIZE`/`HARVESTREADYGREEN`, freshly sown `INVISIBLE` with ground `SOWN`, stubble `HARVESTED` with `HARVEST_READY`, no crop `UNKNOWN` with `CULTIVATED` or `PLOWED`.
+- ✅ Testing start fields from an auto-started savegame: wrap `FieldManager.loadMapData` and `FarmlandManager.loadMapData` in a test mod and set `missionInfo.isValid = false` during the call.
