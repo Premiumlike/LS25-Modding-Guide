@@ -26,6 +26,9 @@ All points marked ✅ were tested with a listen server (host + client) and, wher
 - `g_currentMission:getFarmId()` is 0 at map start on host and client – the farm is chosen later. ✅
 - **`g_client` is nil on a dedicated server** – server code paths that send via `g_client:getServerConnection()` fail there. ❓ 🔎 (UsedPlus) Dedicated server = `g_dedicatedServer ~= nil`; `farmId` can be nil at load there. 🔎 (PowerTools)
 - `g_server:getServerConnection()` does not exist; `connection` can be nil when an event is executed locally – always nil-check. 🔎 (UsedPlus)
+- **Per-farm starting budget or equipment:** in multiplayer farms are founded after the map has started, and more can follow later. Do not pay once per savegame; remember the paid farm ids and keep checking `g_farmManager:getFarms()`. The list also holds farm 0 (spectators) and a farm 14, so accept only 1 to `FarmManager.MAX_NUM_FARMS`. ✅ (emulated in single player)
+- **New multiplayer game on a map:** default farmlands go to farm 1 only in single player. Placeables and vehicles with `farmId="1"` still load if `defaultFarmProperty` is absent. 📖 (`FarmlandManager`, `PlaceableSystem`, `VehicleSystem`)
+- **Second farm without a second computer:** `g_farmManager:createFarm(name, color)` returns nil in single player; set `missionDynamicInfo.isMultiplayer = true` just for that call. Loading such a savegame in single player merges all farms and their money into farm 1. ✅
 - Farm permissions: `g_currentMission:getHasPlayerPermission(Farm.PERMISSION.SELL_VEHICLE, connection, farmId)` (also `TRANSFER_MONEY` …); player of a connection `g_currentMission:getPlayerByConnection(connection)`; `farm:isUserFarmManager(userId)`; spectator farm `FarmManager.SPECTATOR_FARM_ID` (0). 🔎 (ExtendedLeasing, UsedPlus, PowerTools)
 
 ## Savegame files on a client
