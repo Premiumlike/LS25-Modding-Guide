@@ -10,7 +10,8 @@
 - Functions (FS25, checked by diagnostics ✅): `addSale(entry)` (returns nil), `getSaleById(id)`, `onHourChanged`, `generateInitialSales`, `generateRandomVehicle`, `getFreeId`, `getItems`, `removeSale`, `removeSaleWithId`, `onVehicleBought`, `onVehicleWillSell`, `consoleCommandRefresh`, `sendAllToClient`, `loadFromXMLFile` / `saveToXMLFile`.
 - Constants (same as FS22 ✅): `GENERATED_HOURLY_CHANCE` 0.15, duration 20–40 h, `MAX_GENERATED_ITEMS` 5, `MINIMUM_ITEM_VALUE` 10,000, `BUYPRICE_FACTOR` 1.1; MP: 20–40 h, `MULTIPLAYER_ACCEPT_CHANCE` 0.8, `MAX_MULTIPLAYER_ITEMS` 20.
 - Generated offers have very few hours (~10–20 h), a discount of ~40–60 %, mostly empty `boughtConfigurations`, wheel as a table. ✅
-- **Network:** `VehicleSaleAddEvent` does **not** transfer `timeLeft` – send it yourself (e.g. hourly, `streamWriteUInt16`). 🔎 (UsedSalesTimeLeft)
+- **Network (measured on two PCs ✅):** `addSale` on the server distributes the offer by itself: price rounded to whole euros, damage/wear rounded, **without `timeLeft` and `isGenerated`** (nil on clients) – send the time left yourself. Expiry and purchase are distributed, **`removeSaleWithId` is not**. **`getFreeId` counts past 255**, but the id is sent with 8 bits: from 256 on clients see duplicate ids and would buy the wrong vehicle – limit `getFreeId` to 1–255 yourself. Ids are reassigned after loading a savegame.
+- **Sold vehicles in multiplayer ✅:** the game puts sold machines on the market by itself there (80 % chance, at most 20, price = sell value × 1.1). `boughtConfigurations` then contains every variant ever bought (`motor = {1, 2}`), not only the installed one, so the shop may show the wrong variant. To add your own exact offers set `MULTIPLAYER_ACCEPT_CHANCE = 0`, otherwise you get duplicates.
 
 ## Changing the market
 
